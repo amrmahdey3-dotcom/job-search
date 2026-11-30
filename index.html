@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البحث عن شغل — IT Support | Amr Mahdey</title>
+<meta name="description" content="دليل مجاني بالعربي للبحث عن شغل في الدعم الفني IT Support في مصر والخليج: الدول المستهدفة، سلم المرتبات الموثق، حاسبة مرتبات، متتبع تقديمات، وأسئلة المقابلات.">
+<style>
+:root{
+  --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --brand:#1F4E8C; --brand-2:#2E6DB4;
+  --gold:#FFD666; --gold-500:#E9B949; --gold-text:#92600A; --gold-soft:#FEF3C7;
+  --bg:#EEF2F7; --surface:#FFFFFF; --surface-2:#F5F8FB; --ink:#17222E; --muted:#5B6B7C;
+  --line:#DBE2EA; --line-strong:#C3CEDB; --good:#067647; --good-bg:#DCFAE6;
+  --bad:#B42318; --bad-bg:#FEF3F2; --accent:#0EA5E9; --radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#0B1424; --surface:#152238; --surface-2:#1B2C47; --ink:#E6EDF5; --muted:#93A3B8;
+  --line:#27394F; --line-strong:#3A4F6A; --brand:#3B82F6; --brand-2:#60A5FA;
+  --gold-text:#FFD666; --gold-soft:#2A2410; --good-bg:#0E3B2C; --bad-bg:#3B1414;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,var(--navy-900),var(--navy-950));color:#fff;position:sticky;top:0;z-index:10}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.25rem;color:#fff}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{color:#CFE0F2;padding:6px 10px;border-radius:8px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 16px;cursor:pointer;font-size:1rem;font-family:inherit;min-height:44px}
+.btn.primary{background:var(--gold-500);border-color:var(--gold-500);color:#1A1405;font-weight:700}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1405;font-weight:700}
+.btn.navy{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.btn.danger{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-800));color:#fff;padding:48px 0 56px;text-align:center}
+.hero h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.4}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#CFE0F2;max-width:720px;margin:14px auto 0}
+.hero .cta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:14px}
+.stat b{display:block;font-size:1.5rem;color:var(--gold)}
+.stat span{font-size:.9rem;color:#CFE0F2}
+section{padding:36px 0}
+h2{font-size:1.5rem;margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.grid{display:grid;gap:14px}
+.grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.step{position:relative}
+.step .num{background:var(--brand);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px}
+.step h3{margin-bottom:4px}
+.tag{display:inline-block;background:var(--gold-soft);color:var(--gold-text);border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+th{background:var(--surface-2)}
+.table-wrap{overflow-x:auto}
+input,select{width:100%;padding:10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem}
+label{font-weight:700;display:block;margin-bottom:4px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.result{margin-top:14px}
+.result .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.result .big{font-size:1.35rem;font-weight:800;color:var(--brand)}
+.error{color:var(--bad);background:var(--bad-bg);border-radius:8px;padding:8px 12px;margin-top:10px}
+.note{background:var(--gold-soft);border:1px solid var(--gold-500);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
+.note.blue{background:#E0F2FE;border-color:#B6E0F5}
+html[data-theme="dark"] .note.blue{background:#12283F;border-color:#2A4A6A}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.count-chip{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:.9rem}
+.count-chip b{color:var(--brand)}
+.badge{display:inline-block;border-radius:20px;padding:2px 10px;font-size:.85rem;font-weight:700}
+.badge.applied{background:var(--surface-2);color:var(--brand)}
+.badge.interview{background:var(--gold-soft);color:var(--gold-text)}
+.badge.offer{background:var(--good-bg);color:var(--good)}
+.badge.rejected{background:var(--bad-bg);color:var(--bad)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:800;color:var(--navy-800);min-height:44px;display:flex;align-items:center}
+html[data-theme="dark"] details summary{color:var(--ink)}
+details p{margin-top:8px}
+ul{padding-inline-start:20px}
+.checklist li{margin-bottom:6px}
+footer{background:var(--navy-950);color:#CFE0F2;padding:28px 0;text-align:center}
+footer a{color:var(--gold)}
+@media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}section{padding:28px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#top">البحث عن شغل <span>IT Support</span></a>
+    <nav>
+      <a href="#countries">الدول المستهدفة</a>
+      <a href="#salary">سلم المرتبات</a>
+      <a href="#calc">حاسبة المرتب</a>
+      <a href="#tracker">متتبع التقديمات</a>
+      <a href="#interview">المقابلات</a>
+      <a href="#where">فين تدوّر؟</a>
+      <a href="#cv">نصائح السيرة</a>
+    </nav>
+    <button class="btn" id="themeBtn" type="button">🌙 ليلي</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>البحث عن شغل — <span>IT Support</span></h1>
+    <p>دليل عملي للخريجين الجدد والباحثين عن شغل في الدعم الفني في مصر والخليج: تعرف على الدول المستهدفة بالترتيب، وسلّم المرتبات الحقيقي، وتابع تقديماتك، وجهّز نفسك للمقابلة — من غير أي رقم مخترع ولا إعلان وظيفة وهمي.</p>
+    <div class="cta">
+      <a class="btn gold" href="#calc">احسب مرتبك المتوقع ←</a>
+      <a class="btn" href="#tracker" style="color:#fff;background:transparent;border-color:#fff">سجّل أول تقديم</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>وجهات مستهدفة بالترتيب</span></div>
+      <div class="stat"><b>5,000 – 20,000</b><span>جنيه — سلم مرتبات مصر</span></div>
+      <div class="stat"><b>10</b><span>أسئلة مقابلة بإجابات نموذجية</span></div>
+      <div class="stat"><b>0</b><span>جنيه — مجاني، ويعمل من المتصفح</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="countries">
+  <div class="wrap">
+    <h2>🎯 الدول المستهدفة — بالترتيب</h2>
+    <p class="lead">قدّم بالترتيب ده: الخليج أولاً، ثم مصر. ركّز جهدك على أول وجهتين قبل ما تنتقل للي بعدهم.</p>
+    <div class="grid cols-2">
+      <div class="card step"><div class="num">1</div><h3>السعودية — Saudi Arabia</h3><p>الأولوية الأولى. أكبر سوق خليجي لوظائف الدعم الفني. <span class="tag">الخليج</span></p></div>
+      <div class="card step"><div class="num">2</div><h3>الكويت — Kuwait</h3><p>الأولوية الثانية في الخليج. <span class="tag">الخليج</span></p></div>
+      <div class="card step"><div class="num">3</div><h3>البحرين — Bahrain</h3><p>الأولوية الثالثة في الخليج. <span class="tag">الخليج</span></p></div>
+      <div class="card step"><div class="num">4</div><h3>قطر — Qatar</h3><p>الأولوية الرابعة في الخليج. <span class="tag">الخليج</span></p></div>
+      <div class="card step"><div class="num">5</div><h3>المنوفية — Menoufia</h3><p>داخل مصر: ابدأ بمحافظتك قبل القاهرة. <span class="tag">مصر</span></p></div>
+      <div class="card step"><div class="num">6</div><h3>القاهرة والجيزة — Cairo / Giza</h3><p>داخل مصر: أكبر عدد إعلانات، وأعلى منافسة. <span class="tag">مصر</span></p></div>
+    </div>
+    <div class="note">💡 نصيحة: قدّم على أكبر عدد من الوظائف المناسبة فعلاً، وسجّل كل تقديم في المتتبع تحت — عشان تعرف قدمت فين، ومين رد عليك، ومين لسه ما ردّش.</div>
+  </div>
+</section>
+
+<section id="salary">
+  <div class="wrap">
+    <h2>💰 سلم المرتبات — أرقام موثقة فقط</h2>
+    <p class="lead">المرتب سلّم، والحد الأدنى أولاً — «من X إلى Y»، وليس رقماً واحداً. كل الأرقام هنا موثقة، ولا يوجد أي رقم مخترع في هذه الصفحة.</p>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>مصر — IT Support (جنيه شهرياً)</h3>
+        <div class="table-wrap"><table>
+          <tr><th>المرحلة</th><th>الراتب الشهري</th></tr>
+          <tr><td>البداية — بعض الشركات</td><td>من 5,000 جنيه</td></tr>
+          <tr><td>البداية — شركات أخرى</td><td>من 7,000 جنيه</td></tr>
+          <tr><td>الحد الأدنى القانوني للقطاع الخاص — من 1 يناير 2027</td><td><b>8,500 جنيه</b></td></tr>
+          <tr><td>مع الخبرة، تدريجياً</td><td>إلى 15,000 جنيه</td></tr>
+          <tr><td>أحياناً، بعد سنة أو سنتين خبرة</td><td>إلى 20,000 جنيه</td></tr>
+        </table></div>
+        <p style="margin-top:10px">الخلاصة: من <b>5,000</b> إلى <b>20,000 جنيه</b> حسب الشركة والخبرة.</p>
+      </div>
+      <div class="card">
+        <h3>الخليج — أرقام استرشادية</h3>
+        <div class="table-wrap"><table>
+          <tr><th>الدولة</th><th>الرقم الاسترشادي</th></tr>
+          <tr><td>السعودية</td><td>حوالي 5,000 ريال سعودي</td></tr>
+          <tr><td>الكويت</td><td>حوالي 400 دينار كويتي</td></tr>
+          <tr><td>البحرين</td><td>حوالي 500 دينار بحريني</td></tr>
+          <tr><td>قطر</td><td>حوالي 5,000 ريال قطري</td></tr>
+        </table></div>
+        <p style="margin-top:10px">هذه الأرقام استرشادية وليست نطاقات مسحية — راجع الإعلان نفسه وتكلفة المعيشة قبل القبول.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>مسار منفصل: BPO بالإنجليزي (B2/C1)</h3>
+      <p>مسار مختلف تماماً عن الدعم الفني العادي: <b>من 19,000 إلى 19,500 جنيه صافي</b> شامل الحوافز (KPIs)، ويشترط مستوى إنجليزي B2/C1. لو إنجليزيتك أقل من كده، ركّز على مسار الدعم الفني العادي وطوّر إنجليزيتك بالتوازي.</p>
+    </div>
+    <div class="note">⚠️ بصراحة: <b>الشهادات لا تضيف علاوة أجر موثقة</b> — لا يوجد رقم موثق يقول إن شهادة معينة ترفع المرتب بمبلغ محدد. اللي بيرفع المرتب فعلاً هو الخبرة العملية ومستوى الإنجليزي. لا تدفع آلاف الجنيهات في شهادة على أمل علاوة غير مضمونة قبل ما تتأكد إن الإعلانات المستهدفة تطلبها فعلاً.</div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <h2>🧮 حاسبة المرتب — جرّب بنفسك</h2>
+    <p class="lead">اختار الدولة وسنوات الخبرة، والحاسبة تطلع لك النطاق المتوقع من السلّم الموثق فوق. كل الحسابات بتتم على جهازك، من غير سيرفر.</p>
+    <div class="card">
+      <div class="form-grid">
+        <div><label for="salCountry">الدولة / المسار</label>
+          <select id="salCountry">
+            <option value="eg">مصر — IT Support</option>
+            <option value="bpo">مصر — مسار BPO (إنجليزي B2/C1)</option>
+            <option value="sa">السعودية</option>
+            <option value="kw">الكويت</option>
+            <option value="bh">البحرين</option>
+            <option value="qa">قطر</option>
+          </select>
+        </div>
+        <div><label for="salExp">سنوات الخبرة</label>
+          <select id="salExp">
+            <option value="0">0 — حديث تخرج / بدون خبرة</option>
+            <option value="1">1 سنة</option>
+            <option value="2">سنتان أو أكثر</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcSalary()">احسب المرتب المتوقع</button></div>
+      <div id="salErr"></div>
+      <div class="result" id="salOut"></div>
+      <div class="note">القاعدة من السلّم الموثق: مصر بدون خبرة من 5,000 إلى 8,500 جنيه · بسنة خبرة من 8,500 إلى 15,000 جنيه · بسنتين أو أكثر من 15,000 إلى 20,000 جنيه (20,000 أحياناً). أرقام الخليج استرشادية لبداية المسار، ولا يوجد نطاق موثق حسب سنوات الخبرة — لذلك تظهر كرقم واحد استرشادي.</div>
+    </div>
+  </div>
+</section>
+
+<section id="tracker">
+  <div class="wrap">
+    <h2>📋 متتبع التقديمات — سجّل كل وظيفة قدمت عليها</h2>
+    <p class="lead">سجّل الشركة والوظيفة والدولة والحالة، وغيّر الحالة لما يردّوا عليك. بياناتك محفوظة في متصفحك فقط (localStorage) — ولا شيء يُرسل لأي سيرفر.</p>
+    <div class="card">
+      <div class="form-grid">
+        <div><label for="trCompany">الشركة *</label><input id="trCompany" type="text" placeholder="اسم الشركة"></div>
+        <div><label for="trRole">الوظيفة *</label><input id="trRole" type="text" placeholder="IT Support Specialist"></div>
+        <div><label for="trCountry">الدولة</label>
+          <select id="trCountry">
+            <option value="السعودية">السعودية</option>
+            <option value="الكويت">الكويت</option>
+            <option value="البحرين">البحرين</option>
+            <option value="قطر">قطر</option>
+            <option value="المنوفية">المنوفية</option>
+            <option value="القاهرة / الجيزة">القاهرة / الجيزة</option>
+            <option value="مصر — أخرى">مصر — أخرى</option>
+          </select>
+        </div>
+        <div><label for="trStatus">الحالة</label>
+          <select id="trStatus">
+            <option value="applied">قدمت (Applied)</option>
+            <option value="interview">مقابلة (Interview)</option>
+            <option value="offer">عرض (Offer)</option>
+            <option value="rejected">رفض (Rejected)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" type="button" onclick="addTrackerEntry()">أضف التقديم</button>
+        <button class="btn" type="button" onclick="clearTracker()">مسح كل التقديمات</button>
+      </div>
+      <div id="trErr"></div>
+      <div class="counts" id="trCounts"></div>
+      <div style="margin-bottom:10px;max-width:280px">
+        <label for="trFilter">فلترة حسب الحالة</label>
+        <select id="trFilter" onchange="renderTracker()">
+          <option value="all">الكل</option>
+          <option value="applied">قدمت (Applied)</option>
+          <option value="interview">مقابلة (Interview)</option>
+          <option value="offer">عرض (Offer)</option>
+          <option value="rejected">رفض (Rejected)</option>
+        </select>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>الشركة</th><th>الوظيفة</th><th>الدولة</th><th>الحالة</th><th>التاريخ</th><th></th></tr></thead>
+        <tbody id="trBody"></tbody>
+      </table></div>
+      <p id="trEmpty" style="margin-top:10px;color:var(--muted)">لسه ما سجلت أي تقديم — أضف أول وظيفة قدمت عليها من النموذج فوق.</p>
+    </div>
+  </div>
+</section>
+
+<section id="interview">
+  <div class="wrap">
+    <h2>🎤 أسئلة المقابلات — 10 أسئلة بإجابات نموذجية</h2>
+    <p class="lead">اضغط على أي سؤال لعرض الإجابة النموذجية المختصرة. احفظ الفكرة، وقدّمها بكلامك أنت — لا تحفظ حرفياً.</p>
+    <details><summary>1 — عرّف بنفسك؟ (Tell me about yourself)</summary><p>«أنا خريج نظم معلومات إدارية، مهتم بالدعم الفني والشبكات، ودرست أساسيات الشبكات و Windows والتعامل مع المستخدمين. أبحث عن بداية عملية أطبّق فيها اللي اتعلمته وأتطور فيها.» — اختصر في 30–60 ثانية، واربط كل جملة بالوظيفة.</p></details>
+    <details><summary>2 — ما هو عنوان IP وما هو الـ Subnet Mask؟</summary><p>عنوان IP هو عنوان منطقي يعرّف الجهاز على الشبكة، مثل 192.168.1.10. والـ Subnet Mask يحدد أي جزء من العنوان للشبكة وأي جزء للأجهزة، مثل ‎/24‎ يعني أول 24 بت للشبكة. مثال: ‎/26‎ يعطي 62 جهازاً قابلاً للاستخدام.</p></details>
+    <details><summary>3 — جهاز المستخدم لا يتصل بالإنترنت — ما خطواتك؟</summary><p>أولاً أتأكد من الأساسيات: الكابل أو الواي فاي متصل؟ ثم أجرّب جهازاً آخر على نفس الشبكة لمعرفة هل المشكلة في الجهاز أم الشبكة. بعدها أفحص عنوان IP (هل الجهاز أخذ عنواناً صحيحاً أم 169.254؟)، وأجرّب ping للراوتر ثم لموقع خارجي، وأعيد تشغيل الشبكة إن لزم. وأوثّق كل خطوة.</p></details>
+    <details><summary>4 — طابعة لا تطبع — كيف تتصرف؟</summary><p>أتأكد أنها شغالة ومتصلة (كابل أو شبكة)، وأن فيها ورق وحبر، وأراجع طابور الطباعة وألغي المهام العالقة، وأعيد تشغيل خدمة الطباعة (Print Spooler)، وأتأكد أن الطابعة الصحيحة هي الافتراضية، وأجرّب من جهاز آخر لمعرفة هل المشكلة في الطابعة أم الجهاز.</p></details>
+    <details><summary>5 — ما الفرق بين TCP و UDP؟</summary><p>TCP موثوق: يتأكد من وصول البيانات بالترتيب، ويُستخدم في التصفح والبريد ونقل الملفات. UDP أسرع لكن بلا تأكيد وصول، ويُستخدم في البث والمكالمات والألعاب حيث السرعة أهم من فقدان بعض الحزم.</p></details>
+    <details><summary>6 — ما هو DNS وما هو DHCP؟</summary><p>DNS يحوّل أسماء المواقع (مثل google.com) إلى عناوين IP. و DHCP يوزّع عناوين IP تلقائياً على الأجهزة في الشبكة مع الـ Mask والبوابة وعنوان DNS — وبدونه يضطر كل جهاز لعنوان يدوي.</p></details>
+    <details><summary>7 — مستخدم غاضب يشتكي — كيف تتعامل معه؟</summary><p>أستمع بهدوء من غير مقاطعة، وأتعاطف معه: «أنا فاهم إن المشكلة معطّلة شغلك»، وألخّص المشكلة للتأكد أني فهمتها، وأشرح له ما سأفعله والوقت المتوقع، ثم أحل المشكلة وأتابع معه بعدها للتأكد أن كل شيء يعمل.</p></details>
+    <details><summary>8 — ما هو Active Directory؟</summary><p>خدمة من مايكروسوفت لإدارة المستخدمين والأجهزة في شبكة الشركة من مكان واحد: إنشاء حسابات، وكلمات مرور، وصلاحيات، وسياسات (Group Policy). مثال: حساب جديد لموظف يُنشأ مرة واحدة ويعمل على كل أجهزة الشركة.</p></details>
+    <details><summary>9 — جهاز كمبيوتر بطيء — ما خطواتك؟</summary><p>أفحص استهلاك المعالج والذاكرة والقرص من مدير المهام، وأغلق البرامج غير الضرورية التي تبدأ مع التشغيل، وأتأكد من مساحة القرص والتحديثات، وأفحص الفيروسات، وأعيد التشغيل. ولو الجهاز قديم جداً، أقترح ترقية الذاكرة أو القرص حسب الميزانية.</p></details>
+    <details><summary>10 — لماذا نختارك أنت لهذه الوظيفة؟</summary><p>«لأني أجمع بين الأساس التقني — الشبكات و Windows وحل المشاكل — وبين التعامل الهادئ مع المستخدمين، وأتعلم بسرعة. وأنا جاهز أبدأ فوراً وأشتغل ورديات متنوعة بما فيها الليل وعطلات نهاية الأسبوع.» — اذكر دليلاً واحداً حقيقياً من خبرتك أو تدريبك.</p></details>
+    <div class="note">💡 قاعدة عامة للمقابلة: اجب بصدق، ولا تدّعِ مهارة لا تملكها. لو سُئلت عن شيء لا تعرفه، قل: «لم أعمل به عملياً بعد، لكني أعرف الأساس وأستطيع تعلمه بسرعة» — الصدق أقوى من التخمين.</div>
+  </div>
+</section>
+
+<section id="where">
+  <div class="wrap">
+    <h2>🔍 فين تدوّر على شغل؟ — إرشاد عام</h2>
+    <p class="lead">هذه المنصات هي أماكن البحث المعتادة — لا توجد هنا إعلانات وظائف، ولا رواتب مخترعة، ولا منشورات وظائف وهمية. ابحث بنفسك على كل منصة، واقرأ الإعلان كاملاً قبل التقديم.</p>
+    <div class="grid cols-3">
+      <div class="card"><h3>Wuzzuf</h3><p>منصة مصرية — ابحث عن IT Support و Help Desk و Data Entry، وفعّل تنبيهات الوظائف المشابهة. جهّز سيرتك بالإنجليزية قبل التقديم.</p></div>
+      <div class="card"><h3>Bayt</h3><p>منصة خليجية ومصرية — قوية لوظائف السعودية والكويت والبحرين وقطر. املأ بروفايلك كاملاً، وقدّم بـ Easy Apply حيثما وُجد.</p></div>
+      <div class="card"><h3>LinkedIn</h3><p>شبكة مهنية ومنصة وظائف — تابع الشركات المستهدفة، وفعّل تنبيهات الوظائف، وتأكد أن بروفايلك وبنفس مسمى سيرتك. التقديم يحتاج حساباً موثّقاً.</p></div>
+      <div class="card"><h3>GulfTalent</h3><p>منصة وظائف خليجية — ابحث عن الدعم الفني في السعودية وقطر والبحرين والكويت، واقرأ شروط كل إعلان (الجنسية، والإقامة، والخبرة) قبل التقديم.</p></div>
+      <div class="card"><h3>Tanqeeb</h3><p>محرك بحث يجمع الإعلانات من مصادر متعددة — لا يوجد تقديم داخله غالباً، بل يحوّلك لموقع صاحب الإعلان. اختر الدولة أولاً، ثم ابحث بالمسمى.</p></div>
+      <div class="card"><h3>صفحات التوظيف الرسمية للشركات</h3><p>ادخل موقع كل شركة مستهدفة وابحث عن صفحة Careers / الوظائف. كثير من الشركات الكبيرة تنشر وظائفها على موقعها قبل أي منصة أخرى.</p></div>
+    </div>
+    <div class="note blue">⚠️ تنبيهات أمان قبل التقديم: لا تدفع أي رسوم مقابل وظيفة أبداً — الوظيفة الحقيقية لا تطلب فلوس. لا ترسل صورة بطاقتك أو بياناتك البنكية قبل مقابلة موثوقة. واقرأ الإعلان كاملاً: لو طلب إنجليزية بطلاقة وأنت مستواك متوسط، تخطَّ الإعلان — وفّر وقتك للمناسب فعلاً.</div>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="wrap">
+    <h2>📄 نصائح السيرة الذاتية — قبل ما تقدم</h2>
+    <p class="lead">سيرتك هي أول انطباع — اجعلها صفحة واحدة، بالمسمى نفسه المكتوب في الإعلان، ومن غير أخطاء.</p>
+    <div class="grid cols-2">
+      <div class="card"><h3>قواعد سريعة</h3><ul class="checklist">
+        <li>صفحة واحدة للخريج الجديد — عمود واحد، بلا جداول معقدة ولا صور (إلا إن طُلبت).</li>
+        <li>المسمى في سيرتك = المسمى في الإعلان تماماً (IT Support Specialist).</li>
+        <li>اذكر مهارات حقيقية فقط: Windows، الشبكات، Active Directory — ولا تدّعِ خبرة لا تملكها.</li>
+        <li>اكتب إنجازات بأرقام حقيقية من خبرتك، لا أرقام مخترعة.</li>
+        <li>راجع الإملاء والتواريخ واسم الشركة قبل كل إرسال — خطأ واحد قد يكلفك المقابلة.</li>
+      </ul></div>
+      <div class="card"><h3>ابنِ سيرتك مجاناً</h3><p>استخدم باني السيرة الذاتية: قوالب آمنة على أنظمة التتبع (ATS)، وفاحص كلمات، وتصدير Word و PDF — يعمل من المتصفح من غير حساب.</p>
+      <p style="margin-top:12px"><a class="btn primary" href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">افتح باني السيرة الذاتية ←</a></p>
+      <p style="margin-top:12px"><a class="btn navy" href="https://amrmahdey3-dotcom.github.io/apps/">كل التطبيقات — Amr Mahdey Apps ←</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Developed by Amr Mahdey</b></p>
+    <p>البحث عن شغل — IT Support — موقع مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك. الأرقام في هذه الصفحة موثقة فقط — ولا أرقام مخترعة.</p>
+    <p><a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a> · <a href="https://amrmahdey3-dotcom.github.io/apps/">Amr Mahdey Apps</a> · <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a> · <a href="https://github.com/amrmahdey3-dotcom/it-support-portfolio">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* Job-search site — Amr Mahdey. HTML/CSS/JS only, localStorage, no server. */
+
+/* ---------- salary ladder (verified numbers only) ---------- */
+var SALARY_LADDER = {
+  eg:  {currency:"جنيه", rows:{0:{min:5000,max:8500}, 1:{min:8500,max:15000}, 2:{min:15000,max:20000}}},
+  bpo: {currency:"جنيه صافي", rows:{0:{min:19000,max:19500}, 1:{min:19000,max:19500}, 2:{min:19000,max:19500}}},
+  sa:  {currency:"ريال سعودي", indicative:5000},
+  kw:  {currency:"دينار كويتي", indicative:400},
+  bh:  {currency:"دينار بحريني", indicative:500},
+  qa:  {currency:"ريال قطري", indicative:5000}
+};
+function getSalaryRange(country, years){
+  var y = years >= 2 ? 2 : (years === 1 ? 1 : 0);
+  var entry = SALARY_LADDER[country];
+  if(!entry) return null;
+  if(entry.indicative != null){
+    return {country:country, years:y, min:entry.indicative, max:entry.indicative,
+      currency:entry.currency, indicative:true};
+  }
+  var r = entry.rows[y];
+  return {country:country, years:y, min:r.min, max:r.max, currency:entry.currency, indicative:false};
+}
+function formatSalaryRange(range){
+  if(!range) return "";
+  var fmt = function(n){ return n.toLocaleString("en-US"); };
+  if(range.indicative){
+    return "حوالي " + fmt(range.min) + " " + range.currency + " (استرشادي)";
+  }
+  return "من " + fmt(range.min) + " إلى " + fmt(range.max) + " " + range.currency;
+}
+function salaryNote(range){
+  if(!range) return "";
+  if(range.country === "bpo") return "مسار منفصل يشترط إنجليزي B2/C1 — الراتب صافي شامل الحوافز.";
+  if(range.indicative) return "رقم استرشادي لبداية المسار، وليس نطاقاً مسحياً — راجع الإعلان وتكلفة المعيشة قبل القبول.";
+  if(range.country === "eg" && range.years === 0) return "8,500 جنيه هو الحد الأدنى القانوني للقطاع الخاص من 1 يناير 2027 — أي عرض أقل منه غير قانوني.";
+  if(range.country === "eg" && range.years === 2) return "20,000 جنيه تتحقق أحياناً بعد سنة أو سنتين خبرة، وليست مضمونة لكل الشركات.";
+  if(range.country === "eg") return "المرتب يصعد تدريجياً مع الخبرة — الشهادات لا تضيف علاوة أجر موثقة.";
+  return "";
+}
+
+/* ---------- tracker pure logic (testable without DOM) ---------- */
+var TRACKER_STATUSES = ["applied","interview","offer","rejected"];
+var STATUS_LABELS = {applied:"قدمت", interview:"مقابلة", offer:"عرض", rejected:"رفض"};
+function validateApplication(app){
+  if(!app || !String(app.company||"").trim()) return {ok:false, error:"اكتب اسم الشركة."};
+  if(!String(app.role||"").trim()) return {ok:false, error:"اكتب اسم الوظيفة."};
+  if(TRACKER_STATUSES.indexOf(app.status) === -1) return {ok:false, error:"الحالة غير صحيحة."};
+  return {ok:true};
+}
+function addApplication(list, app){
+  var v = validateApplication(app);
+  if(!v.ok) return {ok:false, error:v.error, list:list};
+  var entry = {id: (typeof Date !== "undefined" ? Date.now() : 0) + Math.floor(Math.random()*1000),
+    company:String(app.company).trim(), role:String(app.role).trim(),
+    country:String(app.country||"").trim(), status:app.status,
+    date: (typeof Date !== "undefined" ? new Date().toISOString().slice(0,10) : "")};
+  return {ok:true, list:list.concat([entry]), entry:entry};
+}
+function removeApplication(list, id){
+  return list.filter(function(e){ return e.id !== id; });
+}
+function filterApplications(list, status){
+  if(!status || status === "all") return list.slice();
+  return list.filter(function(e){ return e.status === status; });
+}
+function countByStatus(list){
+  var c = {total:list.length, applied:0, interview:0, offer:0, rejected:0};
+  list.forEach(function(e){ if(c.hasOwnProperty(e.status)) c[e.status]++; });
+  return c;
+}
+
+/* ---------- browser wiring (skipped in Node) ---------- */
+if(typeof document !== "undefined"){
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  function setTheme(dark){
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+    if(themeBtn) themeBtn.textContent = dark ? "☀️ نهاري" : "🌙 ليلي";
+    try{ localStorage.setItem("jobsearch-theme", dark ? "dark" : "light"); }catch(e){}
+  }
+  if(themeBtn) themeBtn.addEventListener("click", function(){
+    setTheme(root.getAttribute("data-theme") !== "dark");
+  });
+  try{ if(localStorage.getItem("jobsearch-theme") === "dark") setTheme(true); }catch(e){}
+
+  var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+
+  window.calcSalary = function(){
+    var err = document.getElementById("salErr"), out = document.getElementById("salOut");
+    err.innerHTML = ""; out.innerHTML = "";
+    var country = document.getElementById("salCountry").value;
+    var years = parseInt(document.getElementById("salExp").value, 10);
+    var range = getSalaryRange(country, years);
+    if(!range){ err.innerHTML = '<div class="error">اختار الدولة وسنوات الخبرة.</div>'; return; }
+    var countryName = document.getElementById("salCountry").options[document.getElementById("salCountry").selectedIndex].text;
+    out.innerHTML =
+      '<div class="row"><span>الدولة / المسار</span><b>' + esc(countryName) + '</b></div>' +
+      '<div class="row"><span>سنوات الخبرة</span><b>' + (range.years === 0 ? "0 — بدون خبرة" : range.years === 1 ? "1 سنة" : "سنتان أو أكثر") + '</b></div>' +
+      '<div class="row"><span>المرتب الشهري المتوقع</span><b class="big">' + esc(formatSalaryRange(range)) + '</b></div>' +
+      '<div class="note">' + esc(salaryNote(range)) + '</div>';
+  };
+
+  var LS_KEY = "jobsearch-tracker-v1";
+  var trackerList = [];
+  try{ trackerList = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); if(!Array.isArray(trackerList)) trackerList = []; }catch(e){ trackerList = []; }
+  function saveTracker(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(trackerList)); }catch(e){} }
+  window.renderTracker = function(){
+    var filter = document.getElementById("trFilter").value;
+    var counts = countByStatus(trackerList);
+    document.getElementById("trCounts").innerHTML =
+      '<span class="count-chip">الكل: <b>' + counts.total + '</b></span>' +
+      '<span class="count-chip">قدمت: <b>' + counts.applied + '</b></span>' +
+      '<span class="count-chip">مقابلة: <b>' + counts.interview + '</b></span>' +
+      '<span class="count-chip">عرض: <b>' + counts.offer + '</b></span>' +
+      '<span class="count-chip">رفض: <b>' + counts.rejected + '</b></span>';
+    var rows = filterApplications(trackerList, filter);
+    document.getElementById("trEmpty").style.display = rows.length ? "none" : "block";
+    document.getElementById("trBody").innerHTML = rows.map(function(e){
+      return '<tr><td>' + esc(e.company) + '</td><td>' + esc(e.role) + '</td><td>' + esc(e.country) + '</td>' +
+        '<td><span class="badge ' + esc(e.status) + '">' + esc(STATUS_LABELS[e.status] || e.status) + '</span></td>' +
+        '<td dir="ltr">' + esc(e.date) + '</td>' +
+        '<td><button class="btn danger" type="button" style="padding:4px 10px;min-height:36px" onclick="deleteTrackerEntry(' + e.id + ')">حذف</button></td></tr>';
+    }).join("");
+  };
+  window.addTrackerEntry = function(){
+    var err = document.getElementById("trErr"); err.innerHTML = "";
+    var app = {company:document.getElementById("trCompany").value,
+      role:document.getElementById("trRole").value,
+      country:document.getElementById("trCountry").value,
+      status:document.getElementById("trStatus").value};
+    var res = addApplication(trackerList, app);
+    if(!res.ok){ err.innerHTML = '<div class="error">' + esc(res.error) + '</div>'; return; }
+    trackerList = res.list; saveTracker(); renderTracker();
+    document.getElementById("trCompany").value = ""; document.getElementById("trRole").value = "";
+  };
+  window.deleteTrackerEntry = function(id){
+    trackerList = removeApplication(trackerList, id); saveTracker(); renderTracker();
+  };
+  window.clearTracker = function(){
+    if(!trackerList.length) return;
+    if(!confirm("مسح كل التقديمات المسجلة؟")) return;
+    trackerList = []; saveTracker(); renderTracker();
+  };
+  renderTracker();
+}
+</script>
+</body>
+</html>
