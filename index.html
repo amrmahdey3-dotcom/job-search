@@ -264,7 +264,70 @@ a.btn{display:inline-block}
 #themeBtn,#langBtn{display:inline-flex;align-items:center;gap:6px}
 #themeBtn svg,#langBtn svg,#themeIcon svg{width:16px;height:16px;flex:none}
 </style>
-<style>@media(pointer:coarse){button,.btn{min-height:44px!important;min-width:44px!important}a.btn{display:inline-flex;align-items:center;justify-content:center}}@media(max-width:1100px){.topbar{padding-inline:16px}}@media(max-width:1100px){.topbar{flex-wrap:wrap}.topbar nav{width:100%;flex-wrap:wrap}}</style>
+<style>@media(pointer:coarse){button,.btn{min-height:44px!important;min-width:44px!important}a.btn{display:inline-flex;align-items:center;justify-content:center}}@media(max-width:1100px){.topbar{padding-inline:16px}}@media(max-width:1100px){.topbar{flex-wrap:wrap}.topbar nav{width:100%;flex-wrap:wrap}}
+/* Contrast refinements (navy/gold): distinct dark card surfaces and
+   borders, brand split (background vs text), placeholders, focus rings,
+   note and quiz selected states. */
+:root{--line:#A9BCD2;--line-strong:#7C93B0}
+html[data-theme="dark"]{--surface:#1C2E4D;--surface-2:#243A5E;--muted:#A3B3C7;--line:#52749E;--line-strong:#5B7FA8;--brand:#2563EB;--good:#2FBF8F;--bad:#F26D5B}
+/* brand-as-text in dark (brand token now tuned for white text on it) */
+html[data-theme="dark"] main a{color:#8FBBFF}
+html[data-theme="dark"] .amr-stats-num,html[data-theme="dark"] .amr-stats-chart-val,html[data-theme="dark"] .amr-stats b{color:#8FBBFF}
+html[data-theme="dark"] .result .big,html[data-theme="dark"] .result .row.big b,html[data-theme="dark"] .slider-val,html[data-theme="dark"] .badge.applied,html[data-theme="dark"] .count-chip b{color:#8FBBFF}
+html[data-theme="dark"] .lang-menu [role="menuitemradio"] .lang-check{color:#FFD666}
+/* placeholders (were UA default #757575 = 3.46:1 in dark) */
+::placeholder{color:#5B6B7C;opacity:1}
+html[data-theme="dark"] ::placeholder{color:#9FB0C6}
+/* visible keyboard focus (was: no outline, no shadow) */
+:focus-visible{outline:3px solid #92600A;outline-offset:2px}
+html[data-theme="dark"] :focus-visible{outline-color:#E9B949}
+/* gold button boundary in light (was 1.39:1 vs page) */
+.btn.primary,.btn.gold{border-color:#92600A}
+/* hero stat tiles: stronger separation on the navy gradient (both themes) */
+.stat{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38)}
+/* cross-site nav separator (was 3.13:1) */
+.amui-xnav-sep{color:#9DB4D0}
+/* blue note in dark (hr-personnel had no dark override: 1.03:1) */
+html[data-theme="dark"] .note.blue{background:#173A5E;border-color:#5B7FA8;color:var(--ink)}
+/* quiz answer states in dark: clear border + inner ring, no layout shift */
+html[data-theme="dark"] .opt.correct{border-color:#2FBF8F;box-shadow:inset 0 0 0 1px #2FBF8F}
+html[data-theme="dark"] .opt.wrong{border-color:#F26D5B;box-shadow:inset 0 0 0 1px #F26D5B}
+/* quiz options are buttons: boundary uses the strong line (3.26:1 dark / 3.15:1 light) */
+.opt{border-color:var(--line-strong)}
+/* light notes: gold/blue borders were ~1.3-1.8:1 against the card */
+html:not([data-theme="dark"]) .note{border-color:#92600A}
+html:not([data-theme="dark"]) .note.blue{border-color:#4A7CA8}
+/* language menu: selected row gets a surface tint, not just the check glyph */
+.lang-menu [role="menuitemradio"].on{background:var(--surface-2)}
+.lang-menu [role="menuitemradio"].on .lang-check{color:var(--gold-text)}
+/* Anchor clearance under the sticky header (height measured live
+   into --hdrH) and 44px touch targets. */
+:root{--hdrH:96px}
+section[id],.card[id],div[id]{scroll-margin-top:calc(var(--hdrH) + 12px)}
+input:not([type="checkbox"]):not([type="range"]):not([type="radio"]),select{min-height:44px}
+.amui-xnav a,.amui-xfoot-links a{min-width:44px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Table gridlines, compact mobile header, inline-link tap area */
+:root{--line-grid:#6B82A1}
+html[data-theme="dark"]{--line-grid:#6B8DB5}
+th,td{border-color:var(--line-grid)}
+.table-wrap{border-color:var(--line-grid)}
+main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,footer p a{padding-block:10px}
+@media(max-width:640px){
+  .topbar{padding:8px 0;gap:8px;flex-wrap:wrap}
+  .topbar .brand{font-size:1.05rem;min-width:0;flex:1 1 130px;line-height:1.25}
+  .topbar .btn{padding:6px 8px}
+  .topbar nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline-start:0;padding-bottom:2px}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:8px 10px}
+  .topbar .btn{min-height:44px}
+}
+
+</style>
+
+
+
+
 </head>
 <body>
 <nav class="amui-xnav" aria-label="Amr Mahdey's sites">
@@ -470,7 +533,7 @@ a.btn{display:inline-block}
         </select>
       </div>
       <div class="table-wrap"><table>
-        <thead><tr><th data-i18n="thCompany">Company</th><th data-i18n="thRole">Job</th><th data-i18n="thCountry">Country</th><th data-i18n="thStatus">Status</th><th data-i18n="thDate">Date</th><th></th></tr></thead>
+        <thead><tr><th data-i18n="thCompany">Company</th><th data-i18n="thRole">Job</th><th data-i18n="thCountry">Country</th><th data-i18n="thStatus">Status</th><th data-i18n="thDate">Date</th><th><span class="sr-only" data-i18n="thActions">Actions</span></th></tr></thead>
         <tbody id="trBody"></tbody>
       </table></div>
       <p id="trEmpty" style="margin-top:10px;color:var(--muted)" data-i18n="trEmpty">You haven't recorded any application yet — add the first job you applied for from the form above.</p>
@@ -632,7 +695,7 @@ trCompanyLbl:"Company *",trCompanyPh:"Company name",trRoleLbl:"Job *",trCountryL
 ctryOther:"Egypt — other",
 stApplied:"Applied",stInterview:"Interview",stOffer:"Offer",stRejected:"Rejected",
 trAddBtn:"Add application",trClearBtn:"Clear all applications",trFilterLbl:"Filter by status",filterAll:"All",
-thCompany:"Company",thRole:"Job",thCountry:"Country",thStatus:"Status",thDate:"Date",
+thCompany:"Company",thRole:"Job",thCountry:"Country",thStatus:"Status",thDate:"Date",thActions:"Actions",
 trEmpty:"You haven't recorded any application yet — add the first job you applied for from the form above.",
 iTitle:"🎤 Interview questions — 17 questions with model answers",
 iLead:"Click any question to show the short model answer. Learn the idea and say it in your own words — don't memorise it word for word.",
@@ -756,7 +819,7 @@ trCompanyLbl:"الشركة *",trCompanyPh:"اسم الشركة",trRoleLbl:"ال�
 ctryOther:"مصر — أخرى",
 stApplied:"قدمت (Applied)",stInterview:"مقابلة (Interview)",stOffer:"عرض (Offer)",stRejected:"رفض (Rejected)",
 trAddBtn:"أضف التقديم",trClearBtn:"مسح كل التقديمات",trFilterLbl:"فلترة حسب الحالة",filterAll:"الكل",
-thCompany:"الشركة",thRole:"الوظيفة",thCountry:"الدولة",thStatus:"الحالة",thDate:"التاريخ",
+thCompany:"الشركة",thRole:"الوظيفة",thCountry:"الدولة",thStatus:"الحالة",thDate:"التاريخ",thActions:"إجراءات",
 trEmpty:"لسه ما سجلت أي تقديم — أضف أول وظيفة قدمت عليها من النموذج فوق.",
 iTitle:"🎤 أسئلة المقابلات — 17 سؤالاً بإجابات نموذجية",
 iLead:"اضغط على أي سؤال لعرض الإجابة النموذجية المختصرة. احفظ الفكرة، وقدّمها بكلامك أنت — لا تحفظ حرفياً.",
@@ -863,7 +926,7 @@ trCompanyLbl:"Entreprise *",trCompanyPh:"Nom de l'entreprise",trRoleLbl:"Poste *
 ctryOther:"Égypte — autre",
 stApplied:"Candidature envoyée",stInterview:"Entretien",stOffer:"Offre",stRejected:"Refus",
 trAddBtn:"Ajouter la candidature",trClearBtn:"Tout effacer",trFilterLbl:"Filtrer par statut",filterAll:"Tout",
-thCompany:"Entreprise",thRole:"Poste",thCountry:"Pays",thStatus:"Statut",thDate:"Date",
+thCompany:"Entreprise",thRole:"Poste",thCountry:"Pays",thStatus:"Statut",thDate:"Date",thActions:"Actions",
 iTitle:"🎤 Questions d'entretien — 17 questions avec réponses types",
 wTitle:"🔍 Où chercher un emploi — guide général",
 w7t:"Forasna (فرصنا)",w8t:"Pages carrières des entreprises",
@@ -904,7 +967,7 @@ trCompanyLbl:"Azienda *",trCompanyPh:"Nome dell'azienda",trRoleLbl:"Ruolo *",trC
 ctryOther:"Egitto — altro",
 stApplied:"Candidatura inviata",stInterview:"Colloquio",stOffer:"Offerta",stRejected:"Rifiuto",
 trAddBtn:"Aggiungi candidatura",trClearBtn:"Cancella tutte",trFilterLbl:"Filtra per stato",filterAll:"Tutte",
-thCompany:"Azienda",thRole:"Ruolo",thCountry:"Paese",thStatus:"Stato",thDate:"Data",
+thCompany:"Azienda",thRole:"Ruolo",thCountry:"Paese",thStatus:"Stato",thDate:"Data",thActions:"Azioni",
 iTitle:"🎤 Domande di colloquio — 17 domande con risposte modello",
 wTitle:"🔍 Dove cercare lavoro — guida generale",
 w7t:"Forasna (فرصنا)",w8t:"Pagine carriere delle aziende",
@@ -945,7 +1008,7 @@ trCompanyLbl:"Empresa *",trCompanyPh:"Nombre de la empresa",trRoleLbl:"Puesto *"
 ctryOther:"Egipto — otro",
 stApplied:"Solicitud enviada",stInterview:"Entrevista",stOffer:"Oferta",stRejected:"Rechazo",
 trAddBtn:"Añadir solicitud",trClearBtn:"Borrar todo",trFilterLbl:"Filtrar por estado",filterAll:"Todo",
-thCompany:"Empresa",thRole:"Puesto",thCountry:"País",thStatus:"Estado",thDate:"Fecha",
+thCompany:"Empresa",thRole:"Puesto",thCountry:"País",thStatus:"Estado",thDate:"Fecha",thActions:"Acciones",
 iTitle:"🎤 Preguntas de entrevista — 17 preguntas con respuestas modelo",
 wTitle:"🔍 Dónde buscar empleo — guía general",
 w7t:"Forasna (فرصنا)",w8t:"Páginas de empleo de las empresas",
@@ -986,7 +1049,7 @@ trCompanyLbl:"Firma *",trCompanyPh:"Name der Firma",trRoleLbl:"Stelle *",trCount
 ctryOther:"Ägypten — sonstige",
 stApplied:"Beworben",stInterview:"Interview",stOffer:"Angebot",stRejected:"Absage",
 trAddBtn:"Bewerbung hinzufügen",trClearBtn:"Alle löschen",trFilterLbl:"Nach Status filtern",filterAll:"Alle",
-thCompany:"Firma",thRole:"Stelle",thCountry:"Land",thStatus:"Status",thDate:"Datum",
+thCompany:"Firma",thRole:"Stelle",thCountry:"Land",thStatus:"Status",thDate:"Datum",thActions:"Aktionen",
 iTitle:"🎤 Interviewfragen — 17 Fragen mit Musterantworten",
 wTitle:"🔍 Wo nach Jobs suchen — allgemeine Anleitung",
 w7t:"Forasna (فرصنا)",w8t:"Karriereseiten der Firmen",
@@ -1027,7 +1090,7 @@ trCompanyLbl:"Şirket *",trCompanyPh:"Şirket adı",trRoleLbl:"İş *",trCountry
 ctryOther:"Mısır — diğer",
 stApplied:"Başvuruldu",stInterview:"Mülakat",stOffer:"Teklif",stRejected:"Ret",
 trAddBtn:"Başvuru ekle",trClearBtn:"Tümünü temizle",trFilterLbl:"Duruma göre filtrele",filterAll:"Tümü",
-thCompany:"Şirket",thRole:"İş",thCountry:"Ülke",thStatus:"Durum",thDate:"Tarih",
+thCompany:"Şirket",thRole:"İş",thCountry:"Ülke",thStatus:"Durum",thDate:"Tarih",thActions:"İşlemler",
 iTitle:"🎤 Mülakat soruları — örnek cevaplı 17 soru",
 wTitle:"🔍 İş nerede aranır — genel rehber",
 w7t:"Forasna (فرصنا)",w8t:"Şirket kariyer sayfaları",
@@ -1823,6 +1886,15 @@ var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 
     window.amrStatsAppId = APP_ID;
   } catch (e) {}
 })();
+</script>
+
+<script>
+/* Keep anchor clearance in sync with the sticky header height
+   (the header height varies by language and viewport). */
+(function(){function setH(){var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdrH',h.getBoundingClientRect().height+'px');}
+setH();window.addEventListener('resize',setH);window.addEventListener('load',setH);
+new MutationObserver(setH).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','data-theme']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setH);})();
 </script>
 </body>
 </html>
