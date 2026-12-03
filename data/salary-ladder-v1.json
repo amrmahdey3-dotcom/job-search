@@ -23,9 +23,9 @@
     },
     "climbsTo": 15000,
     "with1to2YearsExperience": {
-      "min": 15000,
-      "max": 20000,
-      "note": "sometimes"
+      "min": 10000,
+      "max": 15000,
+      "note": "published ads for 1-2 years of experience show about 10,000 (Dec 2026 spot-check); the former 15,000-20,000 \"sometimes\" band was removed as unsupported"
     },
     "hourlyWageNet": {
       "amount": 34,
@@ -42,26 +42,24 @@
   },
   "egyptBpo": {
     "currency": "EGP net / month",
-    "track": "BPO phone support, English B2/C1 (e.g. Teleperformance, New Cairo)",
+    "track": "BPO phone support, English B1+ (e.g. Teleperformance, New Cairo, per published ad)",
     "range": {
       "min": 19000,
-      "max": 19500,
+      "max": 19000,
       "includes": "KPIs"
     },
-    "requirements": "No tech experience or certs required. B2/C1 English + university degree + flexibility for rotating and night shifts.",
-    "breakdown": {
-      "base": 13500,
-      "kpis": 5500,
-      "transport": "provided",
-      "quarterlyBonusUpTo": "EUR 195"
-    },
+    "requirements": "No tech experience or certs required. English B1 or above + university degree (or undergrad) + flexibility for rotating shifts, per the published ad.",
     "frenchAccount": {
       "range": {
         "min": null,
-        "max": 31975
+        "max": 32000
       },
       "requirement": "B2 French + B1 English",
-      "note": "A LANGUAGE premium, not a normal IT support salary."
+      "note": "A LANGUAGE premium, not a normal IT support salary. About 32,000 EGP net per recruiter job ads."
+    },
+    "breakdown": {
+      "transport": "provided",
+      "quarterlyBonusUpTo": "EUR 195"
     }
   },
   "gulf": [
@@ -81,11 +79,11 @@
       "region": "Qatar",
       "role": "IT Support / Help Desk",
       "range": {
-        "min": 3000,
-        "max": 4500
+        "min": 2400,
+        "max": 3600
       },
       "currency": "QAR / month",
-      "note": "Doha ad. Indeed average ~4,214 (45 salaries, 4 Nov 2026). Legal minimum 1,800 total is a floor, not an IT salary."
+      "note": "naukrigulf IT support assistant 2,400-3,600 (Dec 2026); junior ad 2,000-2,500. Legal minimum 1,800 total is a floor, not an IT salary."
     },
     {
       "id": "kw",
