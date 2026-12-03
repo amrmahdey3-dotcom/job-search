@@ -314,13 +314,8 @@ th,td{border-color:var(--line-grid)}
 .table-wrap{border-color:var(--line-grid)}
 main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,footer p a{padding-block:10px}
 @media(max-width:640px){
-  .topbar{padding:8px 0;gap:8px;flex-wrap:wrap}
-  .topbar .brand{font-size:1.05rem;min-width:0;flex:1 1 130px;line-height:1.25}
-  .topbar .btn{padding:6px 8px}
-  .topbar nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline-start:0;padding-bottom:2px}
-  .topbar nav::-webkit-scrollbar{display:none}
-  .topbar nav a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:8px 10px}
-  .topbar .btn{min-height:44px}
+  .topbar{flex-wrap:wrap}
+  .topbar nav{order:3;width:100%;margin-inline-start:0}
 }
 
 </style>
@@ -328,6 +323,31 @@ main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,foote
 
 
 
+
+<style>
+/* 2026-12-03 fix preview — header navigation reachability + compact mobile header.
+   Nav rows wrap (never scroll off-screen) so all 18 links stay reachable at 390px;
+   <=640px uses a compact grid (44px targets kept) so the sticky header stays slim.
+   Gold :focus-visible ring keeps focus visible; --hdrH is measured live for anchors. */
+@media (max-width:1400px){
+  .topbar nav{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
+}
+@media (max-width:640px){
+  .topbar{padding:6px 0;gap:6px}
+  .topbar .brand{flex:1 1 0;min-width:0;white-space:normal;font-size:.88rem;line-height:1.2}
+  .topbar .btn{padding:6px;font-size:.9rem}
+  #themeBtn{padding:6px}
+  .topbar nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .topbar nav a{display:inline-flex;align-items:center;justify-content:center;min-width:0;padding:4px;text-align:center;white-space:normal;line-height:1.25;font-size:.8rem}
+  .amui-xnav-row{display:grid;grid-template-columns:repeat(5,1fr);overflow-x:visible;white-space:normal;padding:4px 8px;gap:2px}
+  .amui-xnav-brand,.amui-xnav-row a.amui-xlink{display:inline-flex;align-items:center;justify-content:center;min-width:0;padding:4px;text-align:center;white-space:normal;line-height:1.25}
+  .amui-xnav-brand{grid-column:span 2;font-size:.85rem}
+  .amui-xnav-row a.amui-xlink{font-size:.8rem}
+  .amui-xnav-sep{display:none}
+  [dir="rtl"] .topbar nav,[dir="rtl"] .amui-xnav,[dir="rtl"] .amui-xnav-row{-webkit-mask-image:none;mask-image:none}
+}
+header :focus-visible,.amui-xnav :focus-visible{outline:3px solid var(--gold,#FFD666);outline-offset:2px}
+</style>
 </head>
 <body>
 <nav class="amui-xnav" aria-label="Amr Mahdey's sites">
@@ -420,7 +440,7 @@ main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,foote
 <section id="salary">
   <div class="wrap">
     <h2 data-i18n="sTitle">💰 Salary ladder — sourced figures only</h2>
-    <p class="lead" data-i18n="sLead">Salary is a ladder, minimum first — "from X to Y", not a single number. Every figure here is verified; there is no invented number on this page.</p>
+    <p class="lead" data-i18n="sLead">Salary is a ladder, minimum first — "from X to Y", not a single number. Every figure here is sourced; there is no invented number on this page.</p>
     <div class="grid cols-2">
       <div class="card">
         <h3 data-i18n="sEgTitle">Egypt — IT Support (EGP per month)</h3>
@@ -442,7 +462,7 @@ main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,foote
           <tr><td data-i18n="c3t">Bahrain</td><td data-i18n="gBhR">From 280 to 400 Bahraini dinars — low confidence</td></tr>
           <tr><td data-i18n="c4t">Qatar</td><td data-i18n="gQaR">From 2,400 to 3,600 Qatari riyals</td></tr>
         </table></div>
-        <p style="margin-top:10px" data-i18n="sGulfNote">These are indicative ranges from the salary ladder in the app (Hub DEF_RANGES — data/salary-ladder-v1.json), not survey ranges — read the ad itself and the cost of living before accepting. The Kuwait and Bahrain ranges are low confidence: general evidence only, with no specific verified ad. Sources: National Council for Wages minimum-wage decision (Cairo Governorate announcement, 16 November 2026); salary ranges from published job ads spot-checked December 2026 (forasna, stjegypt, LinkedIn), PayScale and Indeed Saudi Arabia (November 2026), and naukrigulf for Qatar.</p>
+        <p style="margin-top:10px" data-i18n="sGulfNote">These are indicative ranges from the salary ladder in the app (Hub DEF_RANGES — data/salary-ladder-v1.json), not survey ranges — read the ad itself and the cost of living before accepting. The Kuwait and Bahrain ranges are low confidence: general evidence only, with no specific sourced ad. Sources: National Council for Wages minimum-wage decision (Cairo Governorate announcement, 16 November 2026); salary ranges from published job ads spot-checked December 2026 (forasna, stjegypt, LinkedIn), PayScale and Indeed Saudi Arabia (November 2026), and naukrigulf for Qatar.</p>
       </div>
     </div>
     <div class="card" style="margin-top:14px">
@@ -450,7 +470,7 @@ main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,foote
       <p data-i18n="sBpoBody">A completely different track from regular IT support: <b>up to 19,000 EGP net</b> including incentives (KPIs) per the published ad, and it asks for English at B1 or above. If your English is below that, focus on the regular IT support track and improve your English in parallel.</p>
       <p data-i18n="sFrBody">Separate track: French account (French B2 + English B1) — up to about 32,000 EGP net (per job ads). A language premium, not a normal IT support salary.</p>
     </div>
-    <div class="note" data-i18n="sNote">⚠️ Honestly: <b>certificates add no verified pay premium</b> — there is no verified figure saying a particular certificate raises your salary by a specific amount. What really raises your salary is hands-on experience and your English level. Don't pay thousands of pounds for a certificate hoping for an unguaranteed premium before you check that your target ads actually ask for it.</div>
+    <div class="note" data-i18n="sNote">⚠️ Honestly: <b>certificates add no sourced pay premium</b> — there is no sourced figure saying a particular certificate raises your salary by a specific amount. What really raises your salary is hands-on experience and your English level. Don't pay thousands of pounds for a certificate hoping for an unguaranteed premium before you check that your target ads actually ask for it.</div>
   </div>
 </section>
 
@@ -482,7 +502,7 @@ main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,foote
       <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcSalary()" data-i18n="calcBtn">Calculate expected salary</button></div>
       <div id="salErr"></div>
       <div class="result" id="salOut"></div>
-      <div class="note" data-i18n="calcNote">The rule from the ladder: Egypt with no experience from 5,000 to 8,500 EGP · with one year of experience from 8,500 to 15,000 EGP · with two years or more from 10,000 to 15,000 EGP (published ads for 1–2 years of experience show about 10,000). Gulf figures are indicative ranges from the app's ladder — Saudi Arabia from 7,000 to 10,000 riyals, Qatar from 2,400 to 3,600 riyals, Kuwait from 250 to 600 dinars, Bahrain from 280 to 400 dinars — and there is no verified range by years of experience, so the same range shows for every experience level. The Kuwait and Bahrain ranges are low confidence.</div>
+      <div class="note" data-i18n="calcNote">The rule from the ladder: Egypt with no experience from 5,000 to 8,500 EGP · with one year of experience from 8,500 to 15,000 EGP · with two years or more from 10,000 to 15,000 EGP (published ads for 1–2 years of experience show about 10,000). Gulf figures are indicative ranges from the app's ladder — Saudi Arabia from 7,000 to 10,000 riyals, Qatar from 2,400 to 3,600 riyals, Kuwait from 250 to 600 dinars, Bahrain from 280 to 400 dinars — and there is no sourced range by years of experience, so the same range shows for every experience level. The Kuwait and Bahrain ranges are low confidence.</div>
     </div>
   </div>
 </section>
@@ -672,22 +692,22 @@ q3:"<b>Your employer issues your work permit</b> — a work permit is required t
 q4:"<b>Sponsorship transfer and profession change</b> — also done via Qiwa, with your approval.",
 qNote:"⚠️ <b>Three rules before applying for any Saudi job:</b><br>\n    • <b>Read the nationality requirement first:</b> many graduate ads in Saudi Arabia explicitly require \"Saudi nationality\", and some training programs (such as Tamheer) are for Saudis only. Don't waste your time on an ad that doesn't apply to you.<br>\n    • <b>Your contract must be documented on Qiwa:</b> since 15 April 2026, only contracts documented electronically via Qiwa are recognised — make sure your contract is documented before you travel or start.<br>\n    • <b>Never pay any amount for a job offer:</b> a legitimate employer sponsors your visa. Anyone who asks you for money in exchange for a job is a scammer — end the conversation and report them.",
 sTitle:"💰 Salary ladder — sourced figures only",
-sLead:"Salary is a ladder, minimum first — \"from X to Y\", not a single number. Every figure here is verified; there is no invented number on this page.",
+sLead:"Salary is a ladder, minimum first — \"from X to Y\", not a single number. Every figure here is sourced; there is no invented number on this page.",
 sEgTitle:"Egypt — IT Support (EGP per month)",sEgH1:"Stage",sEgH2:"Monthly salary",
 eg1:"Starting point — some companies",eg1r:"From 5,000 EGP (Nov 2026 ads)",eg2:"Starting point — other companies",eg2r:"From 7,000 EGP",eg3:"Legal minimum wage, private sector — from 1 January 2027",eg3r:"8,500 EGP",eg4:"With experience, gradually",eg4r:"Up to 15,000 EGP",
 sEgSum:"Bottom line: from <b>5,000</b> to <b>15,000 EGP</b>, depending on the company and your experience. The 5,000 and 7,000 starting points are November 2026 ads, not the legal floor; the legal minimum is 8,500 EGP from 1 January 2027.",
 sGulfTitle:"The Gulf — indicative figures",sGulfH1:"Country",sGulfH2:"Indicative range",
 gSaR:"From 7,000 to 10,000 Saudi riyals (total / monthly)",gKwR:"From 250 to 600 Kuwaiti dinars — low confidence",gBhR:"From 280 to 400 Bahraini dinars — low confidence",gQaR:"From 2,400 to 3,600 Qatari riyals",
-sGulfNote:"These are indicative ranges from the salary ladder in the app (Hub DEF_RANGES — data/salary-ladder-v1.json), not survey ranges — read the ad itself and the cost of living before accepting. The Kuwait and Bahrain ranges are low confidence: general evidence only, with no specific verified ad. Sources: National Council for Wages minimum-wage decision (Cairo Governorate announcement, 16 November 2026); salary ranges from published job ads spot-checked December 2026 (forasna, stjegypt, LinkedIn), PayScale and Indeed Saudi Arabia (November 2026), and naukrigulf for Qatar.",
+sGulfNote:"These are indicative ranges from the salary ladder in the app (Hub DEF_RANGES — data/salary-ladder-v1.json), not survey ranges — read the ad itself and the cost of living before accepting. The Kuwait and Bahrain ranges are low confidence: general evidence only, with no specific sourced ad. Sources: National Council for Wages minimum-wage decision (Cairo Governorate announcement, 16 November 2026); salary ranges from published job ads spot-checked December 2026 (forasna, stjegypt, LinkedIn), PayScale and Indeed Saudi Arabia (November 2026), and naukrigulf for Qatar.",
 sBpoTitle:"A separate track: BPO in English (B1+)",
 sBpoBody:"A completely different track from regular IT support: <b>up to 19,000 EGP net</b> including incentives (KPIs) per the published ad, and it asks for English at B1 or above. If your English is below that, focus on the regular IT support track and improve your English in parallel.",sFrBody:"Separate track: French account (French B2 + English B1) — up to about 32,000 EGP net (per job ads). A language premium, not a normal IT support salary.",
-sNote:"⚠️ Honestly: <b>certificates add no verified pay premium</b> — there is no verified figure saying a particular certificate raises your salary by a specific amount. What really raises your salary is hands-on experience and your English level. Don't pay thousands of pounds for a certificate hoping for an unguaranteed premium before you check that your target ads actually ask for it.",
+sNote:"⚠️ Honestly: <b>certificates add no sourced pay premium</b> — there is no sourced figure saying a particular certificate raises your salary by a specific amount. What really raises your salary is hands-on experience and your English level. Don't pay thousands of pounds for a certificate hoping for an unguaranteed premium before you check that your target ads actually ask for it.",
 calcTitle:"🧮 Salary calculator — try it yourself",
 calcLead:"Choose the country and years of experience, and the calculator shows you the expected range from the ladder above. All calculations happen on your device, and no server receives your data.",
 calcCountryLbl:"Country / track",optEg:"Egypt — IT Support",optBpo:"Egypt — BPO track (English B1+)",optFr:"Egypt — French account (French B2 + English B1)",
 calcExpLbl:"Years of experience",exp0:"0 — fresh graduate / no experience",exp1:"1 year",exp2:"2 years or more",
 calcBtn:"Calculate expected salary",
-calcNote:"The rule from the ladder: Egypt with no experience from 5,000 to 8,500 EGP · with one year of experience from 8,500 to 15,000 EGP · with two years or more from 10,000 to 15,000 EGP (published ads for 1–2 years of experience show about 10,000). Gulf figures are indicative ranges from the app's ladder — Saudi Arabia from 7,000 to 10,000 riyals, Qatar from 2,400 to 3,600 riyals, Kuwait from 250 to 600 dinars, Bahrain from 280 to 400 dinars — and there is no verified range by years of experience, so the same range shows for every experience level. The Kuwait and Bahrain ranges are low confidence.",
+calcNote:"The rule from the ladder: Egypt with no experience from 5,000 to 8,500 EGP · with one year of experience from 8,500 to 15,000 EGP · with two years or more from 10,000 to 15,000 EGP (published ads for 1–2 years of experience show about 10,000). Gulf figures are indicative ranges from the app's ladder — Saudi Arabia from 7,000 to 10,000 riyals, Qatar from 2,400 to 3,600 riyals, Kuwait from 250 to 600 dinars, Bahrain from 280 to 400 dinars — and there is no sourced range by years of experience, so the same range shows for every experience level. The Kuwait and Bahrain ranges are low confidence.",
 trTitle:"📋 Application tracker — record every job you applied for",
 trLead:"Record the company, job, country and status, and change the status when they reply. Your data is saved in your browser only (localStorage) — nothing is sent to any server.",
 trCompanyLbl:"Company *",trCompanyPh:"Company name",trRoleLbl:"Job *",trCountryLbl:"Country",trStatusLbl:"Status",
@@ -768,10 +788,10 @@ calcErr:"Choose the country and years of experience.",outCountry:"Country / trac
 exp0s:"0 — no experience",exp1s:"1 year",exp2s:"2 years or more",
 noteBpo:"A separate track that requires English B1+ — the salary is net, including incentives.",noteFr:"A language premium, not a normal IT support salary — requires French B2 + English B1.",
 noteInd:"Indicative range from the app's ladder, not a survey range — read the ad and the cost of living before accepting.",
-noteIndLow:" Low confidence: general evidence only, with no specific verified ad. Sources: National Council for Wages minimum-wage decision (Cairo Governorate announcement, 16 November 2026); salary ranges from published job ads spot-checked December 2026 (forasna, stjegypt, LinkedIn), PayScale and Indeed Saudi Arabia (November 2026), and naukrigulf for Qatar.",
+noteIndLow:" Low confidence: general evidence only, with no specific sourced ad. Sources: National Council for Wages minimum-wage decision (Cairo Governorate announcement, 16 November 2026); salary ranges from published job ads spot-checked December 2026 (forasna, stjegypt, LinkedIn), PayScale and Indeed Saudi Arabia (November 2026), and naukrigulf for Qatar.",
 noteEg0:"8,500 EGP is the legal minimum wage for the private sector from 1 January 2027 — any offer below it is unlawful.",
 noteEg2:"The Egypt ladder tops out around 15,000 EGP; published ads for one or two years of experience show about 10,000 EGP, and no guarantee applies at every company.",
-noteEg:"Salary climbs gradually with experience — certificates add no verified pay premium.",
+noteEg:"Salary climbs gradually with experience — certificates add no sourced pay premium.",
 salFrom:"From",salTo:"to",salUpTo:"Up to",salIndic:"(indicative)",salLowConf:" — low confidence",
 errCompany:"Enter the company name.",errRole:"Enter the job title.",errStatus:"Invalid status.",
 countAll:"All",delBtn:"Delete",clearConfirm:"Delete all recorded applications?"
@@ -802,16 +822,16 @@ eg1:"البداية — بعض الشركات",eg1r:"من 5,000 جنيه (إعل
 sEgSum:"الخلاصة: من <b>5,000</b> إلى <b>15,000 جنيه</b> حسب الشركة والخبرة. نقطتا البداية 5,000 و7,000 من إعلانات نوفمبر 2026 وليستا الحد القانوني؛ والحد الأدنى القانوني 8,500 جنيه من 1 يناير 2027.",
 sGulfTitle:"الخليج — أرقام استرشادية",sGulfH1:"الدولة",sGulfH2:"النطاق الاسترشادي",
 gSaR:"من 7,000 إلى 10,000 ريال سعودي (إجمالي / شهرياً)",gKwR:"من 250 إلى 600 دينار كويتي — ثقة منخفضة",gBhR:"من 280 إلى 400 دينار بحريني — ثقة منخفضة",gQaR:"من 2,400 إلى 3,600 ريال قطري",
-sGulfNote:"هذه نطاقات استرشادية من سلم المرتبات في التطبيق (Hub DEF_RANGES — ملف data/salary-ladder-v1.json)، وليست نطاقات مسحية — راجع الإعلان نفسه وتكلفة المعيشة قبل القبول. نطاقا الكويت والبحرين بثقة منخفضة: أدلة عامة فقط، بلا إعلان موثق محدد. المصادر: قرار المجلس القومي للأجور بشأن الحد الأدنى للأجور (إعلان محافظة القاهرة الرسمي، 16 نوفمبر 2026)؛ ونطاقات المرتبات من إعلانات وظائف منشورة (تحقق عشوائي ديسمبر 2026: forasna وstjegypt وLinkedIn)، وPayScale وIndeed السعودية (نوفمبر 2026)، وnaukrigulf لقطر.",
+sGulfNote:"هذه نطاقات استرشادية من سلم المرتبات في التطبيق (Hub DEF_RANGES — ملف data/salary-ladder-v1.json)، وليست نطاقات مسحية — راجع الإعلان نفسه وتكلفة المعيشة قبل القبول. نطاقا الكويت والبحرين بثقة منخفضة: أدلة عامة فقط، بلا إعلان محدد له مصدر. المصادر: قرار المجلس القومي للأجور بشأن الحد الأدنى للأجور (إعلان محافظة القاهرة الرسمي، 16 نوفمبر 2026)؛ ونطاقات المرتبات من إعلانات وظائف منشورة (تحقق عشوائي ديسمبر 2026: forasna وstjegypt وLinkedIn)، وPayScale وIndeed السعودية (نوفمبر 2026)، وnaukrigulf لقطر.",
 sBpoTitle:"مسار منفصل: BPO بالإنجليزي (B1+)",
 sBpoBody:"مسار مختلف تماماً عن الدعم الفني العادي: <b>حتى 19,000 جنيه صافي</b> شامل الحوافز (KPIs) حسب الإعلان المنشور، ويشترط إنجليزي B1 فأعلى. لو إنجليزيتك أقل من كده، ركّز على مسار الدعم الفني العادي وطوّر إنجليزيتك بالتوازي.",sFrBody:"مسار منفصل: حساب فرنسي (فرنسية B2 + إنجليزية B1) — حتى نحو 32,000 جنيه صافي (حسب إعلانات التوظيف). علاوة لغة، وليست مرتب دعم فني عادي.",
-sNote:"⚠️ بصراحة: <b>الشهادات لا تضيف علاوة أجر موثقة</b> — لا يوجد رقم موثق يقول إن شهادة معينة ترفع المرتب بمبلغ محدد. اللي بيرفع المرتب فعلاً هو الخبرة العملية ومستوى الإنجليزي. لا تدفع آلاف الجنيهات في شهادة على أمل علاوة غير مضمونة قبل ما تتأكد إن الإعلانات المستهدفة تطلبها فعلاً.",
+sNote:"⚠️ بصراحة: <b>الشهادات لا تضيف علاوة أجر لها مصدر</b> — لا يوجد رقم له مصدر يقول إن شهادة معينة ترفع المرتب بمبلغ محدد. اللي بيرفع المرتب فعلاً هو الخبرة العملية ومستوى الإنجليزي. لا تدفع آلاف الجنيهات في شهادة على أمل علاوة غير مضمونة قبل ما تتأكد إن الإعلانات المستهدفة تطلبها فعلاً.",
 calcTitle:"🧮 حاسبة المرتب — جرّب بنفسك",
 calcLead:"اختار الدولة وسنوات الخبرة، والحاسبة تطلع لك النطاق المتوقع من السلّم فوق. كل الحسابات بتتم على جهازك، وأي خادم لا يستقبل بياناتك.",
 calcCountryLbl:"الدولة / المسار",optEg:"مصر — IT Support",optBpo:"مصر — مسار BPO (إنجليزي B1+)",optFr:"مصر — حساب فرنسي (فرنسية B2 + إنجليزية B1)",
 calcExpLbl:"سنوات الخبرة",exp0:"0 — حديث تخرج / بدون خبرة",exp1:"1 سنة",exp2:"سنتان أو أكثر",
 calcBtn:"احسب المرتب المتوقع",
-calcNote:"القاعدة من السلّم: مصر بدون خبرة من 5,000 إلى 8,500 جنيه · بسنة خبرة من 8,500 إلى 15,000 جنيه · بسنتين أو أكثر من 10,000 إلى 15,000 جنيه (إعلانات الخبرة 1–2 سنة المنشورة تظهر نحو 10,000). أرقام الخليج نطاقات استرشادية من سلم التطبيق — السعودية من 7,000 إلى 10,000 ريال، قطر من 2,400 إلى 3,600 ريال، الكويت من 250 إلى 600 دينار، البحرين من 280 إلى 400 دينار — ولا يوجد نطاق موثق حسب سنوات الخبرة، لذلك يظهر النطاق نفسه لكل مستويات الخبرة. نطاقا الكويت والبحرين بثقة منخفضة.",
+calcNote:"القاعدة من السلّم: مصر بدون خبرة من 5,000 إلى 8,500 جنيه · بسنة خبرة من 8,500 إلى 15,000 جنيه · بسنتين أو أكثر من 10,000 إلى 15,000 جنيه (إعلانات الخبرة 1–2 سنة المنشورة تظهر نحو 10,000). أرقام الخليج نطاقات استرشادية من سلم التطبيق — السعودية من 7,000 إلى 10,000 ريال، قطر من 2,400 إلى 3,600 ريال، الكويت من 250 إلى 600 دينار، البحرين من 280 إلى 400 دينار — ولا يوجد نطاق له مصدر حسب سنوات الخبرة، لذلك يظهر النطاق نفسه لكل مستويات الخبرة. نطاقا الكويت والبحرين بثقة منخفضة.",
 trTitle:"📋 متتبع التقديمات — سجّل كل وظيفة قدمت عليها",
 trLead:"سجّل الشركة والوظيفة والدولة والحالة، وغيّر الحالة لما يردّوا عليك. بياناتك محفوظة في متصفحك فقط (localStorage) — ولا شيء يُرسل لأي سيرفر.",
 trCompanyLbl:"الشركة *",trCompanyPh:"اسم الشركة",trRoleLbl:"الوظيفة *",trCountryLbl:"الدولة",trStatusLbl:"الحالة",
@@ -892,10 +912,10 @@ calcErr:"اختار الدولة وسنوات الخبرة.",outCountry:"الد�
 exp0s:"0 — بدون خبرة",exp1s:"1 سنة",exp2s:"سنتان أو أكثر",
 noteBpo:"مسار منفصل يشترط إنجليزي B1+ — الراتب صافي شامل الحوافز.",noteFr:"علاوة لغة، وليست مرتب دعم فني عادي — يشترط فرنسية B2 + إنجليزية B1.",
 noteInd:"نطاق استرشادي من سلم التطبيق، وليس نطاقاً مسحياً — راجع الإعلان وتكلفة المعيشة قبل القبول.",
-noteIndLow:" ثقة منخفضة: أدلة عامة فقط، بلا إعلان موثق محدد. المصادر: قرار المجلس القومي للأجور بشأن الحد الأدنى للأجور (إعلان محافظة القاهرة الرسمي، 16 نوفمبر 2026)؛ ونطاقات المرتبات من إعلانات وظائف منشورة (تحقق عشوائي ديسمبر 2026: forasna وstjegypt وLinkedIn)، وPayScale وIndeed السعودية (نوفمبر 2026)، وnaukrigulf لقطر.",
+noteIndLow:" ثقة منخفضة: أدلة عامة فقط، بلا إعلان محدد له مصدر. المصادر: قرار المجلس القومي للأجور بشأن الحد الأدنى للأجور (إعلان محافظة القاهرة الرسمي، 16 نوفمبر 2026)؛ ونطاقات المرتبات من إعلانات وظائف منشورة (تحقق عشوائي ديسمبر 2026: forasna وstjegypt وLinkedIn)، وPayScale وIndeed السعودية (نوفمبر 2026)، وnaukrigulf لقطر.",
 noteEg0:"8,500 جنيه هو الحد الأدنى القانوني للقطاع الخاص من 1 يناير 2027 — أي عرض أقل منه غير قانوني.",
 noteEg2:"سلم مصر يصل إلى نحو 15,000 جنيه؛ وإعلانات الخبرة سنة أو سنتين المنشورة تظهر نحو 10,000 جنيه، ولا ضمان في كل الشركات.",
-noteEg:"المرتب يصعد تدريجياً مع الخبرة — الشهادات لا تضيف علاوة أجر موثقة.",
+noteEg:"المرتب يصعد تدريجياً مع الخبرة — الشهادات لا تضيف علاوة أجر لها مصدر.",
 salFrom:"من",salTo:"إلى",salUpTo:"حتى",salIndic:"(استرشادي)",salLowConf:" — ثقة منخفضة",
 errCompany:"اكتب اسم الشركة.",errRole:"اكتب اسم الوظيفة.",errStatus:"الحالة غير صحيحة.",
 countAll:"الكل",delBtn:"حذف",clearConfirm:"مسح كل التقديمات المسجلة؟"
@@ -911,7 +931,7 @@ c1t:"Arabie saoudite",c2t:"Koweït",c3t:"Bahreïn",c4t:"Qatar",c5t:"Menoufia",c6
 tagGulf:"Golfe",tagEgypt:"Égypte",
 cNote:"💡 Conseil : postulez à autant d'emplois vraiment adaptés que possible, et notez chaque candidature dans le suivi ci-dessous — pour savoir où vous avez postulé, qui a répondu et qui n'a pas encore répondu.",
 qTitle:"🇸🇦 Qiwa (قوى) — à connaître avant de travailler en Arabie saoudite",
-sTitle:"💰 Échelle des salaires — chiffres vérifiés uniquement",
+sTitle:"💰 Échelle des salaires — chiffres sourcés uniquement",
 sEgTitle:"Égypte — Support IT (EGP par mois)",sEgH1:"Étape",sEgH2:"Salaire mensuel",
 sGulfTitle:"Le Golfe — chiffres indicatifs",sGulfH1:"Pays",sGulfH2:"Fourchette indicative",
 gSaR:"De 7 000 à 10 000 riyals saoudiens (total / mensuel)",gKwR:"De 250 à 600 dinars koweïtiens — faible confiance",gBhR:"De 280 à 400 dinars bahreïnis — faible confiance",gQaR:"De 2 400 à 3 600 riyals qataris",
@@ -933,7 +953,7 @@ wLinkedTitle:"Comment chercher intelligemment sur LinkedIn",
 cvTitle:"📄 Conseils CV — avant de postuler",
 cvRulesTitle:"Règles rapides",cvBuildTitle:"Créez votre CV gratuitement",
 cvBtn1:"Ouvrir le créateur de CV →",cvBtn2:"Toutes les applis — Amr Mahdey Apps →",
-footNote:"Recherche d'emploi — Support IT — un site gratuit qui fonctionne dans le navigateur, sans qu'aucun serveur ne reçoive tes données ni abonnement. Les chiffres de cette page sont vérifiés uniquement — aucun chiffre inventé.",
+footNote:"Recherche d'emploi — Support IT — un site gratuit qui fonctionne dans le navigateur, sans qu'aucun serveur ne reçoive tes données ni abonnement. Les chiffres de cette page sont sourcés uniquement — aucun chiffre inventé.",
 footPortal:"Portail des applis",statsTitle:"Statistiques",
 calcErr:"Choisissez le pays et les années d'expérience.",outCountry:"Pays / voie",outExp:"Années d'expérience",outSalary:"Salaire mensuel prévu",
 exp0s:"0 — sans expérience",exp1s:"1 an",exp2s:"2 ans ou plus",
@@ -941,7 +961,7 @@ salFrom:"De",salTo:"à",salUpTo:"Jusqu'à",salIndic:"(indicatif)",salLowConf:" �
 errCompany:"Saisissez le nom de l'entreprise.",errRole:"Saisissez l'intitulé du poste.",errStatus:"Statut invalide.",
 countAll:"Tout",delBtn:"Supprimer",clearConfirm:"Supprimer toutes les candidatures enregistrées ?"
 ,
-metaDesc:"Guide gratuit pour trouver un emploi en support informatique en Égypte et dans le Golfe : les pays cibles dans l'ordre, une échelle de salaires vérifiée, un calculateur de salaire, un suivi de candidatures et des questions d'entretien.",
+metaDesc:"Guide gratuit pour trouver un emploi en support informatique en Égypte et dans le Golfe : les pays cibles dans l'ordre, une échelle de salaires sourcée, un calculateur de salaire, un suivi de candidatures et des questions d'entretien.",
 heroLead:"Un guide pratique pour les jeunes diplômés et les chercheurs d'emploi en support informatique en Égypte et dans le Golfe : connaître les pays cibles dans l'ordre, la vraie échelle de salaires, suivre ses candidatures et préparer l'entretien — sans chiffres inventés et sans fausses offres d'emploi.",
 cLead:"Postulez dans cet ordre : le Golfe d'abord, puis l'Égypte. Concentrez vos efforts sur les deux premières destinations avant de passer aux suivantes.",
 c1b:"Priorité absolue. Le plus grand marché du Golfe pour les emplois de support informatique.",
@@ -957,7 +977,7 @@ q2:"<b>Vous approuvez le contrat dans votre compte « Qiwa Individuals »</b> �
 q3:"<b>Votre employeur délivre votre permis de travail</b> — un permis de travail est requis pour renouveler votre iqama (permis de séjour), et il se renouvelle chaque année via Qiwa.",
 q4:"<b>Transfert de parrainage et changement de profession</b> — également effectués via Qiwa, avec votre accord.",
 qNote:"⚠️ <b>Trois règles avant de postuler à un emploi en Arabie saoudite :</b><br>• <b>Lisez d'abord la condition de nationalité :</b> beaucoup d'offres pour jeunes diplômés en Arabie saoudite exigent explicitement la « nationalité saoudienne », et certains programmes de formation (comme Tamheer) sont réservés aux Saoudiens. Ne perdez pas votre temps sur une offre qui ne vous concerne pas.<br>• <b>Votre contrat doit être enregistré sur Qiwa :</b> depuis le 15 avril 2026, seuls les contrats enregistrés électroniquement via Qiwa sont reconnus — assurez-vous que votre contrat est enregistré avant de voyager ou de commencer.<br>• <b>Ne payez jamais quoi que ce soit pour une offre d'emploi :</b> un employeur légitime parraine votre visa. Quiconque vous demande de l'argent en échange d'un emploi est un escroc — mettez fin à la conversation et signalez-le.",
-sLead:"Le salaire est une échelle, le minimum d'abord — « de X à Y », pas un chiffre unique. Chaque chiffre ici est vérifié ; il n'y a aucun chiffre inventé sur cette page.",
+sLead:"Le salaire est une échelle, le minimum d'abord — « de X à Y », pas un chiffre unique. Chaque chiffre ici est sourcé ; il n'y a aucun chiffre inventé sur cette page.",
 eg1:"Point de départ — certaines entreprises",
 eg1r:"À partir de 5 000 EGP",
 eg2:"Point de départ — d'autres entreprises",
@@ -967,12 +987,12 @@ eg3r:"8 500 EGP",
 eg4:"Avec l'expérience, progressivement",
 eg4r:"Jusqu'à 15 000 EGP",
 sEgSum:"En résumé : de <b>5 000</b> à <b>15 000 EGP</b>, selon l'entreprise et votre expérience.",
-sGulfNote:"Ce sont des fourchettes indicatives issues de l'échelle de salaires vérifiée de l'application (Hub DEF_RANGES — data/salary-ladder-v1.json), et non des fourchettes d'enquête — lisez l'offre elle-même et le coût de la vie avant d'accepter. Les fourchettes du Koweït et de Bahreïn sont de faible confiance : indices généraux seulement, sans offre vérifiée précise. Sources : décision du Conseil national des salaires sur le salaire minimum (annonce du gouvernorat du Caire, 16 novembre 2026) ; fourchettes de salaires tirées d'offres d'emploi publiées et contrôlées par sondage en décembre 2026 (forasna, stjegypt, LinkedIn), PayScale et Indeed Arabie saoudite (novembre 2026), et naukrigulf pour le Qatar.",
+sGulfNote:"Ce sont des fourchettes indicatives issues de l'échelle de salaires sourcée de l'application (Hub DEF_RANGES — data/salary-ladder-v1.json), et non des fourchettes d'enquête — lisez l'offre elle-même et le coût de la vie avant d'accepter. Les fourchettes du Koweït et de Bahreïn sont de faible confiance : indices généraux seulement, sans offre précise avec source. Sources : décision du Conseil national des salaires sur le salaire minimum (annonce du gouvernorat du Caire, 16 novembre 2026) ; fourchettes de salaires tirées d'offres d'emploi publiées et contrôlées par sondage en décembre 2026 (forasna, stjegypt, LinkedIn), PayScale et Indeed Arabie saoudite (novembre 2026), et naukrigulf pour le Qatar.",
 sBpoBody:"Une filière complètement différente du support informatique classique : <b>jusqu'à 19 000 EGP net</b> primes (KPI) comprises, selon l'offre publiée, avec un anglais de niveau B1 ou supérieur exigé. Si votre anglais est en dessous, concentrez-vous sur la filière support informatique classique et améliorez votre anglais en parallèle.",
 sFrBody:"Filière à part : compte francophone (français B2 + anglais B1) — jusqu'à environ 32 000 EGP net (selon des offres d'emploi). Une prime de langue, pas un salaire normal de support informatique.",
-sNote:"⚠️ Honnêtement : <b>les certifications n'apportent aucune prime de salaire vérifiée</b> — aucun chiffre vérifié ne dit qu'une certification précise augmente votre salaire d'un montant précis. Ce qui augmente vraiment votre salaire, c'est l'expérience pratique et votre niveau d'anglais. Ne payez pas des milliers de livres pour une certification dans l'espoir d'une prime non garantie avant d'avoir vérifié que vos offres cibles l'exigent vraiment.",
-calcLead:"Choisissez le pays et les années d'expérience, et le calculateur vous montre la fourchette attendue d'après l'échelle vérifiée ci-dessus. Tous les calculs se font sur votre appareil, sans qu'aucun serveur ne reçoive tes données.",
-calcNote:"La règle de l'échelle vérifiée : Égypte sans expérience de 5 000 à 8 500 EGP · avec un an d'expérience de 8 500 à 15 000 EGP · avec deux ans ou plus de 10 000 à 15 000 EGP (les offres publiées pour 1 à 2 ans d'expérience indiquent environ 10 000). Les chiffres du Golfe sont des fourchettes indicatives issues de l'échelle vérifiée de l'application — Arabie saoudite de 7 000 à 10 000 riyals, Qatar de 2 400 à 3 600 riyals, Koweït de 250 à 600 dinars, Bahreïn de 280 à 400 dinars — et il n'existe pas de fourchette vérifiée par années d'expérience, donc la même fourchette s'affiche pour tous les niveaux. Les fourchettes du Koweït et de Bahreïn sont de faible confiance.",
+sNote:"⚠️ Honnêtement : <b>les certifications n'apportent aucune prime de salaire sourcée</b> — aucun chiffre sourcé ne dit qu'une certification précise augmente votre salaire d'un montant précis. Ce qui augmente vraiment votre salaire, c'est l'expérience pratique et votre niveau d'anglais. Ne payez pas des milliers de livres pour une certification dans l'espoir d'une prime non garantie avant d'avoir vérifié que vos offres cibles l'exigent vraiment.",
+calcLead:"Choisissez le pays et les années d'expérience, et le calculateur vous montre la fourchette attendue d'après l'échelle sourcée ci-dessus. Tous les calculs se font sur votre appareil, sans qu'aucun serveur ne reçoive tes données.",
+calcNote:"La règle de l'échelle sourcée : Égypte sans expérience de 5 000 à 8 500 EGP · avec un an d'expérience de 8 500 à 15 000 EGP · avec deux ans ou plus de 10 000 à 15 000 EGP (les offres publiées pour 1 à 2 ans d'expérience indiquent environ 10 000). Les chiffres du Golfe sont des fourchettes indicatives issues de l'échelle sourcée de l'application — Arabie saoudite de 7 000 à 10 000 riyals, Qatar de 2 400 à 3 600 riyals, Koweït de 250 à 600 dinars, Bahreïn de 280 à 400 dinars — et il n'existe pas de fourchette sourcée par années d'expérience, donc la même fourchette s'affiche pour tous les niveaux. Les fourchettes du Koweït et de Bahreïn sont de faible confiance.",
 trLead:"Enregistrez l'entreprise, le poste, le pays et le statut, et changez le statut quand on vous répond. Vos données sont enregistrées dans votre navigateur uniquement (localStorage) — rien n'est envoyé à un serveur.",
 trEmpty:"Vous n'avez encore enregistré aucune candidature — ajoutez le premier emploi auquel vous avez postulé à l'aide du formulaire ci-dessus.",
 iLead:"Cliquez sur une question pour afficher la courte réponse type. Retenez l'idée et dites-la avec vos propres mots — ne l'apprenez pas par cœur.",
@@ -1024,7 +1044,7 @@ wl1:"<b>Cherchez avec des filtres, pas seulement des mots-clés :</b> après avo
 wl2:"<b>Activez l'alerte une seule fois :</b> configurez votre recherche idéale, puis activez les alertes emploi pour recevoir les nouvelles offres chaque jour ou chaque semaine — ne cherchez pas manuellement tous les jours. Vous pouvez créer jusqu'à 20 alertes.",
 wl3:"<b>Comprenez le bouton de candidature avant de cliquer :</b> « Easy Apply » = postuler dans LinkedIn avec votre profil (rapide mais générique) ; « Apply » = redirection vers le site de l'entreprise (plus long mais plus solide — vous joignez votre CV et une lettre de motivation adaptée). Pour les postes que vous visez vraiment, choisissez « Apply » sur le site de l'entreprise.",
 wl4:"<b>Vous ne pouvez pas annuler après l'envoi via LinkedIn :</b> relisez votre CV et vos réponses avant de cliquer — pas de modification ni de retrait après l'envoi.",
-wSafe:"⚠️ Avertissements de sécurité avant de postuler : ne payez jamais aucun frais pour un emploi — un vrai emploi ne demande jamais d'argent. N'envoyez pas de photo de votre pièce d'identité ni vos coordonnées bancaires avant un entretien de confiance. Et lisez l'annonce en entier : si elle exige un anglais courant et que votre niveau est intermédiaire, passez votre chemin — gardez votre temps pour celles qui vous correspondent vraiment.",
+wSafe:"⚠️ Avertissements de sécurité avant de postuler : ne payez jamais aucun frais pour un emploi — un vrai emploi ne demande jamais d'argent. N'envoyez pas de photo de votre pièce d'identité ni vos coordonnées bancaires avant un entretien avec un employeur de confiance. Et lisez l'annonce en entier : si elle exige un anglais courant et que votre niveau est intermédiaire, passez votre chemin — gardez votre temps pour celles qui vous correspondent vraiment.",
 cvLead:"Votre CV est la première impression — tenez-le sur une page, avec le même intitulé que l'annonce, et sans fautes.",
 cvR1:"Une page pour un jeune diplômé — une colonne, pas de tableaux complexes ni de photo (sauf si demandé).",
 cvR2:"L'intitulé sur votre CV doit correspondre exactement à celui de l'annonce (IT Support Specialist).",
@@ -1034,11 +1054,11 @@ cvR5:"Vérifiez l'orthographe, les dates et le nom de l'entreprise avant chaque 
 cvBuildBody:"Utilisez le CV Builder : modèles compatibles ATS, vérificateur de mots-clés, et export Word et PDF — il fonctionne dans le navigateur, sans compte.",
 noteBpo:"Une filière à part qui exige l'anglais B1+ — le salaire est net, primes comprises.",
 noteFr:"Une prime de langue, pas un salaire normal de support informatique — exige français B2 + anglais B1.",
-noteInd:"Fourchette indicative issue de l'échelle vérifiée de l'application, pas une fourchette d'enquête — lisez l'annonce et le coût de la vie avant d'accepter.",
-noteIndLow:"Faible confiance : indices généraux seulement, sans offre vérifiée précise. Sources : décision du Conseil national des salaires sur le salaire minimum (annonce du gouvernorat du Caire, 16 novembre 2026) ; fourchettes de salaires tirées d'offres d'emploi publiées et contrôlées par sondage en décembre 2026 (forasna, stjegypt, LinkedIn), PayScale et Indeed Arabie saoudite (novembre 2026), et naukrigulf pour le Qatar.",
+noteInd:"Fourchette indicative issue de l'échelle sourcée de l'application, pas une fourchette d'enquête — lisez l'annonce et le coût de la vie avant d'accepter.",
+noteIndLow:"Faible confiance : indices généraux seulement, sans offre précise avec source. Sources : décision du Conseil national des salaires sur le salaire minimum (annonce du gouvernorat du Caire, 16 novembre 2026) ; fourchettes de salaires tirées d'offres d'emploi publiées et contrôlées par sondage en décembre 2026 (forasna, stjegypt, LinkedIn), PayScale et Indeed Arabie saoudite (novembre 2026), et naukrigulf pour le Qatar.",
 noteEg0:"8 500 EGP est le salaire minimum légal du secteur privé à partir du 1er janvier 2027 — toute offre inférieure est illégale.",
 noteEg2:"L'échelle égyptienne plafonne autour de 15 000 EGP ; les offres publiées pour un ou deux ans d'expérience indiquent environ 10 000 EGP, et aucune garantie ne s'applique dans toutes les entreprises.",
-noteEg:"Le salaire monte progressivement avec l'expérience — les certifications n'apportent aucune prime de salaire vérifiée."},
+noteEg:"Le salaire monte progressivement avec l'expérience — les certifications n'apportent aucune prime de salaire sourcée."},
 it:{docTitle:"Ricerca di lavoro — Supporto IT | Amr Mahdey",
 xnavApps:"• App",xnavCcna:"Impara CCNA",xnavCv:"Creatore di CV",xnavJob:"Ricerca di lavoro",xnavHr:"HR e personale",xnavTools:"Strumenti gratuiti",xnavPortfolio:"Portfolio",xnavStore:"Store delle app",xnavEnglish:"Impara l'inglese",
 brandName:"Ricerca di lavoro",navCountries:"Paesi obiettivo",navQiwa:"Piattaforma Qiwa",navSalary:"Scala salariale",navCalc:"Calcolatore di stipendio",navTracker:"Registro candidature",navInterview:"Colloqui",navWhere:"Dove cercare",navCv:"Consigli per il CV",
@@ -1050,7 +1070,7 @@ c1t:"Arabia Saudita",c2t:"Kuwait",c3t:"Bahrein",c4t:"Qatar",c5t:"Menoufia",c6t:"
 tagGulf:"Golfo",tagEgypt:"Egitto",
 cNote:"💡 Consiglio: candidati a quanti più lavori davvero adatti puoi e annota ogni candidatura nel registro qui sotto — così sai dove ti sei candidato, chi ha risposto e chi non ha ancora risposto.",
 qTitle:"🇸🇦 Qiwa (قوى) — da conoscere prima di lavorare in Arabia Saudita",
-sTitle:"💰 Scala salariale — solo cifre verificate",
+sTitle:"💰 Scala salariale — solo cifre con fonte",
 sEgTitle:"Egitto — Supporto IT (EGP al mese)",sEgH1:"Fase",sEgH2:"Stipendio mensile",
 sGulfTitle:"Il Golfo — cifre indicative",sGulfH1:"Paese",sGulfH2:"Intervallo indicativo",
 gSaR:"Da 7.000 a 10.000 riyal sauditi (totale / mensile)",gKwR:"Da 250 a 600 dinari kuwaitiani — bassa affidabilità",gBhR:"Da 280 a 400 dinari bahreiniti — bassa affidabilità",gQaR:"Da 2.400 a 3.600 riyal qatarioti",
@@ -1072,7 +1092,7 @@ wLinkedTitle:"Come cercare su LinkedIn in modo intelligente",
 cvTitle:"📄 Consigli per il CV — prima di candidarti",
 cvRulesTitle:"Regole rapide",cvBuildTitle:"Crea il tuo CV gratis",
 cvBtn1:"Apri il creatore di CV →",cvBtn2:"Tutte le app — Amr Mahdey Apps →",
-footNote:"Ricerca di lavoro — Supporto IT — un sito gratuito che funziona nel browser, senza che alcun server riceva i tuoi dati e senza abbonamento. Le cifre in questa pagina sono solo verificate — nessuna cifra inventata.",
+footNote:"Ricerca di lavoro — Supporto IT — un sito gratuito che funziona nel browser, senza che alcun server riceva i tuoi dati e senza abbonamento. Le cifre in questa pagina sono solo cifre con fonte — nessuna cifra inventata.",
 footPortal:"Portale delle app",statsTitle:"Statistiche",
 calcErr:"Scegli il paese e gli anni di esperienza.",outCountry:"Paese / percorso",outExp:"Anni di esperienza",outSalary:"Stipendio mensile previsto",
 exp0s:"0 — senza esperienza",exp1s:"1 anno",exp2s:"2 anni o più",
@@ -1080,7 +1100,7 @@ salFrom:"Da",salTo:"a",salUpTo:"Fino a",salIndic:"(indicativo)",salLowConf:" —
 errCompany:"Inserisci il nome dell'azienda.",errRole:"Inserisci il titolo del ruolo.",errStatus:"Stato non valido.",
 countAll:"Tutte",delBtn:"Elimina",clearConfirm:"Eliminare tutte le candidature registrate?"
 ,
-metaDesc:"Guida gratuita per trovare lavoro nel supporto IT in Egitto e nel Golfo: i paesi di destinazione in ordine, una scala salariale verificata, un calcolatore di stipendio, un registro delle candidature e domande per il colloquio.",
+metaDesc:"Guida gratuita per trovare lavoro nel supporto IT in Egitto e nel Golfo: i paesi di destinazione in ordine, una scala salariale con fonte, un calcolatore di stipendio, un registro delle candidature e domande per il colloquio.",
 heroLead:"Una guida pratica per neolaureati e persone in cerca di lavoro nel supporto IT in Egitto e nel Golfo: conoscere i paesi di destinazione in ordine, la vera scala salariale, tenere traccia delle candidature e prepararsi al colloquio — senza cifre inventate e senza falsi annunci di lavoro.",
 cLead:"Candidati in quest'ordine: prima il Golfo, poi l'Egitto. Concentra i tuoi sforzi sulle prime due destinazioni prima di passare alle successive.",
 c1b:"Massima priorità. Il più grande mercato del Golfo per i lavori di supporto IT.",
@@ -1096,7 +1116,7 @@ q2:"<b>Approvi il contratto nel tuo account «Qiwa Individuals»</b> — accedi 
 q3:"<b>Il tuo datore di lavoro rilascia il permesso di lavoro</b> — il permesso di lavoro è necessario per rinnovare l'iqama (permesso di soggiorno) e si rinnova ogni anno tramite Qiwa.",
 q4:"<b>Trasferimento di sponsorizzazione e cambio di professione</b> — anch'essi effettuati tramite Qiwa, con la tua approvazione.",
 qNote:"⚠️ <b>Tre regole prima di candidarti a un lavoro in Arabia Saudita:</b><br>• <b>Leggi prima il requisito di nazionalità:</b> molti annunci per neolaureati in Arabia Saudita richiedono esplicitamente la «nazionalità saudita», e alcuni programmi di formazione (come Tamheer) sono solo per sauditi. Non sprecare tempo su un annuncio che non ti riguarda.<br>• <b>Il tuo contratto deve essere registrato su Qiwa:</b> dal 15 aprile 2026 sono riconosciuti solo i contratti registrati elettronicamente tramite Qiwa — assicurati che il tuo contratto sia registrato prima di partire o di iniziare.<br>• <b>Non pagare mai nessuna somma per un'offerta di lavoro:</b> un datore di lavoro legittimo sponsorizza il tuo visto. Chi ti chiede denaro in cambio di un lavoro è un truffatore — interrompi la conversazione e segnalalo.",
-sLead:"Lo stipendio è una scala, prima il minimo — «da X a Y», non un numero unico. Ogni cifra qui è verificata; in questa pagina non c'è nessun numero inventato.",
+sLead:"Lo stipendio è una scala, prima il minimo — «da X a Y», non un numero unico. Ogni cifra qui ha una fonte; in questa pagina non c'è nessun numero inventato.",
 eg1:"Punto di partenza — alcune aziende",
 eg1r:"Da 5,000 EGP",
 eg2:"Punto di partenza — altre aziende",
@@ -1106,12 +1126,12 @@ eg3r:"8,500 EGP",
 eg4:"Con l'esperienza, gradualmente",
 eg4r:"Fino a 15,000 EGP",
 sEgSum:"In sintesi: da <b>5,000</b> a <b>15,000 EGP</b>, a seconda dell'azienda e della tua esperienza.",
-sGulfNote:"Sono intervalli indicativi della scala salariale verificata dell'app (Hub DEF_RANGES — data/salary-ladder-v1.json), non intervalli da indagine — leggi l'annuncio stesso e il costo della vita prima di accettare. Gli intervalli di Kuwait e Bahrein hanno bassa affidabilità: solo indicazioni generali, senza uno specifico annuncio verificato. Fonti: decisione del Consiglio nazionale dei salari sul salario minimo (annuncio del governatorato del Cairo, 16 novembre 2026); intervalli salariali da annunci di lavoro pubblicati e controllati a campione a dicembre 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (novembre 2026) e naukrigulf per il Qatar.",
+sGulfNote:"Sono intervalli indicativi della scala salariale con fonte dell'app (Hub DEF_RANGES — data/salary-ladder-v1.json), non intervalli da indagine — leggi l'annuncio stesso e il costo della vita prima di accettare. Gli intervalli di Kuwait e Bahrein hanno bassa affidabilità: solo indicazioni generali, senza uno specifico annuncio con fonte. Fonti: decisione del Consiglio nazionale dei salari sul salario minimo (annuncio del governatorato del Cairo, 16 novembre 2026); intervalli salariali da annunci di lavoro pubblicati e controllati a campione a dicembre 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (novembre 2026) e naukrigulf per il Qatar.",
 sBpoBody:"Un percorso completamente diverso dal normale supporto IT: <b>fino a 19,000 EGP netti</b> inclusi gli incentivi (KPI) secondo l'annuncio pubblicato, e richiede inglese di livello B1 o superiore. Se il tuo inglese è inferiore, concentrati sul percorso normale di supporto IT e migliora l'inglese in parallelo.",
 sFrBody:"Percorso a parte: account francese (francese B2 + inglese B1) — fino a circa 32,000 EGP netti (secondo annunci di lavoro). Un premio linguistico, non un normale stipendio di supporto IT.",
-sNote:"⚠️ Onestamente: <b>le certificazioni non danno nessun premio salariale verificato</b> — non esiste una cifra verificata che dica che una certificazione specifica aumenta lo stipendio di un importo preciso. Ciò che fa davvero salire lo stipendio è l'esperienza pratica e il livello di inglese. Non pagare migliaia di sterline per una certificazione sperando in un premio non garantito prima di aver controllato che gli annunci che ti interessano la richiedano davvero.",
-calcLead:"Scegli il paese e gli anni di esperienza, e il calcolatore ti mostra l'intervallo atteso secondo la scala verificata qui sopra. Tutti i calcoli avvengono sul tuo dispositivo, senza che alcun server riceva i tuoi dati.",
-calcNote:"La regola della scala verificata: Egitto senza esperienza da 5,000 a 8,500 EGP · con un anno di esperienza da 8,500 a 15,000 EGP · con due anni o più da 10,000 a 15,000 EGP (gli annunci pubblicati per 1–2 anni di esperienza indicano circa 10,000). Le cifre del Golfo sono intervalli indicativi della scala verificata dell'app — Arabia Saudita da 7,000 a 10,000 riyal, Qatar da 2,400 a 3,600 riyal, Kuwait da 250 a 600 dinari, Bahrein da 280 a 400 dinari — e non esiste un intervallo verificato per anni di esperienza, quindi lo stesso intervallo compare per ogni livello. Gli intervalli di Kuwait e Bahrein hanno bassa affidabilità.",
+sNote:"⚠️ Onestamente: <b>le certificazioni non danno nessun premio salariale con fonte</b> — non esiste una cifra con fonte che dica che una certificazione specifica aumenta lo stipendio di un importo preciso. Ciò che fa davvero salire lo stipendio è l'esperienza pratica e il livello di inglese. Non pagare migliaia di sterline per una certificazione sperando in un premio non garantito prima di aver controllato che gli annunci che ti interessano la richiedano davvero.",
+calcLead:"Scegli il paese e gli anni di esperienza, e il calcolatore ti mostra l'intervallo atteso secondo la scala con fonte qui sopra. Tutti i calcoli avvengono sul tuo dispositivo, senza che alcun server riceva i tuoi dati.",
+calcNote:"La regola della scala con fonte: Egitto senza esperienza da 5,000 a 8,500 EGP · con un anno di esperienza da 8,500 a 15,000 EGP · con due anni o più da 10,000 a 15,000 EGP (gli annunci pubblicati per 1–2 anni di esperienza indicano circa 10,000). Le cifre del Golfo sono intervalli indicativi della scala con fonte dell'app — Arabia Saudita da 7,000 a 10,000 riyal, Qatar da 2,400 a 3,600 riyal, Kuwait da 250 a 600 dinari, Bahrein da 280 a 400 dinari — e non esiste un intervallo con fonte per anni di esperienza, quindi lo stesso intervallo compare per ogni livello. Gli intervalli di Kuwait e Bahrein hanno bassa affidabilità.",
 trLead:"Registra azienda, lavoro, paese e stato, e cambia lo stato quando ti rispondono. I tuoi dati sono salvati solo nel tuo browser (localStorage) — non viene inviato nulla a nessun server.",
 trEmpty:"Non hai ancora registrato nessuna candidatura — aggiungi il primo lavoro a cui ti sei candidato dal modulo qui sopra.",
 iLead:"Clicca su una domanda per mostrare la breve risposta modello. Impara l'idea e dilla con parole tue — non memorizzarla parola per parola.",
@@ -1173,11 +1193,11 @@ cvR5:"Controlla ortografia, date e nome dell'azienda prima di ogni invio — un 
 cvBuildBody:"Usa il CV Builder: modelli compatibili con ATS, controllo delle parole chiave ed esportazione in Word e PDF — funziona nel browser senza account.",
 noteBpo:"Un percorso a parte che richiede inglese B1+ — lo stipendio è netto, incentivi inclusi.",
 noteFr:"Un premio linguistico, non un normale stipendio di supporto IT — richiede francese B2 + inglese B1.",
-noteInd:"Intervallo indicativo della scala verificata dell'app, non un intervallo da indagine — leggi l'annuncio e il costo della vita prima di accettare.",
-noteIndLow:"Bassa affidabilità: solo indicazioni generali, senza uno specifico annuncio verificato. Fonti: decisione del Consiglio nazionale dei salari sul salario minimo (annuncio del governatorato del Cairo, 16 novembre 2026); intervalli salariali da annunci di lavoro pubblicati e controllati a campione a dicembre 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (novembre 2026) e naukrigulf per il Qatar.",
+noteInd:"Intervallo indicativo della scala con fonte dell'app, non un intervallo da indagine — leggi l'annuncio e il costo della vita prima di accettare.",
+noteIndLow:"Bassa affidabilità: solo indicazioni generali, senza uno specifico annuncio con fonte. Fonti: decisione del Consiglio nazionale dei salari sul salario minimo (annuncio del governatorato del Cairo, 16 novembre 2026); intervalli salariali da annunci di lavoro pubblicati e controllati a campione a dicembre 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (novembre 2026) e naukrigulf per il Qatar.",
 noteEg0:"8,500 EGP è il salario minimo legale del settore privato dal 1° gennaio 2027 — qualsiasi offerta inferiore è illegale.",
 noteEg2:"La scala egiziana arriva fino a circa 15,000 EGP; gli annunci pubblicati per uno o due anni di esperienza indicano circa 10,000 EGP e nessuna garanzia vale in ogni azienda.",
-noteEg:"Lo stipendio sale gradualmente con l'esperienza — le certificazioni non danno nessun premio salariale verificato."},
+noteEg:"Lo stipendio sale gradualmente con l'esperienza — le certificazioni non danno nessun premio salariale con fonte."},
 es:{docTitle:"Búsqueda de empleo — Soporte IT | Amr Mahdey",
 xnavApps:"• Apps",xnavCcna:"Aprende CCNA",xnavCv:"Creador de CV",xnavJob:"Búsqueda de empleo",xnavHr:"RR. HH. y personal",xnavTools:"Herramientas gratis",xnavPortfolio:"Portafolio",xnavStore:"Tienda de apps",xnavEnglish:"Aprende inglés",
 brandName:"Búsqueda de empleo",navCountries:"Países objetivo",navQiwa:"Plataforma Qiwa",navSalary:"Escala salarial",navCalc:"Calculadora de salario",navTracker:"Seguimiento de solicitudes",navInterview:"Entrevistas",navWhere:"Dónde buscar",navCv:"Consejos para el CV",
@@ -1189,7 +1209,7 @@ c1t:"Arabia Saudita",c2t:"Kuwait",c3t:"Baréin",c4t:"Catar",c5t:"Menoufia",c6t:"
 tagGulf:"Golfo",tagEgypt:"Egipto",
 cNote:"💡 Consejo: postula a tantos empleos realmente adecuados como puedas y registra cada solicitud en el seguimiento de abajo — así sabrás dónde postulaste, quién respondió y quién aún no ha respondido.",
 qTitle:"🇸🇦 Qiwa (قوى) — conócela antes de trabajar en Arabia Saudita",
-sTitle:"💰 Escala salarial — solo cifras verificadas",
+sTitle:"💰 Escala salarial — solo cifras con fuente",
 sEgTitle:"Egipto — Soporte IT (EGP al mes)",sEgH1:"Etapa",sEgH2:"Salario mensual",
 sGulfTitle:"El Golfo — cifras orientativas",sGulfH1:"País",sGulfH2:"Rango orientativo",
 gSaR:"De 7.000 a 10.000 riyales saudíes (total / mensual)",gKwR:"De 250 a 600 dinares kuwaitíes — confianza baja",gBhR:"De 280 a 400 dinares bareiníes — confianza baja",gQaR:"De 2.400 a 3.600 riyales cataríes",
@@ -1211,7 +1231,7 @@ wLinkedTitle:"Cómo buscar en LinkedIn con inteligencia",
 cvTitle:"📄 Consejos para el CV — antes de postular",
 cvRulesTitle:"Reglas rápidas",cvBuildTitle:"Crea tu CV gratis",
 cvBtn1:"Abrir el creador de CV →",cvBtn2:"Todas las apps — Amr Mahdey Apps →",
-footNote:"Búsqueda de empleo — Soporte IT — un sitio gratuito que funciona en el navegador, sin que ningún servidor reciba tus datos ni suscripción. Las cifras de esta página son solo verificadas — ninguna cifra inventada.",
+footNote:"Búsqueda de empleo — Soporte IT — un sitio gratuito que funciona en el navegador, sin que ningún servidor reciba tus datos ni suscripción. Las cifras de esta página son solo cifras con fuente — ninguna cifra inventada.",
 footPortal:"Portal de apps",statsTitle:"Estadísticas",
 calcErr:"Elige el país y los años de experiencia.",outCountry:"País / vía",outExp:"Años de experiencia",outSalary:"Salario mensual previsto",
 exp0s:"0 — sin experiencia",exp1s:"1 año",exp2s:"2 años o más",
@@ -1219,7 +1239,7 @@ salFrom:"De",salTo:"a",salUpTo:"Hasta",salIndic:"(orientativo)",salLowConf:" —
 errCompany:"Escribe el nombre de la empresa.",errRole:"Escribe el título del puesto.",errStatus:"Estado no válido.",
 countAll:"Todo",delBtn:"Eliminar",clearConfirm:"¿Eliminar todas las solicitudes registradas?"
 ,
-metaDesc:"Guía gratuita para encontrar trabajo de soporte informático en Egipto y el Golfo: los países objetivo en orden, una escala salarial verificada, una calculadora de salario, un seguimiento de candidaturas y preguntas de entrevista.",
+metaDesc:"Guía gratuita para encontrar trabajo de soporte informático en Egipto y el Golfo: los países objetivo en orden, una escala salarial con fuente, una calculadora de salario, un seguimiento de candidaturas y preguntas de entrevista.",
 heroLead:"Una guía práctica para recién graduados y personas que buscan empleo en soporte informático en Egipto y el Golfo: conocer los países objetivo en orden, la escala salarial real, seguir tus candidaturas y prepararte para la entrevista — sin cifras inventadas y sin ofertas de trabajo falsas.",
 cLead:"Postula en este orden: primero el Golfo, luego Egipto. Concentra tu esfuerzo en los dos primeros destinos antes de pasar a los siguientes.",
 c1b:"Máxima prioridad. El mayor mercado del Golfo para trabajos de soporte informático.",
@@ -1235,7 +1255,7 @@ q2:"<b>Apruebas el contrato en tu cuenta «Qiwa Individuals»</b> — inicias se
 q3:"<b>Tu empleador emite tu permiso de trabajo</b> — se necesita un permiso de trabajo para renovar tu iqama (permiso de residencia), y se renueva cada año a través de Qiwa.",
 q4:"<b>Transferencia de patrocinio y cambio de profesión</b> — también se hacen a través de Qiwa, con tu aprobación.",
 qNote:"⚠️ <b>Tres reglas antes de postular a cualquier trabajo en Arabia Saudita:</b><br>• <b>Lee primero el requisito de nacionalidad:</b> muchas ofertas para recién graduados en Arabia Saudita exigen explícitamente la «nacionalidad saudí», y algunos programas de formación (como Tamheer) son solo para saudíes. No pierdas tiempo en una oferta que no te corresponde.<br>• <b>Tu contrato debe estar registrado en Qiwa:</b> desde el 15 de abril de 2026 solo se reconocen los contratos registrados electrónicamente a través de Qiwa — asegúrate de que tu contrato esté registrado antes de viajar o empezar.<br>• <b>Nunca pagues ninguna cantidad por una oferta de trabajo:</b> un empleador legítimo patrocina tu visado. Quien te pida dinero a cambio de un trabajo es un estafador — termina la conversación y denúncialo.",
-sLead:"El salario es una escala, el mínimo primero — «de X a Y», no una cifra única. Cada cifra aquí está verificada; no hay ningún número inventado en esta página.",
+sLead:"El salario es una escala, el mínimo primero — «de X a Y», no una cifra única. Cada cifra aquí tiene fuente; no hay ningún número inventado en esta página.",
 eg1:"Punto de partida — algunas empresas",
 eg1r:"Desde 5,000 EGP",
 eg2:"Punto de partida — otras empresas",
@@ -1245,12 +1265,12 @@ eg3r:"8,500 EGP",
 eg4:"Con experiencia, poco a poco",
 eg4r:"Hasta 15,000 EGP",
 sEgSum:"En resumen: de <b>5,000</b> a <b>15,000 EGP</b>, según la empresa y tu experiencia.",
-sGulfNote:"Son rangos orientativos de la escala salarial verificada de la aplicación (Hub DEF_RANGES — data/salary-ladder-v1.json), no rangos de encuesta — lee la oferta misma y el costo de vida antes de aceptar. Los rangos de Kuwait y Baréin son de baja confianza: solo evidencia general, sin una oferta verificada concreta. Fuentes: decisión del Consejo Nacional de Salarios sobre el salario mínimo (anuncio de la gobernación de El Cairo, 16 de noviembre de 2026); rangos salariales de ofertas de trabajo publicadas y comprobadas por muestreo en diciembre de 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (noviembre de 2026) y naukrigulf para Catar.",
+sGulfNote:"Son rangos orientativos de la escala salarial con fuente de la aplicación (Hub DEF_RANGES — data/salary-ladder-v1.json), no rangos de encuesta — lee la oferta misma y el costo de vida antes de aceptar. Los rangos de Kuwait y Baréin son de baja confianza: solo evidencia general, sin una oferta concreta con fuente. Fuentes: decisión del Consejo Nacional de Salarios sobre el salario mínimo (anuncio de la gobernación de El Cairo, 16 de noviembre de 2026); rangos salariales de ofertas de trabajo publicadas y comprobadas por muestreo en diciembre de 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (noviembre de 2026) y naukrigulf para Catar.",
 sBpoBody:"Una vía completamente distinta del soporte informático normal: <b>hasta 19,000 EGP netos</b> incluidos los incentivos (KPI) según la oferta publicada, y pide inglés de nivel B1 o superior. Si tu inglés está por debajo, concéntrate en la vía normal de soporte informático y mejora tu inglés en paralelo.",
 sFrBody:"Vía aparte: cuenta francesa (francés B2 + inglés B1) — hasta unos 32,000 EGP netos (según ofertas de trabajo). Un plus por idioma, no un salario normal de soporte informático.",
-sNote:"⚠️ Con honestidad: <b>los certificados no añaden ningún plus salarial verificado</b> — no hay ninguna cifra verificada que diga que un certificado concreto sube tu salario en una cantidad concreta. Lo que de verdad sube tu salario es la experiencia práctica y tu nivel de inglés. No pagues miles de libras por un certificado esperando un plus no garantizado antes de comprobar que las ofertas que buscas realmente lo piden.",
-calcLead:"Elige el país y los años de experiencia, y la calculadora te muestra el rango esperado según la escala verificada de arriba. Todos los cálculos se hacen en tu dispositivo, sin que ningún servidor reciba tus datos.",
-calcNote:"La regla de la escala verificada: Egipto sin experiencia de 5,000 a 8,500 EGP · con un año de experiencia de 8,500 a 15,000 EGP · con dos años o más de 10,000 a 15,000 EGP (las ofertas publicadas para 1–2 años de experiencia muestran unos 10,000). Las cifras del Golfo son rangos orientativos de la escala verificada de la aplicación — Arabia Saudita de 7,000 a 10,000 riales, Catar de 2,400 a 3,600 riales, Kuwait de 250 a 600 dinares, Baréin de 280 a 400 dinares — y no hay un rango verificado por años de experiencia, así que se muestra el mismo rango para todos los niveles. Los rangos de Kuwait y Baréin son de baja confianza.",
+sNote:"⚠️ Con honestidad: <b>los certificados no añaden ningún plus salarial con fuente</b> — no hay ninguna cifra con fuente que diga que un certificado concreto sube tu salario en una cantidad concreta. Lo que de verdad sube tu salario es la experiencia práctica y tu nivel de inglés. No pagues miles de libras por un certificado esperando un plus no garantizado antes de comprobar que las ofertas que buscas realmente lo piden.",
+calcLead:"Elige el país y los años de experiencia, y la calculadora te muestra el rango esperado según la escala con fuente de arriba. Todos los cálculos se hacen en tu dispositivo, sin que ningún servidor reciba tus datos.",
+calcNote:"La regla de la escala con fuente: Egipto sin experiencia de 5,000 a 8,500 EGP · con un año de experiencia de 8,500 a 15,000 EGP · con dos años o más de 10,000 a 15,000 EGP (las ofertas publicadas para 1–2 años de experiencia muestran unos 10,000). Las cifras del Golfo son rangos orientativos de la escala con fuente de la aplicación — Arabia Saudita de 7,000 a 10,000 riales, Catar de 2,400 a 3,600 riales, Kuwait de 250 a 600 dinares, Baréin de 280 a 400 dinares — y no hay un rango con fuente por años de experiencia, así que se muestra el mismo rango para todos los niveles. Los rangos de Kuwait y Baréin son de baja confianza.",
 trLead:"Registra la empresa, el trabajo, el país y el estado, y cambia el estado cuando te respondan. Tus datos se guardan solo en tu navegador (localStorage) — no se envía nada a ningún servidor.",
 trEmpty:"Todavía no has registrado ninguna candidatura — añade el primer trabajo al que postulaste desde el formulario de arriba.",
 iLead:"Haz clic en cualquier pregunta para mostrar la respuesta modelo breve. Aprende la idea y dila con tus propias palabras — no la memorices palabra por palabra.",
@@ -1312,11 +1332,11 @@ cvR5:"Revisa la ortografía, las fechas y el nombre de la empresa antes de cada 
 cvBuildBody:"Usa el CV Builder: plantillas compatibles con ATS, comprobador de palabras clave y exportación a Word y PDF — funciona en el navegador sin cuenta.",
 noteBpo:"Una vía aparte que exige inglés B1+ — el salario es neto, incluidos los incentivos.",
 noteFr:"Un plus por idioma, no un salario normal de soporte informático — exige francés B2 + inglés B1.",
-noteInd:"Rango orientativo de la escala verificada de la aplicación, no un rango de encuesta — lee la oferta y el costo de vida antes de aceptar.",
-noteIndLow:"Baja confianza: solo evidencia general, sin una oferta verificada concreta. Fuentes: decisión del Consejo Nacional de Salarios sobre el salario mínimo (anuncio de la gobernación de El Cairo, 16 de noviembre de 2026); rangos salariales de ofertas de trabajo publicadas y comprobadas por muestreo en diciembre de 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (noviembre de 2026) y naukrigulf para Catar.",
+noteInd:"Rango orientativo de la escala con fuente de la aplicación, no un rango de encuesta — lee la oferta y el costo de vida antes de aceptar.",
+noteIndLow:"Baja confianza: solo evidencia general, sin una oferta concreta con fuente. Fuentes: decisión del Consejo Nacional de Salarios sobre el salario mínimo (anuncio de la gobernación de El Cairo, 16 de noviembre de 2026); rangos salariales de ofertas de trabajo publicadas y comprobadas por muestreo en diciembre de 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (noviembre de 2026) y naukrigulf para Catar.",
 noteEg0:"8,500 EGP es el salario mínimo legal del sector privado desde el 1 de enero de 2027 — cualquier oferta por debajo es ilegal.",
 noteEg2:"La escala de Egipto llega hasta unos 15,000 EGP; las ofertas publicadas para uno o dos años de experiencia muestran unos 10,000 EGP, y ninguna garantía se aplica en todas las empresas.",
-noteEg:"El salario sube poco a poco con la experiencia — los certificados no añaden ningún plus salarial verificado."},
+noteEg:"El salario sube poco a poco con la experiencia — los certificados no añaden ningún plus salarial con fuente."},
 de:{docTitle:"Jobsuche — IT-Support | Amr Mahdey",
 xnavApps:"• Apps",xnavCcna:"CCNA lernen",xnavCv:"Lebenslauf-Builder",xnavJob:"Jobsuche",xnavHr:"HR & Personal",xnavTools:"Kostenlose Tools",xnavPortfolio:"Portfolio",xnavStore:"App-Store",xnavEnglish:"Englisch lernen",
 brandName:"Jobsuche",navCountries:"Zielländer",navQiwa:"Qiwa-Plattform",navSalary:"Gehaltsleiter",navCalc:"Gehaltsrechner",navTracker:"Bewerbungs-Tracker",navInterview:"Interviews",navWhere:"Wo suchen",navCv:"CV-Tipps",
@@ -1328,7 +1348,7 @@ c1t:"Saudi-Arabien",c2t:"Kuwait",c3t:"Bahrain",c4t:"Katar",c5t:"Menoufia",c6t:"K
 tagGulf:"Golf",tagEgypt:"Ägypten",
 cNote:"💡 Tipp: bewirb dich auf so viele wirklich passende Jobs wie möglich und trage jede Bewerbung unten im Tracker ein — so weißt du, wo du dich beworben hast, wer geantwortet hat und wer noch nicht.",
 qTitle:"🇸🇦 Qiwa (قوى) — kennenlernen, bevor du in Saudi-Arabien arbeitest",
-sTitle:"💰 Gehaltsleiter — nur geprüfte Zahlen",
+sTitle:"💰 Gehaltsleiter — nur Zahlen mit Quelle",
 sEgTitle:"Ägypten — IT-Support (EGP pro Monat)",sEgH1:"Stufe",sEgH2:"Monatsgehalt",
 sGulfTitle:"Der Golf — Richtwerte",sGulfH1:"Land",sGulfH2:"Richtwertspanne",
 gSaR:"Von 7.000 bis 10.000 Saudi-Riyal (gesamt / monatlich)",gKwR:"Von 250 bis 600 Kuwait-Dinar — geringe Verlässlichkeit",gBhR:"Von 280 bis 400 Bahrain-Dinar — geringe Verlässlichkeit",gQaR:"Von 2.400 bis 3.600 Katar-Riyal",
@@ -1350,7 +1370,7 @@ wLinkedTitle:"So suchst du clever auf LinkedIn",
 cvTitle:"📄 CV-Tipps — vor der Bewerbung",
 cvRulesTitle:"Kurze Regeln",cvBuildTitle:"Baue deinen CV kostenlos",
 cvBtn1:"CV-Builder öffnen →",cvBtn2:"Alle Apps — Amr Mahdey Apps →",
-footNote:"Jobsuche — IT-Support — eine kostenlose Seite, die im Browser läuft, ohne dass ein Server deine Daten erhält und ohne Abo. Die Zahlen auf dieser Seite sind nur geprüft — keine erfundenen Zahlen.",
+footNote:"Jobsuche — IT-Support — eine kostenlose Seite, die im Browser läuft, ohne dass ein Server deine Daten erhält und ohne Abo. Die Zahlen auf dieser Seite haben alle eine Quelle — keine erfundenen Zahlen.",
 footPortal:"App-Portal",statsTitle:"Statistiken",
 calcErr:"Wähle Land und Jahre Erfahrung.",outCountry:"Land / Weg",outExp:"Jahre Erfahrung",outSalary:"Erwartetes Monatsgehalt",
 exp0s:"0 — ohne Erfahrung",exp1s:"1 Jahr",exp2s:"2 Jahre oder mehr",
@@ -1358,14 +1378,14 @@ salFrom:"Von",salTo:"bis",salUpTo:"Bis zu",salIndic:"(Richtwert)",salLowConf:" �
 errCompany:"Gib den Firmennamen ein.",errRole:"Gib die Stellenbezeichnung ein.",errStatus:"Ungültiger Status.",
 countAll:"Alle",delBtn:"Löschen",clearConfirm:"Alle eingetragenen Bewerbungen löschen?"
 ,
-metaDesc:"Kostenloser Leitfaden für eine Stelle im IT-Support in Ägypten und am Golf: die Zielländer in der Reihenfolge, eine geprüfte Gehaltsleiter, ein Gehaltsrechner, eine Bewerbungsübersicht und Bewerbungsfragen.",
+metaDesc:"Kostenloser Leitfaden für eine Stelle im IT-Support in Ägypten und am Golf: die Zielländer in der Reihenfolge, eine Gehaltsleiter mit Quellen, ein Gehaltsrechner, eine Bewerbungsübersicht und Bewerbungsfragen.",
 heroLead:"Ein praktischer Leitfaden für Hochschulabsolventen und Arbeitssuchende im IT-Support in Ägypten und am Golf: die Zielländer in der Reihenfolge kennen, die echte Gehaltsleiter, Bewerbungen verfolgen und sich auf das Gespräch vorbereiten — ohne erfundene Zahlen und ohne gefälschte Stellenanzeigen.",
 cLead:"Bewirb dich in dieser Reihenfolge: zuerst der Golf, dann Ägypten. Konzentriere deine Anstrengungen auf die ersten beiden Ziele, bevor du zu den nächsten gehst.",
 c1b:"Höchste Priorität. Der größte Golfmarkt für IT-Support-Stellen.",
 c2b:"Zweite Priorität am Golf.",
 c3b:"Dritte Priorität am Golf.",
 c4b:"Vierte Priorität am Golf.",
-c5b:"In Ägypten: beginne mit deinem eigenen Gouvernement, bevor du Kairo nimmst.",
+c5b:"In Ägypten: beginne mit deinem eigenen Gouvernement, bevor du dich auf Kairo konzentrierst.",
 c6b:"In Ägypten: die meisten Stellenanzeigen — und die härteste Konkurrenz.",
 qLead:"Qiwa ist keine Jobbörse. Dort findest du keine Anzeigen und kannst dich nicht bewerben. Qiwa (qiwa.sa) ist die offizielle Plattform des saudischen Ministeriums für Humanressourcen und soziale Entwicklung — dort liegen dein Vertrag und deine Arbeitserlaubnis, nachdem du eingestellt wurdest.",
 qH3:"Was passiert dort, nachdem du für eine Stelle in Saudi-Arabien angenommen wurdest?",
@@ -1374,7 +1394,7 @@ q2:"<b>Du bestätigst den Vertrag in deinem Konto „Qiwa Individuals“</b> —
 q3:"<b>Dein Arbeitgeber stellt deine Arbeitserlaubnis aus</b> — eine Arbeitserlaubnis ist nötig, um deine Iqama (Aufenthaltserlaubnis) zu verlängern, und sie wird jährlich über Qiwa erneuert.",
 q4:"<b>Wechsel des Sponsors und Berufswechsel</b> — ebenfalls über Qiwa, mit deiner Zustimmung.",
 qNote:"⚠️ <b>Drei Regeln, bevor du dich auf eine Stelle in Saudi-Arabien bewirbst:</b><br>• <b>Lies zuerst die Staatsangehörigkeitsanforderung:</b> viele Anzeigen für Hochschulabsolventen in Saudi-Arabien verlangen ausdrücklich die „saudische Staatsangehörigkeit“, und manche Ausbildungsprogramme (wie Tamheer) sind nur für Saudis. Verschwende keine Zeit mit einer Anzeige, die nicht auf dich zutrifft.<br>• <b>Dein Vertrag muss auf Qiwa erfasst sein:</b> seit dem 15. April 2026 werden nur elektronisch über Qiwa erfasste Verträge anerkannt — sorge dafür, dass dein Vertrag erfasst ist, bevor du reist oder anfängst.<br>• <b>Zahle niemals einen Betrag für ein Stellenangebot:</b> ein seriöser Arbeitgeber sponsert dein Visum. Wer Geld für eine Stelle verlangt, ist ein Betrüger — beende das Gespräch und melde ihn.",
-sLead:"Das Gehalt ist eine Leiter, das Minimum zuerst — „von X bis Y“, keine einzelne Zahl. Jede Zahl hier ist geprüft; auf dieser Seite steht keine erfundene Zahl.",
+sLead:"Das Gehalt ist eine Leiter, das Minimum zuerst — „von X bis Y“, keine einzelne Zahl. Jede Zahl hier hat eine Quelle; auf dieser Seite steht keine erfundene Zahl.",
 eg1:"Einstieg — manche Unternehmen",
 eg1r:"Ab 5,000 EGP",
 eg2:"Einstieg — andere Unternehmen",
@@ -1384,12 +1404,12 @@ eg3r:"8,500 EGP",
 eg4:"Mit Erfahrung, schrittweise",
 eg4r:"Bis 15,000 EGP",
 sEgSum:"Unterm Strich: von <b>5,000</b> bis <b>15,000 EGP</b>, je nach Unternehmen und deiner Erfahrung.",
-sGulfNote:"Das sind Richtwerte aus der geprüften Gehaltsleiter der App (Hub DEF_RANGES — data/salary-ladder-v1.json), keine Umfragewerte — lies die Anzeige selbst und die Lebenshaltungskosten, bevor du annimmst. Die Bereiche für Kuwait und Bahrain sind wenig verlässlich: nur allgemeine Hinweise, ohne konkrete geprüfte Anzeige. Quellen: Entscheidung des Nationalen Lohnrats zum Mindestlohn (Mitteilung des Gouvernements Kairo, 16. November 2026); Gehaltsbereiche aus veröffentlichten, im Dezember 2026 stichprobenartig geprüften Stellenanzeigen (forasna, stjegypt, LinkedIn), PayScale und Indeed Saudi-Arabien (November 2026) und naukrigulf für Katar.",
+sGulfNote:"Das sind Richtwerte aus der Gehaltsleiter der App mit Quellen (Hub DEF_RANGES — data/salary-ladder-v1.json), keine Umfragewerte — lies die Anzeige selbst und die Lebenshaltungskosten, bevor du annimmst. Die Bereiche für Kuwait und Bahrain sind wenig verlässlich: nur allgemeine Hinweise, ohne konkrete Anzeige mit Quelle. Quellen: Entscheidung des Nationalen Lohnrats zum Mindestlohn (Mitteilung des Gouvernements Kairo, 16. November 2026); Gehaltsbereiche aus veröffentlichten, im Dezember 2026 stichprobenartig erfassten Stellenanzeigen (forasna, stjegypt, LinkedIn), PayScale und Indeed Saudi-Arabien (November 2026) und naukrigulf für Katar.",
 sBpoBody:"Eine völlig andere Schiene als der normale IT-Support: <b>bis zu 19,000 EGP netto</b> einschließlich Prämien (KPIs) laut der veröffentlichten Anzeige, und es wird Englisch auf B1 oder höher verlangt. Wenn dein Englisch darunter liegt, konzentriere dich auf die normale IT-Support-Schiene und verbessere dein Englisch parallel.",
 sFrBody:"Eigene Schiene: französischsprachiges Konto (Französisch B2 + Englisch B1) — bis zu etwa 32,000 EGP netto (laut Stellenanzeigen). Ein Sprachzuschlag, kein normales IT-Support-Gehalt.",
-sNote:"⚠️ Ehrlich gesagt: <b>Zertifikate bringen keinen geprüften Gehaltszuschlag</b> — es gibt keine geprüfte Zahl, die sagt, dass ein bestimmtes Zertifikat dein Gehalt um einen bestimmten Betrag erhöht. Was dein Gehalt wirklich erhöht, sind praktische Erfahrung und dein Englischniveau. Zahle nicht Tausende Pfund für ein Zertifikat in der Hoffnung auf einen nicht garantierten Zuschlag, ohne vorher zu prüfen, ob deine Zielanzeigen es tatsächlich verlangen.",
-calcLead:"Wähle Land und Berufsjahre, und der Rechner zeigt dir den erwarteten Bereich nach der oben geprüften Leiter. Alle Berechnungen laufen auf deinem Gerät, ohne dass ein Server deine Daten erhält.",
-calcNote:"Die Regel der geprüften Leiter: Ägypten ohne Erfahrung von 5,000 bis 8,500 EGP · mit einem Jahr Erfahrung von 8,500 bis 15,000 EGP · mit zwei Jahren oder mehr von 10,000 bis 15,000 EGP (veröffentlichte Anzeigen für 1–2 Jahre Erfahrung zeigen etwa 10,000). Die Golfzahlen sind Richtwerte aus der geprüften Leiter der App — Saudi-Arabien von 7,000 bis 10,000 Riyal, Katar von 2,400 bis 3,600 Riyal, Kuwait von 250 bis 600 Dinar, Bahrain von 280 bis 400 Dinar — und es gibt keinen geprüften Bereich nach Berufsjahren, daher erscheint für jede Erfahrungsstufe derselbe Bereich. Die Bereiche für Kuwait und Bahrain sind wenig verlässlich.",
+sNote:"⚠️ Ehrlich gesagt: <b>Zertifikate bringen keinen Gehaltszuschlag mit Quelle</b> — es gibt keine Zahl mit Quelle, die sagt, dass ein bestimmtes Zertifikat dein Gehalt um einen bestimmten Betrag erhöht. Was dein Gehalt wirklich erhöht, sind praktische Erfahrung und dein Englischniveau. Zahle nicht Tausende Pfund für ein Zertifikat in der Hoffnung auf einen nicht garantierten Zuschlag, ohne vorher zu prüfen, ob deine Zielanzeigen es tatsächlich verlangen.",
+calcLead:"Wähle Land und Berufsjahre, und der Rechner zeigt dir den erwarteten Bereich nach der oben stehenden Leiter mit Quellen. Alle Berechnungen laufen auf deinem Gerät, ohne dass ein Server deine Daten erhält.",
+calcNote:"Die Regel der Leiter mit Quellen: Ägypten ohne Erfahrung von 5,000 bis 8,500 EGP · mit einem Jahr Erfahrung von 8,500 bis 15,000 EGP · mit zwei Jahren oder mehr von 10,000 bis 15,000 EGP (veröffentlichte Anzeigen für 1–2 Jahre Erfahrung zeigen etwa 10,000). Die Golfzahlen sind Richtwerte aus der Leiter der App mit Quellen — Saudi-Arabien von 7,000 bis 10,000 Riyal, Katar von 2,400 bis 3,600 Riyal, Kuwait von 250 bis 600 Dinar, Bahrain von 280 bis 400 Dinar — und es gibt keinen Bereich mit Quelle nach Berufsjahren, daher erscheint für jede Erfahrungsstufe derselbe Bereich. Die Bereiche für Kuwait und Bahrain sind wenig verlässlich.",
 trLead:"Erfasse Unternehmen, Stelle, Land und Status, und ändere den Status, wenn sie antworten. Deine Daten werden nur in deinem Browser gespeichert (localStorage) — nichts wird an einen Server gesendet.",
 trEmpty:"Du hast noch keine Bewerbung erfasst — füge die erste Stelle, auf die du dich beworben hast, über das Formular oben hinzu.",
 iLead:"Klicke auf eine Frage, um die kurze Musterantwort zu sehen. Lerne die Idee und sage sie mit eigenen Worten — lerne sie nicht Wort für Wort auswendig.",
@@ -1451,11 +1471,11 @@ cvR5:"Prüfe Rechtschreibung, Daten und Firmennamen vor jeder Bewerbung — ein 
 cvBuildBody:"Nutze den CV Builder: ATS-taugliche Vorlagen, eine Stichwortprüfung und Export nach Word und PDF — er läuft im Browser ohne Konto.",
 noteBpo:"Eine eigene Schiene, die Englisch B1+ verlangt — das Gehalt ist netto, Prämien inbegriffen.",
 noteFr:"Ein Sprachzuschlag, kein normales IT-Support-Gehalt — verlangt Französisch B2 + Englisch B1.",
-noteInd:"Richtwert aus der geprüften Leiter der App, kein Umfragewert — lies die Anzeige und die Lebenshaltungskosten, bevor du annimmst.",
-noteIndLow:"Wenig verlässlich: nur allgemeine Hinweise, ohne konkrete geprüfte Anzeige. Quellen: Entscheidung des Nationalen Lohnrats zum Mindestlohn (Mitteilung des Gouvernements Kairo, 16. November 2026); Gehaltsbereiche aus veröffentlichten, im Dezember 2026 stichprobenartig geprüften Stellenanzeigen (forasna, stjegypt, LinkedIn), PayScale und Indeed Saudi-Arabien (November 2026) und naukrigulf für Katar.",
+noteInd:"Richtwert aus der Leiter der App mit Quellen, kein Umfragewert — lies die Anzeige und die Lebenshaltungskosten, bevor du annimmst.",
+noteIndLow:"Wenig verlässlich: nur allgemeine Hinweise, ohne konkrete Anzeige mit Quelle. Quellen: Entscheidung des Nationalen Lohnrats zum Mindestlohn (Mitteilung des Gouvernements Kairo, 16. November 2026); Gehaltsbereiche aus veröffentlichten, im Dezember 2026 stichprobenartig erfassten Stellenanzeigen (forasna, stjegypt, LinkedIn), PayScale und Indeed Saudi-Arabien (November 2026) und naukrigulf für Katar.",
 noteEg0:"8,500 EGP ist der gesetzliche Mindestlohn im Privatsektor ab 1. Januar 2027 — jedes Angebot darunter ist rechtswidrig.",
 noteEg2:"Die ägyptische Leiter endet bei etwa 15,000 EGP; veröffentlichte Anzeigen für ein oder zwei Jahre Erfahrung zeigen etwa 10,000 EGP, und keine Garantie gilt bei jedem Unternehmen.",
-noteEg:"Das Gehalt steigt mit der Erfahrung schrittweise — Zertifikate bringen keinen geprüften Gehaltszuschlag."},
+noteEg:"Das Gehalt steigt mit der Erfahrung schrittweise — Zertifikate bringen keinen Gehaltszuschlag mit Quelle."},
 tr:{docTitle:"İş arama — BT Destek | Amr Mahdey",
 xnavApps:"• Uygulamalar",xnavCcna:"CCNA öğren",xnavCv:"CV oluşturucu",xnavJob:"İş arama",xnavHr:"İK ve personel",xnavTools:"Ücretsiz araçlar",xnavPortfolio:"Portföy",xnavStore:"Uygulama mağazası",xnavEnglish:"İngilizce öğren",
 brandName:"İş arama",navCountries:"Hedef ülkeler",navQiwa:"Qiwa platformu",navSalary:"Maaş merdiveni",navCalc:"Maaş hesaplayıcı",navTracker:"Başvuru takipçisi",navInterview:"Mülakatlar",navWhere:"Nerede aramalı",navCv:"CV ipuçları",
@@ -1467,7 +1487,7 @@ c1t:"Suudi Arabistan",c2t:"Kuveyt",c3t:"Bahreyn",c4t:"Katar",c5t:"Menoufia",c6t:
 tagGulf:"Körfez",tagEgypt:"Mısır",
 cNote:"💡 İpucu: gerçekten uygun olan mümkün olduğunca çok işe başvur ve her başvuruyu aşağıdaki takipçiye kaydet — böylece nereye başvurduğunu, kimin cevap verdiğini ve kimin henüz vermediğini bilirsin.",
 qTitle:"🇸🇦 Qiwa (قوى) — Suudi Arabistan'da çalışmadan önce tanı",
-sTitle:"💰 Maaş merdiveni — yalnızca doğrulanmış rakamlar",
+sTitle:"💰 Maaş merdiveni — yalnızca kaynaklı rakamlar",
 sEgTitle:"Mısır — BT Destek (aylık EGP)",sEgH1:"Aşama",sEgH2:"Aylık maaş",
 sGulfTitle:"Körfez — gösterge rakamlar",sGulfH1:"Ülke",sGulfH2:"Gösterge aralığı",
 gSaR:"7.000 ile 10.000 Suudi riyali arasında (toplam / aylık)",gKwR:"250 ile 600 Kuveyt dinarı arasında — düşük güven",gBhR:"280 ile 400 Bahreyn dinarı arasında — düşük güven",gQaR:"2.400 ile 3.600 Katar riyali arasında",
@@ -1489,7 +1509,7 @@ wLinkedTitle:"LinkedIn'de akıllıca nasıl aranır",
 cvTitle:"📄 CV ipuçları — başvurmadan önce",
 cvRulesTitle:"Hızlı kurallar",cvBuildTitle:"CV'ni ücretsiz oluştur",
 cvBtn1:"CV oluşturucuyu aç →",cvBtn2:"Tüm uygulamalar — Amr Mahdey Apps →",
-footNote:"İş arama — BT Destek — tarayıcıda çalışan, sunucu verilerini almadan ve aboneliksiz ücretsiz bir site. Bu sayfadaki rakamlar yalnızca doğrulanmıştır — uydurma rakam yoktur.",
+footNote:"İş arama — BT Destek — tarayıcıda çalışan, sunucu verilerini almadan ve aboneliksiz ücretsiz bir site. Bu sayfadaki rakamların hepsi kaynaklıdır — uydurma rakam yoktur.",
 footPortal:"Uygulama portalı",statsTitle:"İstatistikler",
 calcErr:"Ülkeyi ve deneyim yılını seç.",outCountry:"Ülke / yol",outExp:"Deneyim yılı",outSalary:"Beklenen aylık maaş",
 exp0s:"0 — deneyimsiz",exp1s:"1 yıl",exp2s:"2 yıl veya daha fazla",
@@ -1497,7 +1517,7 @@ salFrom:"",salTo:"–",salUpTo:"En fazla",salIndic:"(gösterge)",salLowConf:" �
 errCompany:"Şirket adını yaz.",errRole:"İş unvanını yaz.",errStatus:"Geçersiz durum.",
 countAll:"Tümü",delBtn:"Sil",clearConfirm:"Kaydedilen tüm başvurular silinsin mi?"
 ,
-metaDesc:"Mısır ve Körfez'de BT destek işi için ücretsiz rehber: hedef ülkelerin sırası, doğrulanmış maaş basamağı, maaş hesaplayıcı, başvuru takibi ve mülakat soruları.",
+metaDesc:"Mısır ve Körfez'de BT destek işi için ücretsiz rehber: hedef ülkelerin sırası, kaynaklı maaş basamağı, maaş hesaplayıcı, başvuru takibi ve mülakat soruları.",
 heroLead:"Mısır ve Körfez'de BT desteğinde yeni mezunlar ve iş arayanlar için pratik bir rehber: hedef ülkeleri sırayla tanı, gerçek maaş basamağı, başvuruları takip et ve görüşmeye hazırlan — uydurma rakamlar ve sahte ilanlar olmadan.",
 cLead:"Bu sırayla başvur: önce Körfez, sonra Mısır. Sonraki hedeflere geçmeden önce çabanı ilk iki hedefe yoğunlaştır.",
 c1b:"En yüksek öncelik. BT destek işleri için Körfez'in en büyük pazarı.",
@@ -1505,7 +1525,7 @@ c2b:"Körfez'de ikinci öncelik.",
 c3b:"Körfez'de üçüncü öncelik.",
 c4b:"Körfez'de dördüncü öncelik.",
 c5b:"Mısır'da: Kahire'ye geçmeden önce kendi vilayetinden başla.",
-c6b:"Mısır'da: ilanların çoğu — ve en sert rekabet.",
+c6b:"Mısır'da: en çok ilan — ve en sert rekabet.",
 qLead:"Qiwa bir iş ilanı sitesi değil. Orada ilan bulamazsın ve başvuramazsın. Qiwa (qiwa.sa), Suudi İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı'nın resmi platformudur — işe alındıktan sonra sözleşmen ve çalışma iznin orada durur.",
 qH3:"Suudi Arabistan'da bir işe kabul edildikten sonra orada ne oluyor?",
 q1:"<b>İşverenin sözleşmeni Qiwa'ya kaydeder</b> — sözleşme ayrıntılarını girer (maaş, unvan, süre, izin) ve sana elektronik olarak gönderir.",
@@ -1513,7 +1533,7 @@ q2:"<b>Sözleşmeyi „Qiwa Individuals” hesabında onaylarsın</b> — ulusal
 q3:"<b>İşverenin çalışma iznini çıkarır</b> — çalışma izni, ikamet iznini (Iqama) yenilemek için gereklidir ve her yıl Qiwa üzerinden yenilenir.",
 q4:"<b>Sponsor değişikliği ve meslek değişikliği</b> — bu da Qiwa üzerinden, senin onayınla.",
 qNote:"⚠️ <b>Suudi Arabistan'da bir işe başvurmadan önce üç kural:</b><br>• <b>Önce vatandaşlık şartını oku:</b> Suudi Arabistan'da yeni mezun ilanlarının çoğu açıkça „Suudi vatandaşlığı” istiyor ve bazı eğitim programları (Tamheer gibi) yalnızca Suudilere açık. Sana uymayan bir ilanla zaman kaybetme.<br>• <b>Sözleşmen Qiwa'ya kayıtlı olmalı:</b> 15 Nisan 2026'dan itibaren yalnızca Qiwa'ya elektronik olarak kaydedilen sözleşmeler geçerli — seyahat etmeden veya işe başlamadan önce sözleşmenin kaydedildiğinden emin ol.<br>• <b>Bir iş teklifi için asla para ödeme:</b> ciddi bir işveren vizenin sponsorluğunu yapar. İş için para isteyen biri dolandırıcıdır — görüşmeyi bitir ve bildir.",
-sLead:"Maaş bir basamaktır, en az önce gelir — „X'ten Y'ye”, tek bir rakam değil. Buradaki her rakam doğrulanmış; bu sayfada uydurma rakam yok.",
+sLead:"Maaş bir basamaktır, en az önce gelir — „X'ten Y'ye”, tek bir rakam değil. Buradaki her rakam kaynaklı; bu sayfada uydurma rakam yok.",
 eg1:"Başlangıç — bazı şirketler",
 eg1r:"5,000 EGP'den itibaren",
 eg2:"Başlangıç — başka şirketler",
@@ -1523,12 +1543,12 @@ eg3r:"8,500 EGP",
 eg4:"Deneyimle, kademeli olarak",
 eg4r:"15,000 EGP'ye kadar",
 sEgSum:"Özetle: şirkete ve deneyimine göre <b>5,000</b> ile <b>15,000 EGP</b> arası.",
-sGulfNote:"Bunlar uygulamanın doğrulanmış maaş basamağından (Hub DEF_RANGES — data/salary-ladder-v1.json) gelen göstergeler, anket değerleri değil — kabul etmeden önce ilanı ve geçim maliyetini kendin oku. Kuveyt ve Bahreyn aralıkları az güvenilir: yalnızca genel göstergeler, doğrulanmış somut ilan yok. Kaynaklar: asgari ücret için Ulusal Ücret Konseyi kararı (Kahire Valiliği duyurusu, 16 Kasım 2026); maaş aralıkları için Aralık 2026'da örnekleme ile doğrulanmış yayınlanmış iş ilanları (forasna, stjegypt, LinkedIn), PayScale ve Indeed Suudi Arabistan (Kasım 2026) ve Katar için naukrigulf.",
-sBpoBody:"Normal BT desteğinden tamamen ayrı bir yol: yayınlanmış ilana göre <b>aylık 19,000 EGP nete kadar</b>, primler (KPI) dahil, ve B1 veya üstü İngilizce isteniyor. İngilizcen bunun altındaysa normal BT destek yoluna yoğunlaş ve İngilizceni paralel olarak geliştir.",
-sFrBody:"Ayrı bir yol: Fransızca hesap (Fransızca B2 + İngilizce B1) — iş ilanlarına göre aylık yaklaşık 32,000 EGP nete kadar. Bir dil primi, normal BT destek maaşı değil.",
-sNote:"⚠️ Dürüst olalım: <b>sertifikaların doğrulanmış bir maaş primi yok</b> — belirli bir sertifikanın maaşını belirli bir tutar artırdığını söyleyen doğrulanmış bir rakam yok. Maaşını gerçekten artıran şey pratik deneyim ve İngilizce seviyendir. Hedef ilanların gerçekten istediğini kontrol etmeden, garanti olmayan bir prim umuduyla bir sertifikaya binlerce pound ödeme.",
-calcLead:"Ülkeyi ve deneyim yılını seç, hesaplayıcı sana yukarıdaki doğrulanmış basamağa göre beklenen aralığı gösterir. Tüm hesaplamalar cihazında çalışır, sunucu yok.",
-calcNote:"Doğrulanmış basamağın kuralı: Mısır'da deneyimsiz 5,000 ile 8,500 EGP · bir yıl deneyimle 8,500 ile 15,000 EGP · iki yıl ve üzeri 10,000 ile 15,000 EGP (1–2 yıl deneyim için yayınlanmış ilanlar yaklaşık 10,000 gösteriyor). Körfez rakamları uygulamanın doğrulanmış basamağından göstergelerdir — Suudi Arabistan 7,000 ile 10,000 riyal, Katar 2,400 ile 3,600 riyal, Kuveyt 250 ile 600 dinar, Bahreyn 280 ile 400 dinar — ve deneyim yılına göre doğrulanmış bir aralık yok, bu yüzden her deneyim seviyesinde aynı aralık görünür. Kuveyt ve Bahreyn aralıkları az güvenilir.",
+sGulfNote:"Bunlar uygulamanın kaynaklı maaş basamağından (Hub DEF_RANGES — data/salary-ladder-v1.json) gelen göstergeler, anket değerleri değil — kabul etmeden önce ilanı ve geçim maliyetini kendin oku. Kuveyt ve Bahreyn aralıkları az güvenilir: yalnızca genel göstergeler, kaynaklı somut ilan yok. Kaynaklar: asgari ücret için Ulusal Ücret Konseyi kararı (Kahire Valiliği duyurusu, 16 Kasım 2026); maaş aralıkları için Aralık 2026'da örneklemeyle derlenmiş yayınlanmış iş ilanları (forasna, stjegypt, LinkedIn), PayScale ve Indeed Suudi Arabistan (Kasım 2026) ve Katar için naukrigulf.",
+sBpoBody:"Normal BT desteğinden tamamen ayrı bir yol: yayınlanmış ilana göre <b>19,000 EGP nete kadar</b>, primler (KPI) dahil, ve B1 veya üstü İngilizce isteniyor. İngilizcen bunun altındaysa normal BT destek yoluna yoğunlaş ve İngilizceni paralel olarak geliştir.",
+sFrBody:"Ayrı bir yol: Fransızca hesap (Fransızca B2 + İngilizce B1) — iş ilanlarına göre yaklaşık 32,000 EGP nete kadar. Bir dil primi, normal BT destek maaşı değil.",
+sNote:"⚠️ Dürüst olalım: <b>sertifikaların kaynaklı bir maaş primi yok</b> — belirli bir sertifikanın maaşını belirli bir tutar artırdığını söyleyen kaynaklı bir rakam yok. Maaşını gerçekten artıran şey pratik deneyim ve İngilizce seviyendir. Hedef ilanların gerçekten istediğini kontrol etmeden, garanti olmayan bir prim umuduyla bir sertifikaya binlerce pound ödeme.",
+calcLead:"Ülkeyi ve deneyim yılını seç, hesaplayıcı sana yukarıdaki kaynaklı basamağa göre beklenen aralığı gösterir. Tüm hesaplamalar cihazında çalışır, sunucu yok.",
+calcNote:"Kaynaklı basamağın kuralı: Mısır'da deneyimsiz 5,000–8,500 EGP arası · bir yıl deneyimle 8,500–15,000 EGP arası · iki yıl ve üzeri 10,000–15,000 EGP arası (1–2 yıl deneyim için yayınlanmış ilanlar yaklaşık 10,000 gösteriyor). Körfez rakamları uygulamanın kaynaklı basamağından göstergelerdir — Suudi Arabistan 7,000–10,000 riyal arası, Katar 2,400–3,600 riyal arası, Kuveyt 250–600 dinar arası, Bahreyn 280–400 dinar arası — ve deneyim yılına göre kaynaklı bir aralık yok, bu yüzden her deneyim seviyesinde aynı aralık görünür. Kuveyt ve Bahreyn aralıkları az güvenilir.",
 trLead:"Şirketi, işi, ülkeyi ve durumu kaydet, cevap verdiklerinde durumu değiştir. Verilerin yalnızca tarayıcında saklanır (localStorage) — hiçbir şey sunucuya gönderilmez.",
 trEmpty:"Henüz başvuru kaydetmedin — başvurduğun ilk işi yukarıdaki formdan ekle.",
 iLead:"Kısa örnek cevabı görmek için bir soruya tıkla. Fikri öğren ve kendi kelimelerinle söyle — kelime kelime ezberleme.",
@@ -1539,7 +1559,7 @@ ia2:"IP adresi, bir cihazı ağda tanımlayan mantıksal adrestir, örneğin 192
 iq3:"3 — Bir kullanıcının cihazı internete bağlanmıyor — ne yaparsın?",
 ia3:"Önce en basitini kontrol ederim: kablo veya Wi-Fi bağlı mı? Sonra aynı ağdaki başka bir cihazı denerim, sorunun cihazda mı ağda mı olduğunu görmek için. Sonra IP adresini kontrol ederim (cihaz doğru bir adres aldı mı yoksa 169.254 mü?), yönlendiriciye ve sonra bir dış siteye ping atmayı denerim ve gerekirse ağı yeniden başlatırım. Ve her adımı belgelerim.",
 iq4:"4 — Bir yazıcı yazdırmıyor — ne yaparsın?",
-ia4:"Açık ve bağlı mı (kablo veya ağ), kağıdı ve toner durumunu kontrol ederim, yazdırma kuyruğuna bakıp takılı işleri silerim, yazdırma hizmetini (Print Spooler) yeniden başlatırım, doğru yazıcının varsayılan olduğundan emin olurum ve sorunun yazıcıda mı cihazda mı olduğunu görmek için başka bir cihazdan denerim.",
+ia4:"Açık ve bağlı mı (kablo veya ağ), kağıdı ve mürekkep durumunu kontrol ederim, yazdırma kuyruğuna bakıp takılı işleri silerim, yazdırma hizmetini (Print Spooler) yeniden başlatırım, doğru yazıcının varsayılan olduğundan emin olurum ve sorunun yazıcıda mı cihazda mı olduğunu görmek için başka bir cihazdan denerim.",
 iq5:"5 — TCP ile UDP arasındaki fark nedir?",
 ia5:"TCP güvenilirdir: verinin doğru sırayla ulaştığını onaylar ve gezinme, e-posta ve dosya aktarımı için kullanılır. UDP daha hızlıdır ama teslim onayı yoktur ve hızın birkaç paket kaybından daha önemli olduğu yayın, arama ve oyunlar için kullanılır.",
 iq6:"6 — DNS ve DHCP nedir?",
@@ -1578,7 +1598,7 @@ w7b:"Wuzzuf ile aynı şirketten, Arapça öncelikli bir Mısır platformu, giri
 w8b:"Her hedef şirketin sitesine gir ve Kariyer / İşler sayfasını ara. Büyük şirketlerin çoğu işlerini herhangi bir platformdan önce kendi sayfalarında yayınlar.",
 wl1:"<b>Yalnızca anahtar kelimeyle değil, filtrelerle ara:</b> unvanı girdikten sonra „Yayın tarihi: son 24 saat”, „Deneyim düzeyi: giriş” ve „10'dan az başvuru” filtrelerini ayarla — böylece taze ve daha az kalabalık ilanlar bulursun.",
 wl2:"<b>Bildirimi bir kez aç:</b> ideal aramanı kur ve sonra iş bildirimlerini aç, yeni işler her gün veya her hafta sana gelsin — her gün elle arama yapma. 20'ye kadar bildirim kurabilirsin.",
-wl3:"<b>Tıklamadan önce başvuru düğmesini anla:</b> „Easy Apply” = LinkedIn içinde profilininle başvuru (hızlı ama genel); „Apply” = şirketin sitesine yönlendirme (daha uzun ama daha güçlü — özgeçmişini ve uyarlanmış bir ön yazıyı eklersin). Gerçekten istediğin işler için şirket sayfasındaki „Apply” seçeneğini seç.",
+wl3:"<b>Tıklamadan önce başvuru düğmesini anla:</b> „Easy Apply” = LinkedIn içinde profilinle başvuru (hızlı ama genel); „Apply” = şirketin sitesine yönlendirme (daha uzun ama daha güçlü — özgeçmişini ve uyarlanmış bir ön yazıyı eklersin). Gerçekten istediğin işler için şirket sayfasındaki „Apply” seçeneğini seç.",
 wl4:"<b>LinkedIn'de gönderdikten sonra geri dönemezsin:</b> tıklamadan önce özgeçmişini ve cevaplarını kontrol et — gönderdikten sonra değişiklik veya geri çekme yok.",
 wSafe:"⚠️ Başvurmadan önce güvenlik uyarıları: bir iş için asla ücret ödeme — gerçek bir iş asla para istemez. Ciddi bir görüşmeden önce kimliğinin fotoğrafını ve banka bilgilerini gönderme. Ve ilanı tamamen oku: akıcı İngilizce istiyorsa ve senin seviyen ortaysa atla — zamanını gerçekten uyanlara sakla.",
 cvLead:"Özgeçmişin ilk izlenimdir — bir sayfada tut, ilanla aynı unvanı kullan ve hatasız olsun.",
@@ -1586,15 +1606,15 @@ cvR1:"Yeni mezun için bir sayfa — tek sütun, karmaşık tablolar yok ve foto
 cvR2:"Özgeçmişteki unvan ilandaki unvanla tam olarak aynı olmalı (IT Support Specialist).",
 cvR3:"Yalnızca gerçek becerileri listele: Windows, ağlar, Active Directory — sahip olmadığın bir deneyimi iddia etme.",
 cvR4:"Başarıları deneyiminden gelen gerçek rakamlarla yaz, uydurma rakamlarla değil.",
-cvR5:"Her başvurudan önce yazımı, tarihleri ve şirket adlarını kontrol et — tek bir hata görüşmeyi kaybettirebilir.",
+cvR5:"Her başvurudan önce yazımı, tarihleri ve şirket adını kontrol et — tek bir hata görüşmeyi kaybettirebilir.",
 cvBuildBody:"CV Builder'ı kullan: ATS uyumlu şablonlar, anahtar kelime kontrolü ve Word ile PDF dışa aktarma — hesap olmadan tarayıcıda çalışır.",
 noteBpo:"İngilizce B1+ isteyen ayrı bir yol — maaş net, primler dahil.",
 noteFr:"Bir dil primi, normal BT destek maaşı değil — Fransızca B2 + İngilizce B1 ister.",
-noteInd:"Uygulamanın doğrulanmış basamağından gösterge, anket değeri değil — kabul etmeden önce ilanı ve geçim maliyetini oku.",
-noteIndLow:"Az güvenilir: yalnızca genel göstergeler, doğrulanmış somut ilan yok. Kaynaklar: asgari ücret için Ulusal Ücret Konseyi kararı (Kahire Valiliği duyurusu, 16 Kasım 2026); maaş aralıkları için Aralık 2026'da örnekleme ile doğrulanmış yayınlanmış iş ilanları (forasna, stjegypt, LinkedIn), PayScale ve Indeed Suudi Arabistan (Kasım 2026) ve Katar için naukrigulf.",
+noteInd:"Uygulamanın kaynaklı basamağından gösterge, anket değeri değil — kabul etmeden önce ilanı ve geçim maliyetini oku.",
+noteIndLow:"Az güvenilir: yalnızca genel göstergeler, kaynaklı somut ilan yok. Kaynaklar: asgari ücret için Ulusal Ücret Konseyi kararı (Kahire Valiliği duyurusu, 16 Kasım 2026); maaş aralıkları için Aralık 2026'da örneklemeyle derlenmiş yayınlanmış iş ilanları (forasna, stjegypt, LinkedIn), PayScale ve Indeed Suudi Arabistan (Kasım 2026) ve Katar için naukrigulf.",
 noteEg0:"8,500 EGP, 1 Ocak 2027'den itibaren özel sektörde yasal asgari ücrettir — bunun altındaki her teklif yasa dışıdır.",
 noteEg2:"Mısır basamağı yaklaşık 15,000 EGP'de bitiyor; bir veya iki yıl deneyim için yayınlanmış ilanlar yaklaşık 10,000 EGP gösteriyor ve hiçbir garanti her şirkette geçerli değil.",
-noteEg:"Maaş deneyimle kademeli olarak artar — sertifikaların doğrulanmış bir maaş primi yok."}
+noteEg:"Maaş deneyimle kademeli olarak artar — sertifikaların kaynaklı bir maaş primi yok."}
 };
 /* Currency display names (EN fallback for fr/it/es/de/tr). */
 var CURR_NAMES = {
