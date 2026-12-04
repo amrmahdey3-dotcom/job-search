@@ -263,6 +263,10 @@ a.btn{display:inline-block}
 @media(max-width:760px){.topbar{padding-inline:8px}}
 #themeBtn,#langBtn{display:inline-flex;align-items:center;gap:6px}
 #themeBtn svg,#langBtn svg,#themeIcon svg{width:16px;height:16px;flex:none}
+/* Truth-note shows one language: Arabic when the UI is Arabic, English otherwise. */
+#truth-note p[lang="ar"]{display:none}
+html[lang="ar"] #truth-note p[lang="ar"]{display:block}
+html[lang="ar"] #truth-note p[lang="en"]{display:none}
 </style>
 <style>@media(pointer:coarse){button,.btn{min-height:44px!important;min-width:44px!important}a.btn{display:inline-flex;align-items:center;justify-content:center}}@media(max-width:1100px){.topbar{padding-inline:16px}}@media(max-width:1100px){.topbar{flex-wrap:wrap}.topbar nav{width:100%;flex-wrap:wrap}}
 /* Contrast refinements (navy/gold): distinct dark card surfaces and
@@ -1963,7 +1967,7 @@ if(typeof document !== "undefined"){
 </script>
 <script>
 /* Firebase config — Amr Mahdey Apps (stats only; loaded on demand by the Amr Stats snippet). */
-var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
+var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: ''};
 </script>
 <script>
 /* ============ Amr Mahdey Stats — anonymous visit counter + dashboard ============
@@ -2110,7 +2114,7 @@ var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 
     try {
       if (typeof FB_CONFIG !== 'undefined' && FB_CONFIG && FB_CONFIG.projectId) return FB_CONFIG;
     } catch (e) {}
-    return { apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
+    return { apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: '' };
   }
   function measurementId() { try { var c = fbConfig(); return c.measurementId || ''; } catch (e) { return ''; } }
 
@@ -2410,8 +2414,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setH);})();
 <p dir="ltr" lang="en" style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No cookies, no forms, no accounts. Every tool here calculates in your browser.</p>
 <p dir="rtl" lang="ar" style="margin:0 0 6px">بلا إنترنت: لا يعمل. يحتاج اتصالًا عند كل فتح.</p>
 <p dir="ltr" lang="en" style="margin:0 0 6px">Offline: does not work. It needs a connection each time it opens.</p>
-<p dir="rtl" lang="ar" style="margin:0 0 2px">آخر تحديث: 3 ديسمبر 2026</p>
-<p dir="ltr" lang="en" style="margin:0">Last updated: 3 December 2026</p>
+<p dir="rtl" lang="ar" style="margin:0 0 2px">آخر تحديث: 4 ديسمبر 2026</p>
+<p dir="ltr" lang="en" style="margin:0">Last updated: 4 December 2026</p>
 </div>
 </body>
 </html>
