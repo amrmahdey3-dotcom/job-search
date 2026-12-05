@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script>try{var __l=localStorage.getItem("amr-lang-v1");if(__l){document.documentElement.lang=__l;document.documentElement.dir=(__l==="ar")?"rtl":"ltr";}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1424">
 <title data-i18n="docTitle">Job Search — IT Support | Amr Mahdey</title>
 <meta name="description" content="Free guide to finding IT Support work in Egypt and the Gulf: target countries in order, a salary ladder, a salary calculator, an application tracker, and interview questions.">
 <meta property="og:type" content="website">
@@ -31,16 +32,17 @@ html[data-theme="dark"]{
   --gold-text:#FFD666; --gold-soft:#2A2410; --good-bg:#0E3B2C; --bad-bg:#3B1414;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:var(--fs-body)}
 a{color:var(--brand);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 header{background:linear-gradient(135deg,var(--navy-900),var(--navy-950));color:#fff;position:sticky;top:0;z-index:10} /* top:0 again — the shared xnav is static now (2026-11-30 fix), so nothing sits above the header */
 .topbar{display:flex;align-items:center;gap:8px;padding:10px 0;flex-wrap:nowrap}
-.brand{font-weight:800;font-size:1.15rem;color:#fff;white-space:nowrap;flex-shrink:0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:var(--fs-lead);color:#fff;white-space:nowrap;flex-shrink:0}
+.brand-mark{width:36px;height:36px;border-radius:50%;flex:none}
 .brand span{color:var(--gold)}
 nav{display:flex;gap:2px;flex-wrap:nowrap;margin-inline-start:auto;min-width:0}
-nav a{color:#CFE0F2;padding:6px 7px;border-radius:8px;font-size:.88rem;white-space:nowrap}
+nav a{color:#CFE0F2;padding:6px 7px;border-radius:8px;font-size:1rem;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 
 nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
 .btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 16px;cursor:pointer;font-size:1rem;font-family:inherit;min-height:44px}
@@ -49,17 +51,18 @@ nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
 .btn.navy{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
 .btn.danger{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 .hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-800));color:#fff;padding:48px 0 56px;text-align:center}
-.hero h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.4}
+.hero h1{font-size:var(--fs-h1);line-height:1.4}
 .hero h1 span{color:var(--gold)}
-.hero p{color:#CFE0F2;max-width:720px;margin:14px auto 0}
+.hero p{color:#CFE0F2;max-width:720px;margin:14px auto 0;font-size:var(--fs-lead)}
 .hero .cta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
 .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:1.5rem;color:var(--gold)}
-.stat span{font-size:.9rem;color:#CFE0F2}
+.stat b{display:block;font-size:var(--fs-h2);color:var(--gold)}
+.stat span{font-size:1rem;color:#CFE0F2}
 section{padding:36px 0;scroll-margin-top:80px} /* 80px: sticky site header (~60px) + gap — xnav is static, so only the header needs clearing */
-h2{font-size:1.5rem;margin-bottom:6px}
-.lead{color:var(--muted);margin-bottom:18px}
+h2{font-size:var(--fs-h2);margin-bottom:6px}
+h3{font-size:var(--fs-h3)}
+.lead{color:var(--muted);margin-bottom:18px;font-size:var(--fs-lead)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .grid{display:grid;gap:14px}
 .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
@@ -67,8 +70,8 @@ h2{font-size:1.5rem;margin-bottom:6px}
 .step{position:relative}
 .step .num{background:var(--brand);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px;margin-inline-end:auto}
 .step h3{margin-bottom:4px}
-.tag{display:inline-block;background:var(--gold-soft);color:var(--gold-text);border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tag{display:inline-block;background:var(--gold-soft);color:var(--gold-text);border-radius:20px;padding:2px 10px;font-size:1rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:1rem}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start}
 th{background:var(--surface-2)}
 .table-wrap{overflow-x:auto}
@@ -77,15 +80,15 @@ label{font-weight:700;display:block;margin-bottom:4px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
 .result{margin-top:14px}
 .result .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
-.result .big{font-size:1.35rem;font-weight:800;color:var(--brand)}
+.result .big{font-size:var(--fs-h3);font-weight:800;color:var(--brand)}
 .error{color:var(--bad);background:var(--bad-bg);border-radius:8px;padding:8px 12px;margin-top:10px}
-.note{background:var(--gold-soft);border:1px solid var(--gold-500);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
+.note{background:var(--gold-soft);border:1px solid var(--gold-500);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:1rem}
 .note.blue{background:#E0F2FE;border-color:#B6E0F5}
 html[data-theme="dark"] .note.blue{background:#12283F;border-color:#2A4A6A}
 .counts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.count-chip{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:.9rem}
+.count-chip{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:1rem}
 .count-chip b{color:var(--brand)}
-.badge{display:inline-block;border-radius:20px;padding:2px 10px;font-size:.85rem;font-weight:700}
+.badge{display:inline-block;border-radius:20px;padding:2px 10px;font-size:1rem;font-weight:700}
 .badge.applied{background:var(--surface-2);color:var(--brand)}
 .badge.interview{background:var(--gold-soft);color:var(--gold-text)}
 .badge.offer{background:var(--good-bg);color:var(--good)}
@@ -104,18 +107,18 @@ footer a{color:var(--gold)}
 .amui-xnav{background:linear-gradient(135deg,var(--navy-900,#10233F),var(--navy-950,#0A1B33));color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,214,102,.35)}
 .amui-xnav-row{display:flex;align-items:center;gap:2px;max-width:1080px;margin:0 auto;padding:6px 12px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .amui-xnav-row::-webkit-scrollbar{display:none}
-.amui-xnav-brand{font-weight:800;font-size:.95rem;color:#fff;text-decoration:none;padding:6px 10px;flex:none}
+.amui-xnav-brand{font-weight:800;font-size:1rem;color:#fff;text-decoration:none;padding:6px 10px;flex:none}
 .amui-xnav-brand span{color:var(--gold,#FFD666)}
-.amui-xnav-row a.amui-xlink{color:var(--gold,#FFD666);text-decoration:none;padding:6px 9px;border-radius:8px;font-size:.88rem;flex:none}
+.amui-xnav-row a.amui-xlink{color:var(--gold,#FFD666);text-decoration:none;padding:6px 9px;border-radius:8px;font-size:1rem;flex:none}
 .amui-xnav-row a.amui-xlink:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
 .amui-xnav-row a.amui-xlink[aria-current="page"]{background:rgba(255,214,102,.18);color:#fff;font-weight:700}
 .amui-xnav-sep{color:rgba(255,255,255,.35);flex:none;padding:0 2px}
 .amui-xfoot{background:linear-gradient(135deg,var(--navy-900,#10233F),var(--navy-950,#0A1B33));color:#CFE0F2;margin-top:32px}
 .amui-xfoot-inner{max-width:1080px;margin:0 auto;padding:20px 16px 24px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
 .amui-xfoot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
-.amui-xfoot a{color:var(--gold,#FFD666);text-decoration:none;font-size:.92rem}
+.amui-xfoot a{color:var(--gold,#FFD666);text-decoration:none;font-size:1rem;display:inline-flex;align-items:center;min-height:44px}
 .amui-xfoot a:hover{color:#fff;text-decoration:underline}
-.amui-xfoot-credit{font-size:.9rem;color:#CFE0F2}
+.amui-xfoot-credit{font-size:1rem;color:#CFE0F2}
 .amui-xfoot-credit b{color:#fff}
 /* Cross-cutting fix 2026-11-30 (from ccna-learn agent): the shared xnav must NOT be
    sticky — when sticky it covered the site's own sticky header on scroll, hiding the
@@ -140,7 +143,8 @@ footer a{color:var(--gold)}
    site's <style>. All RTL rules are scoped to [dir="rtl"], so LTR renders are
    unaffected. */
 /* ---- A. Extended tokens (v5, byte-identical in all 5 app files) ---- */
-:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px}
+:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-body:1rem;--fs-lead:1.125rem;--fs-h3:1.25rem;--fs-h2:1.5rem;--fs-h1:clamp(1.75rem,5vw,2.5rem);--fs-code:.875rem;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px}
+pre,code,kbd,samp,.mono{font-size:var(--fs-code)}
 /* ---- C. (one rule) RTL switch knob — from section C, line 150 ---- */
 [dir="rtl"] .r28-switch input:checked+.track::after{transform:translateX(-20px)}
 /* ---- D. RTL hardening (v7, round 31) ----
@@ -214,46 +218,46 @@ footer a{color:var(--gold)}
 /* Amr Stats — anonymous visit counter dashboard */
 .amr-stats-section{padding:28px 0}
 .amr-stats{background:var(--surface,#FFFFFF);border:1px solid var(--line,#DBE2EA);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(10,27,51,.06)}
-.amr-stats-title{font-size:1.25rem;margin-bottom:14px;color:var(--ink,#17222E)}
+.amr-stats-title{font-size:var(--fs-h3);margin-bottom:14px;color:var(--ink,#17222E)}
 .amr-stats-title::after{content:"";display:block;width:56px;height:3px;background:var(--gold,#FFD666);border-radius:2px;margin-top:6px}
 .amr-stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px;margin-bottom:14px}
 .amr-stats-card{background:var(--surface-2,#F5F8FB);border:1px solid var(--line,#DBE2EA);border-radius:12px;padding:14px;text-align:center}
-.amr-stats-num{font-size:1.6rem;font-weight:800;color:var(--brand,#1F4E8C);line-height:1.2}
-.amr-stats-lbl{font-size:.88rem;color:var(--muted,#5B6B7C);margin-top:2px}
+.amr-stats-num{font-size:var(--fs-h2);font-weight:800;color:var(--brand,#1F4E8C);line-height:1.2}
+.amr-stats-lbl{font-size:1rem;color:var(--muted,#5B6B7C);margin-top:2px}
 .amr-stats h4{font-size:1rem;margin:14px 0 6px;color:var(--ink,#17222E)}
 .amr-stats-regions{list-style:none}
-.amr-stats-regions li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:.95rem}
+.amr-stats-regions li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:1rem}
 .amr-stats-regions li:last-child{border-bottom:0}
 .amr-stats-regions b{color:var(--brand,#1F4E8C);white-space:nowrap}
-.amr-stats-note{font-size:.88rem;color:var(--muted,#5B6B7C);margin:10px 0}
-.amr-stats-age{font-size:.88rem;color:var(--muted,#5B6B7C);background:var(--gold-soft,#FEF3C7);border:1px solid var(--line,#DBE2EA);border-radius:10px;padding:10px 12px;margin-top:12px}
-.amr-stats-refresh{border:1px solid var(--gold-500,#E9B949);background:var(--gold,#FFD666);color:#1A1405;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9rem;font-family:inherit;font-weight:700;margin-top:6px}
+.amr-stats-note{font-size:1rem;color:var(--muted,#5B6B7C);margin:10px 0}
+.amr-stats-age{font-size:1rem;color:var(--muted,#5B6B7C);background:var(--gold-soft,#FEF3C7);border:1px solid var(--line,#DBE2EA);border-radius:10px;padding:10px 12px;margin-top:12px}
+.amr-stats-refresh{border:1px solid var(--gold-500,#E9B949);background:var(--gold,#FFD666);color:#1A1405;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:1rem;min-height:44px;font-family:inherit;font-weight:700;margin-top:6px}
 .amr-stats-refresh:hover{filter:brightness(.97)}
-.amr-stats-empty{color:var(--muted,#5B6B7C);font-size:.92rem}
+.amr-stats-empty{color:var(--muted,#5B6B7C);font-size:1rem}
 .amr-stats-cloud{margin-top:6px}
 html[data-theme="dark"] .amr-stats{box-shadow:0 2px 12px rgba(0,0,0,.35)}
 html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 /* Amr Stats v2 — mockup layout: chart, region bars, age bars */
 .amr-stats-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:10px 4px 0;border-bottom:1px solid var(--line,#DBE2EA)}
 .amr-stats-chart-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
-.amr-stats-chart-val{font-size:.8rem;font-weight:700;overflow-wrap:anywhere;text-align:center;color:var(--brand,#1F4E8C)}
+.amr-stats-chart-val{font-size:1rem;font-weight:700;overflow-wrap:anywhere;text-align:center;color:var(--brand,#1F4E8C)}
 .amr-stats-chart-bar{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,var(--gold,#FFD666),var(--gold-500,#E9B949));border-radius:6px 6px 0 0}
-.amr-stats-chart-lbl{font-size:.72rem;overflow-wrap:anywhere;text-align:center;color:var(--muted,#5B6B7C)}
+.amr-stats-chart-lbl{font-size:1rem;overflow-wrap:anywhere;text-align:center;color:var(--muted,#5B6B7C)}
 .amr-stats-bars,.amr-stats-agebars{list-style:none;margin:0;padding:0}
-.amr-stats-bars li,.amr-stats-agebars li{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:.95rem}
+.amr-stats-bars li,.amr-stats-agebars li{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:1rem}
 .amr-stats-bars li:last-child,.amr-stats-agebars li:last-child{border-bottom:0}
 .amr-stats-bars b,.amr-stats-agebars b{color:var(--brand,#1F4E8C);white-space:nowrap}
-.amr-stats-bar-lbl{flex:0 1 110px;min-width:0;overflow-wrap:anywhere;font-size:.9rem}
+.amr-stats-bar-lbl{flex:0 1 110px;min-width:0;overflow-wrap:anywhere;font-size:1rem}
 .amr-stats-bar-track{flex:1;min-width:0;height:10px;background:var(--surface-2,#F5F8FB);border:1px solid var(--line,#DBE2EA);border-radius:6px;overflow:hidden}
 .amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--brand,#1F4E8C),var(--gold-500,#E9B949))}
-.amr-stats-daysline{font-size:.92rem;color:var(--muted,#5B6B7C);margin:0 0 10px}
-.amr-stats-sub{font-size:.82rem;color:var(--muted,#5B6B7C);font-weight:400}
+.amr-stats-daysline{font-size:1rem;color:var(--muted,#5B6B7C);margin:0 0 10px}
+.amr-stats-sub{font-size:1rem;color:var(--muted,#5B6B7C);font-weight:400}
 
 /* Language menu (portal pattern, round 22) — 7 languages, shared key amr-lang-v1. */
 .lang-wrap{position:relative;flex:none}
-#langBtn::after{content:"▾";font-size:11px;line-height:1}
+#langBtn::after{content:"▾";font-size:1rem;line-height:1}
 .lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:190px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(10,27,51,.18);padding:6px;z-index:50}
-.lang-menu [role="menuitemradio"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start;font-family:inherit}
+.lang-menu [role="menuitemradio"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;text-align:start;font-family:inherit}
 .lang-menu [role="menuitemradio"]:hover,.lang-menu [role="menuitemradio"]:focus-visible{background:var(--surface-2)}
 .lang-menu [role="menuitemradio"] .lang-check{visibility:hidden;color:var(--brand);font-weight:800}
 .lang-menu [role="menuitemradio"].on .lang-check{visibility:visible}
@@ -265,12 +269,13 @@ a.btn{display:inline-block}
 #themeBtn,#langBtn{display:inline-flex;align-items:center;gap:6px}
 #themeBtn svg,#langBtn svg,#themeIcon svg{width:16px;height:16px;flex:none}
 /* Unified header (2026-12-04): legal strip + sr-only overflow fix + compact table. */
-.amr-legal-nav{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:center;padding:9px 12px;font-size:14px;line-height:1.5;border-block-start:1px solid var(--line)}
+.amr-legal-nav{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:center;padding:9px 12px;font-size:1rem;line-height:1.5;border-block-start:1px solid var(--line)}
+.amr-legal-nav a{display:inline-flex;align-items:center;min-height:44px}
 .amr-legal-nav a{color:inherit;text-decoration:none;font-weight:600}
 .amr-legal-nav a:hover{text-decoration:underline}
 th{position:relative}
-@media(max-width:480px){th,td{padding:6px 6px}table{font-size:.88rem}}
-.brand svg{vertical-align:middle;margin-inline-end:8px}.amr-theme-switch{display:inline-flex;align-items:center;justify-content:center;min-width:60px;height:44px;padding:6px 2px;background:transparent;border:0;border-radius:999px;cursor:pointer;color:var(--ink);flex:none}.topbar .amr-theme-switch{margin-inline-end:10px}.amr-ts-track{position:relative;display:block;width:56px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--surface);transition:background .2s ease}.amr-ts-ic{position:absolute;top:50%;width:14px;height:14px;transform:translateY(-50%);opacity:.75;pointer-events:none;color:var(--muted)}.amr-ts-sun{inset-inline-start:7px}.amr-ts-moon{inset-inline-end:7px}.amr-ts-knob{position:absolute;top:2px;inset-inline-start:2px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand,#2563eb);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:inset-inline-start .22s ease,background .22s ease;pointer-events:none}.amr-theme-switch[aria-checked="true"] .amr-ts-knob{inset-inline-start:calc(100% - 28px)}.amr-ts-knob svg{width:15px;height:15px}.amr-ts-k-moon{display:none}.amr-theme-switch[aria-checked="true"] .amr-ts-k-sun{display:none}.amr-theme-switch[aria-checked="true"] .amr-ts-k-moon{display:block}[data-theme="dark"] .amr-ts-knob{background:#2563eb}</style>
+@media(max-width:480px){th,td{padding:6px 6px}}
+.amr-theme-switch{display:inline-flex;align-items:center;justify-content:center;min-width:60px;height:44px;padding:6px 2px;background:transparent;border:0;border-radius:999px;cursor:pointer;color:var(--ink);flex:none;font-size:1rem}.topbar .amr-theme-switch{margin-inline-end:10px}.amr-ts-track{position:relative;display:block;width:56px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--surface);transition:background .2s ease}.amr-ts-ic{position:absolute;top:50%;width:14px;height:14px;transform:translateY(-50%);opacity:.75;pointer-events:none;color:var(--muted)}.amr-ts-sun{inset-inline-start:7px}.amr-ts-moon{inset-inline-end:7px}.amr-ts-knob{position:absolute;top:2px;inset-inline-start:2px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand,#2563eb);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:inset-inline-start .22s ease,background .22s ease;pointer-events:none}.amr-theme-switch[aria-checked="true"] .amr-ts-knob{inset-inline-start:calc(100% - 28px)}.amr-ts-knob svg{width:15px;height:15px}.amr-ts-k-moon{display:none}.amr-theme-switch[aria-checked="true"] .amr-ts-k-sun{display:none}.amr-theme-switch[aria-checked="true"] .amr-ts-k-moon{display:block}[data-theme="dark"] .amr-ts-knob{background:#2563eb}</style>
 <style>@media(pointer:coarse){button,.btn{min-height:44px!important;min-width:44px!important}a.btn{display:inline-flex;align-items:center;justify-content:center}}@media(max-width:1100px){.topbar{padding-inline:16px}}@media(max-width:1100px){.topbar{flex-wrap:wrap}.topbar nav{width:100%;flex-wrap:wrap}}
 /* Contrast refinements (navy/gold): distinct dark card surfaces and
    borders, brand split (background vs text), placeholders, focus rings,
@@ -322,7 +327,7 @@ th,td{border-color:var(--line-grid)}
 main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,footer p a{padding-block:10px}
 @media(max-width:640px){
   .topbar{padding:8px 0;gap:8px;flex-wrap:wrap}
-  .topbar .brand{font-size:1.05rem;min-width:0;flex:1 1 130px;line-height:1.25}
+  .topbar .brand{min-width:0;flex:1 1 130px;line-height:1.25}
   .topbar .btn{padding:6px 8px}
   .topbar nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline-start:0;padding-bottom:2px}
   .topbar nav::-webkit-scrollbar{display:none}
@@ -347,13 +352,12 @@ main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,foote
     <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/hr-personnel/" data-i18n="xnavHr">HR &amp; Personnel</a>
     <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/free-tools/" data-i18n="xnavTools">Free Tools</a>
     <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/personal-portfolio/" data-i18n="xnavPortfolio">Portfolio</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/apps-store/" data-i18n="xnavStore">Apps Store</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/English-Learn/" data-i18n="xnavEnglish">Learn English</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/apps/english-learn.html" data-i18n="xnavEnglish">Learn English</a>
   </div>
 </nav>
 <header>
   <div class="wrap topbar">
-    <a class="brand" href="#top"><svg class="brand-mark" width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><rect x="4.5" y="4.5" width="39" height="39" rx="8" fill="none" stroke="#FFD666" stroke-opacity=".45" stroke-width="1"/><text x="24" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5" fill="#FFD666">AM</text><line x1="16" y1="34.5" x2="32" y2="34.5" stroke="#E9B949" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="brandName">Job Search</span> <span>IT Support</span></a>
+    <a class="brand" href="#top"><img class="brand-mark" src="data:image/png;base64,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" width="36" height="36" alt="" aria-hidden="true"><span data-i18n="brandName">Job Search</span> <span>IT Support</span></a>
     <nav>
       <a href="#countries" data-i18n="navCountries">Target countries</a>
       <a href="#qiwa" data-i18n="navQiwa">Qiwa platform</a>
@@ -386,7 +390,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     </div>
     <div class="stats">
       <div class="stat"><b>6</b><span data-i18n="stat1">Target destinations, in order</span></div>
-      <div class="stat"><b><span dir="ltr">5,000 – 15,000</span></b><span data-i18n="stat2">EGP — Egypt salary ladder</span></div>
+      <div class="stat"><b><span dir="ltr" id="heroSalStat">{b0min} – {b3max}</span></b><span data-i18n="stat2">EGP — Egypt salary ladder</span></div>
       <div class="stat"><b>17</b><span data-i18n="stat3">Interview questions with model answers</span></div>
       <div class="stat"><b>0</b><span data-i18n="stat4">EGP — free, runs in the browser</span></div>
     </div>
@@ -433,35 +437,38 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
 <section id="salary">
   <div class="wrap">
     <h2 data-i18n="sTitle">💰 Salary ladder — sourced figures only</h2>
+    <div class="note" id="salBanner" style="display:none;margin-top:10px"></div>
     <p class="lead" data-i18n="sLead">Salary is a ladder, minimum first — "from X to Y", not a single number. Every figure here is verified; there is no invented number on this page.</p>
     <div class="grid cols-2">
       <div class="card">
         <h3 data-i18n="sEgTitle">Egypt — IT Support (EGP per month)</h3>
         <div class="table-wrap"><table>
           <tr><th data-i18n="sEgH1">Stage</th><th data-i18n="sEgH2">Monthly salary</th></tr>
-          <tr><td data-i18n="eg1">Starting point — some companies</td><td data-i18n="eg1r">From 5,000 EGP</td></tr>
-          <tr><td data-i18n="eg2">Starting point — other companies</td><td data-i18n="eg2r">From 7,000 EGP</td></tr>
-          <tr><td data-i18n="eg3">Legal minimum wage, private sector — from 1 January 2027</td><td><b data-i18n="eg3r">8,500 EGP</b></td></tr>
-          <tr><td data-i18n="eg4">With experience, gradually</td><td data-i18n="eg4r">Up to 15,000 EGP</td></tr>
+          <tr><td data-i18n="eg1">Starting — fresh graduate / no experience</td><td data-i18n="eg1r">From {b0min} EGP (Nov 2026 ads)</td></tr>
+          <tr><td data-i18n="eg2">Legal minimum wage, private sector — from 1 January 2027 (National Wages Council, 15 Nov 2026)</td><td><b data-i18n="eg2r">{egMin} EGP</b></td></tr>
+          <tr><td data-i18n="eg3">1 year of experience</td><td data-i18n="eg3r">{b1min}–{b1max} EGP</td></tr>
+          <tr><td data-i18n="eg4">2 years of experience</td><td data-i18n="eg4r">{b2min}–{b2max} EGP</td></tr>
+          <tr><td data-i18n="eg5">3 years or more</td><td data-i18n="eg5r">{b3min}–{b3max} EGP (above {b3max}: large companies only)</td></tr>
           </table></div>
-        <p style="margin-top:10px" data-i18n="sEgSum">Bottom line: from <b>5,000</b> to <b>15,000 EGP</b>, depending on the company and your experience. The 5,000 and 7,000 starting points are November 2026 ads, not the legal floor; the legal minimum is 8,500 EGP from 1 January 2027.</p>
+        <p style="margin-top:10px" data-i18n="sEgSum">Bottom line: from <b>{b0min}</b> to <b>{b3max} EGP</b>, depending on the company and your experience. Starting offers of {b0min} are November 2026 ads; the legal minimum is {egMin} EGP from 1 January 2027 (National Wages Council, 15 Nov 2026), and above {b3max} EGP is large companies only.</p>
+        <div class="note" style="margin-top:10px"><h4 style="margin:0 0 6px" data-i18n="persH">Amr's opinion — from his own experience (not a sourced market figure)</h4><p style="margin:0" data-i18n="persBody">Amr's opinion from his experience: year 1 EGP {pY1min}–{pY1max} · year 2 EGP {pY2min}–{pY2max} · year 3+ from EGP {pY3min}. This is his personal expectation, separate from the sourced market figures above.</p></div>
       </div>
       <div class="card">
         <h3 data-i18n="sGulfTitle">The Gulf — indicative figures</h3>
         <div class="table-wrap"><table>
           <tr><th data-i18n="sGulfH1">Country</th><th data-i18n="sGulfH2">Indicative range</th></tr>
-          <tr><td data-i18n="c1t">Saudi Arabia</td><td data-i18n="gSaR">From 7,000 to 10,000 Saudi riyals (total / monthly)</td></tr>
-          <tr><td data-i18n="c2t">Kuwait</td><td data-i18n="gKwR">From 250 to 600 Kuwaiti dinars — low confidence</td></tr>
-          <tr><td data-i18n="c3t">Bahrain</td><td data-i18n="gBhR">From 280 to 400 Bahraini dinars — low confidence</td></tr>
-          <tr><td data-i18n="c4t">Qatar</td><td data-i18n="gQaR">From 2,400 to 3,600 Qatari riyals</td></tr>
+          <tr><td data-i18n="c1t">Saudi Arabia</td><td data-i18n="gSaR">From {saMin} to {saMax} Saudi riyals (total / monthly)</td></tr>
+          <tr><td data-i18n="c2t">Kuwait</td><td data-i18n="gKwR">No verified dated figure — check current job ads</td></tr>
+          <tr><td data-i18n="c3t">Bahrain</td><td data-i18n="gBhR">No verified dated figure — check current job ads</td></tr>
+          <tr><td data-i18n="c4t">Qatar</td><td data-i18n="gQaR">From {qaMin} to {qaMax} Qatari riyals</td></tr>
         </table></div>
-        <p style="margin-top:10px" data-i18n="sGulfNote">These are indicative ranges from the salary ladder in the app (Hub DEF_RANGES — data/salary-ladder-v1.json), not survey ranges — read the ad itself and the cost of living before accepting. The Kuwait and Bahrain ranges are low confidence: general evidence only, with no specific verified ad. Sources: National Council for Wages minimum-wage decision (Cairo Governorate announcement, 16 November 2026); salary ranges from published job ads spot-checked December 2026 (forasna, stjegypt, LinkedIn), PayScale and Indeed Saudi Arabia (November 2026), and naukrigulf for Qatar.</p>
+        <p style="margin-top:10px" data-i18n="sGulfNote">Saudi Arabia: total package from a Riyadh ad, November 2026; entry guide {saEntryMin}–{saEntryMax} SAR (DrJobPro, accessed 4 Dec 2026). Qatar: naukrigulf listings, December 2026, a Doha ad, and an Indeed average of about {qaAvg} QAR (4 Nov 2026); the legal floor is {qaLegal} QAR (since 2021). Kuwait and Bahrain: no verified dated figure — check current job ads before accepting. Read the ad itself and the cost of living before accepting any offer.</p>
       </div>
     </div>
     <div class="card" style="margin-top:14px">
       <h3 data-i18n="sBpoTitle">A separate track: BPO in English (B1+)</h3>
-      <p data-i18n="sBpoBody">A completely different track from regular IT support: <b>up to 19,000 EGP net</b> including incentives (KPIs) per the published ad, and it asks for English at B1 or above. If your English is below that, focus on the regular IT support track and improve your English in parallel.</p>
-      <p data-i18n="sFrBody">Separate track: French account (French B2 + English B1) — up to about 32,000 EGP net (per job ads). A language premium, not a normal IT support salary.</p>
+      <p data-i18n="sBpoBody">A completely different track from regular IT support: <b>up to {bpoMax} EGP net</b> including incentives (KPIs) — base {bpoBase} + KPIs {bpoKpi}, transport provided, EUR {bpoBonus} quarterly bonus (Teleperformance Egypt ads, November 2026) — and it asks for English at B1 or above. If your English is below that, focus on the regular IT support track and improve your English in parallel.</p>
+      <p data-i18n="sFrBody">Separate track: French account (French B2 + English B1) — <b>{frMin}–{frMax} EGP net</b> including KPIs (TanQeeb ad, 21 Nov 2026). A language premium, not a normal IT support salary.</p>
     </div>
     <div class="note" data-i18n="sNote">⚠️ Honestly: <b>certificates add no verified pay premium</b> — there is no verified figure saying a particular certificate raises your salary by a specific amount. What really raises your salary is hands-on experience and your English level. Don't pay thousands of pounds for a certificate hoping for an unguaranteed premium before you check that your target ads actually ask for it.</div>
   </div>
@@ -488,14 +495,15 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
           <select id="salExp">
             <option value="0" data-i18n="exp0">0 — fresh graduate / no experience</option>
             <option value="1" data-i18n="exp1">1 year</option>
-            <option value="2" data-i18n="exp2">2 years or more</option>
+            <option value="2" data-i18n="exp2">2 years</option>
+            <option value="3" data-i18n="exp3">3 years or more</option>
           </select>
         </div>
       </div>
       <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcSalary()" data-i18n="calcBtn">Calculate expected salary</button></div>
       <div id="salErr"></div>
       <div class="result" id="salOut"></div>
-      <div class="note" data-i18n="calcNote">The rule from the ladder: Egypt with no experience from 5,000 to 8,500 EGP · with one year of experience from 8,500 to 15,000 EGP · with two years or more from 10,000 to 15,000 EGP (published ads for 1–2 years of experience show about 10,000). Gulf figures are indicative ranges from the app's ladder — Saudi Arabia from 7,000 to 10,000 riyals, Qatar from 2,400 to 3,600 riyals, Kuwait from 250 to 600 dinars, Bahrain from 280 to 400 dinars — and there is no verified range by years of experience, so the same range shows for every experience level. The Kuwait and Bahrain ranges are low confidence.</div>
+      <div class="note" data-i18n="calcNote">The rule from the ladder: Egypt with no experience {b0min}–{b0max} EGP · 1 year {b1min}–{b1max} EGP · 2 years {b2min}–{b2max} EGP · 3 years or more {b3min}–{b3max} EGP (above {b3max}: large companies only). Legal minimum {egMin} EGP from 1 January 2027 (National Wages Council, 15 Nov 2026). BPO English: up to {bpoMax} EGP net incl. KPIs (Teleperformance ads, Nov 2026). French account: {frMin}–{frMax} EGP net incl. KPIs (TanQeeb ad, 21 Nov 2026). Gulf: Saudi Arabia {saMin}–{saMax} SAR total (Riyadh ad, Nov 2026); Qatar {qaMin}–{qaMax} QAR (naukrigulf, Dec 2026); Kuwait and Bahrain have no verified dated figure — check current job ads. Gulf ranges do not vary by years of experience here.</div>
     </div>
   </div>
 </section>
@@ -530,7 +538,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
       </div>
       <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn primary" type="button" onclick="addTrackerEntry()" data-i18n="trAddBtn">Add application</button>
-        <button class="btn" type="button" onclick="clearTracker()" data-i18n="trClearBtn">Clear all applications</button>
+        <button class="btn" type="button" onclick="clearTracker(this)" data-i18n="trClearBtn">Clear all applications</button>
       </div>
       <div id="trErr"></div>
       <div class="counts" id="trCounts"></div>
@@ -645,8 +653,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
       <a href="https://amrmahdey3-dotcom.github.io/hr-personnel/" data-i18n="xnavHr">HR &amp; Personnel</a>
       <a href="https://amrmahdey3-dotcom.github.io/free-tools/" data-i18n="xnavTools">Free Tools</a>
       <a href="https://amrmahdey3-dotcom.github.io/personal-portfolio/" data-i18n="xnavPortfolio">Portfolio</a>
-      <a href="https://amrmahdey3-dotcom.github.io/apps-store/" data-i18n="xnavStore">Apps Store</a>
-      <a href="https://amrmahdey3-dotcom.github.io/English-Learn/" data-i18n="xnavEnglish">Learn English</a>
+      <a href="https://amrmahdey3-dotcom.github.io/apps/english-learn.html" data-i18n="xnavEnglish">Learn English</a>
       <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a>
       <a href="https://github.com/amrmahdey3-dotcom">GitHub</a>
     </div>
@@ -666,7 +673,7 @@ var LANGS = ["ar","en","fr","it","es","de","tr"];
 var LANG_NAMES = {ar:"العربية",en:"English",fr:"Français",it:"Italiano",es:"Español",de:"Deutsch",tr:"Türkçe"};
 var DICT = {
 en:{docTitle:"Job Search — IT Support | Amr Mahdey",metaDesc:"Free guide to finding IT Support work in Egypt and the Gulf: target countries in order, a salary ladder, a salary calculator, an application tracker, and interview questions.",
-xnavApps:"• Apps",xnavCcna:"Learn CCNA",xnavCv:"CV Builder",xnavJob:"Job Search",xnavHr:"HR & Personnel",xnavTools:"Free Tools",xnavPortfolio:"Portfolio",xnavStore:"Apps Store",xnavEnglish:"Learn English",
+xnavApps:"• Apps",xnavCcna:"Learn CCNA",xnavCv:"CV Builder",xnavJob:"Job Search",xnavHr:"HR & Personnel",xnavTools:"Free Tools",xnavPortfolio:"Portfolio",xnavEnglish:"Learn English",
 brandName:"Job Search",navCountries:"Target countries",navQiwa:"Qiwa platform",navSalary:"Salary ladder",navCalc:"Salary calculator",navTracker:"Application tracker",navInterview:"Interviews",navWhere:"Where to look",navCv:"CV tips",
 themeDark:"Dark mode",themeLight:"Light mode",
 heroTitle:"Job Search —",heroLead:"A practical guide for fresh graduates and job seekers in IT support in Egypt and the Gulf: know the target countries in order, the real salary ladder, track your applications, and prepare for the interview — with no invented figures and no fake job ads.",
@@ -687,20 +694,20 @@ qNote:"⚠️ <b>Three rules before applying for any Saudi job:</b><br>\n    •
 sTitle:"💰 Salary ladder — sourced figures only",
 sLead:"Salary is a ladder, minimum first — \"from X to Y\", not a single number. Every figure here is verified; there is no invented number on this page.",
 sEgTitle:"Egypt — IT Support (EGP per month)",sEgH1:"Stage",sEgH2:"Monthly salary",
-eg1:"Starting point — some companies",eg1r:"From 5,000 EGP (Nov 2026 ads)",eg2:"Starting point — other companies",eg2r:"From 7,000 EGP",eg3:"Legal minimum wage, private sector — from 1 January 2027",eg3r:"8,500 EGP",eg4:"With experience, gradually",eg4r:"Up to 15,000 EGP",
-sEgSum:"Bottom line: from <b>5,000</b> to <b>15,000 EGP</b>, depending on the company and your experience. The 5,000 and 7,000 starting points are November 2026 ads, not the legal floor; the legal minimum is 8,500 EGP from 1 January 2027.",
+eg1:"Starting — fresh graduate / no experience",eg1r:"From {b0min} EGP (Nov 2026 ads)",eg2:"Legal minimum wage, private sector — from 1 January 2027 (National Wages Council, 15 Nov 2026)",eg2r:"{egMin} EGP",eg3:"1 year of experience",eg3r:"{b1min}–{b1max} EGP",eg4:"2 years of experience",eg4r:"{b2min}–{b2max} EGP",eg5:"3 years or more",eg5r:"{b3min}–{b3max} EGP (above {b3max}: large companies only)",
+sEgSum:"Bottom line: from <b>{b0min}</b> to <b>{b3max} EGP</b>, depending on the company and your experience. Starting offers of {b0min} are November 2026 ads; the legal minimum is {egMin} EGP from 1 January 2027 (National Wages Council, 15 Nov 2026), and above {b3max} EGP is large companies only.",persH:"Amr's opinion — from his own experience (not a sourced market figure)",persBody:"Amr's opinion from his experience: year 1 EGP {pY1min}–{pY1max} · year 2 EGP {pY2min}–{pY2max} · year 3+ from EGP {pY3min}. This is his personal expectation, separate from the sourced market figures above.",
 sGulfTitle:"The Gulf — indicative figures",sGulfH1:"Country",sGulfH2:"Indicative range",
-gSaR:"From 7,000 to 10,000 Saudi riyals (total / monthly)",gKwR:"From 250 to 600 Kuwaiti dinars — low confidence",gBhR:"From 280 to 400 Bahraini dinars — low confidence",gQaR:"From 2,400 to 3,600 Qatari riyals",
-sGulfNote:"These are indicative ranges from the salary ladder in the app (Hub DEF_RANGES — data/salary-ladder-v1.json), not survey ranges — read the ad itself and the cost of living before accepting. The Kuwait and Bahrain ranges are low confidence: general evidence only, with no specific verified ad. Sources: National Council for Wages minimum-wage decision (Cairo Governorate announcement, 16 November 2026); salary ranges from published job ads spot-checked December 2026 (forasna, stjegypt, LinkedIn), PayScale and Indeed Saudi Arabia (November 2026), and naukrigulf for Qatar.",
+gSaR:"From {saMin} to {saMax} Saudi riyals (total / monthly)",gKwR:"No verified dated figure — check current job ads",gBhR:"No verified dated figure — check current job ads",gQaR:"From {qaMin} to {qaMax} Qatari riyals",
+sGulfNote:"Saudi Arabia: total package from a Riyadh ad, November 2026; entry guide {saEntryMin}–{saEntryMax} SAR (DrJobPro, accessed 4 Dec 2026). Qatar: naukrigulf listings, December 2026, a Doha ad, and an Indeed average of about {qaAvg} QAR (4 Nov 2026); the legal floor is {qaLegal} QAR (since 2021). Kuwait and Bahrain: no verified dated figure — check current job ads before accepting. Read the ad itself and the cost of living before accepting any offer.",
 sBpoTitle:"A separate track: BPO in English (B1+)",
-sBpoBody:"A completely different track from regular IT support: <b>up to 19,000 EGP net</b> including incentives (KPIs) per the published ad, and it asks for English at B1 or above. If your English is below that, focus on the regular IT support track and improve your English in parallel.",sFrBody:"Separate track: French account (French B2 + English B1) — up to about 32,000 EGP net (per job ads). A language premium, not a normal IT support salary.",
+sBpoBody:"A completely different track from regular IT support: <b>up to {bpoMax} EGP net</b> including incentives (KPIs) — base {bpoBase} + KPIs {bpoKpi}, transport provided, EUR {bpoBonus} quarterly bonus (Teleperformance Egypt ads, November 2026) — and it asks for English at B1 or above. If your English is below that, focus on the regular IT support track and improve your English in parallel.",sFrBody:"Separate track: French account (French B2 + English B1) — <b>{frMin}–{frMax} EGP net</b> including KPIs (TanQeeb ad, 21 Nov 2026). A language premium, not a normal IT support salary.",
 sNote:"⚠️ Honestly: <b>certificates add no verified pay premium</b> — there is no verified figure saying a particular certificate raises your salary by a specific amount. What really raises your salary is hands-on experience and your English level. Don't pay thousands of pounds for a certificate hoping for an unguaranteed premium before you check that your target ads actually ask for it.",
 calcTitle:"🧮 Salary calculator — try it yourself",
 calcLead:"Choose the country and years of experience, and the calculator shows you the expected range from the ladder above. All calculations happen on your device, and no server receives your data.",
 calcCountryLbl:"Country / track",optEg:"Egypt — IT Support",optBpo:"Egypt — BPO track (English B1+)",optFr:"Egypt — French account (French B2 + English B1)",
-calcExpLbl:"Years of experience",exp0:"0 — fresh graduate / no experience",exp1:"1 year",exp2:"2 years or more",
+calcExpLbl:"Years of experience",exp0:"0 — fresh graduate / no experience",exp1:"1 year",exp2:"2 years",exp3:"3 years or more",
 calcBtn:"Calculate expected salary",
-calcNote:"The rule from the ladder: Egypt with no experience from 5,000 to 8,500 EGP · with one year of experience from 8,500 to 15,000 EGP · with two years or more from 10,000 to 15,000 EGP (published ads for 1–2 years of experience show about 10,000). Gulf figures are indicative ranges from the app's ladder — Saudi Arabia from 7,000 to 10,000 riyals, Qatar from 2,400 to 3,600 riyals, Kuwait from 250 to 600 dinars, Bahrain from 280 to 400 dinars — and there is no verified range by years of experience, so the same range shows for every experience level. The Kuwait and Bahrain ranges are low confidence.",
+calcNote:"The rule from the ladder: Egypt with no experience {b0min}–{b0max} EGP · 1 year {b1min}–{b1max} EGP · 2 years {b2min}–{b2max} EGP · 3 years or more {b3min}–{b3max} EGP (above {b3max}: large companies only). Legal minimum {egMin} EGP from 1 January 2027 (National Wages Council, 15 Nov 2026). BPO English: up to {bpoMax} EGP net incl. KPIs (Teleperformance ads, Nov 2026). French account: {frMin}–{frMax} EGP net incl. KPIs (TanQeeb ad, 21 Nov 2026). Gulf: Saudi Arabia {saMin}–{saMax} SAR total (Riyadh ad, Nov 2026); Qatar {qaMin}–{qaMax} QAR (naukrigulf, Dec 2026); Kuwait and Bahrain have no verified dated figure — check current job ads. Gulf ranges do not vary by years of experience here.",salLoading:"Loading salary data",salUnavailable:"Salary data is currently unavailable — please check your connection and reload.",
 trTitle:"📋 Application tracker — record every job you applied for",
 trLead:"Record the company, job, country and status, and change the status when they reply. Your data is saved in your browser only (localStorage) — nothing is sent to any server.",
 trCompanyLbl:"Company *",trCompanyPh:"Company name",trRoleLbl:"Job *",trCountryLbl:"Country",trStatusLbl:"Status",
@@ -778,19 +785,19 @@ cvBtn1:"Open the CV Builder →",cvBtn2:"All apps — Amr Mahdey Apps →",
 footNote:"Job Search — IT Support — a free site that runs in the browser, with no server receiving your data and no subscription. Every figure on this page carries a named source — no invented figures.",
 footPortal:"Apps Portal",statsTitle:"Statistics",
 calcErr:"Choose the country and years of experience.",outCountry:"Country / track",outExp:"Years of experience",outSalary:"Expected monthly salary",
-exp0s:"0 — no experience",exp1s:"1 year",exp2s:"2 years or more",
-noteBpo:"A separate track that requires English B1+ — the salary is net, including incentives.",noteFr:"A language premium, not a normal IT support salary — requires French B2 + English B1.",
-noteInd:"Indicative range from the app's ladder, not a survey range — read the ad and the cost of living before accepting.",
-noteIndLow:" Low confidence: general evidence only, with no specific verified ad. Sources: National Council for Wages minimum-wage decision (Cairo Governorate announcement, 16 November 2026); salary ranges from published job ads spot-checked December 2026 (forasna, stjegypt, LinkedIn), PayScale and Indeed Saudi Arabia (November 2026), and naukrigulf for Qatar.",
-noteEg0:"8,500 EGP is the legal minimum wage for the private sector from 1 January 2027 — any offer below it is unlawful.",
-noteEg2:"The Egypt ladder tops out around 15,000 EGP; published ads for one or two years of experience show about 10,000 EGP, and no guarantee applies at every company.",
+exp0s:"0 — no experience",exp1s:"1 year",exp2s:"2 years",exp3s:"3 years or more",
+noteBpo:"Up to {bpoMax} EGP net incl. KPIs — base {bpoBase} + KPIs {bpoKpi}, transport provided (Teleperformance Egypt ads, Nov 2026). A separate track that requires English B1+; the top figure needs the KPIs met.",noteFr:"{frMin}–{frMax} EGP net incl. KPIs (TanQeeb ad, 21 Nov 2026). A language premium, not a normal IT support salary — requires French B2 + English B1.",
+noteInd:"Indicative figure from dated published ads — read the ad and the cost of living before accepting.",
+
+noteEg0:"{egMin} EGP is the legal minimum wage for the private sector from 1 January 2027 (National Wages Council, 15 Nov 2026) — any offer below it is unlawful.",
+noteEg2:"With 2 years of experience the band is {b2min}–{b2max} EGP; no guarantee applies at every company.",noteEg3:"With 3 years or more the band is {b3min}–{b3max} EGP; above {b3max} EGP is large companies only.",
 noteEg:"Salary climbs gradually with experience — certificates add no verified pay premium.",
-salFrom:"From",salTo:"to",salUpTo:"Up to",salIndic:"(indicative)",salLowConf:" — low confidence",
+salFrom:"From",salTo:"to",salUpTo:"Up to",salIndic:"(indicative)",salNoFigure:"No verified dated figure — check current job ads",
 errCompany:"Enter the company name.",errRole:"Enter the job title.",errStatus:"Invalid status.",
-countAll:"All",delBtn:"Delete",delConfirm:"Delete this application?",clearConfirm:"Delete all recorded applications?"
+countAll:"All",delBtn:"Delete",delConfirm:"Delete this application?",armAgain:"Press again to confirm.",clearConfirm:"Delete all recorded applications?"
 },
 ar:{docTitle:"البحث عن شغل — IT Support | Amr Mahdey",metaDesc:"دليل مجاني بالعربي للبحث عن شغل في الدعم الفني IT Support في مصر والخليج: الدول المستهدفة، سلم المرتبات، حاسبة مرتبات، متتبع تقديمات، وأسئلة المقابلات.",
-xnavApps:"• تطبيقات",xnavCcna:"تعلم CCNA",xnavCv:"باني السيرة الذاتية",xnavJob:"البحث عن شغل",xnavHr:"شؤون الموظفين",xnavTools:"أدوات مجانية",xnavPortfolio:"الملف الشخصي",xnavStore:"متجر التطبيقات",xnavEnglish:"تعلم الإنجليزية",
+xnavApps:"• تطبيقات",xnavCcna:"تعلم CCNA",xnavCv:"باني السيرة الذاتية",xnavJob:"البحث عن شغل",xnavHr:"شؤون الموظفين",xnavTools:"أدوات مجانية",xnavPortfolio:"الملف الشخصي",xnavEnglish:"تعلم الإنجليزية",
 brandName:"البحث عن شغل",navCountries:"الدول المستهدفة",navQiwa:"منصة قوى",navSalary:"سلم المرتبات",navCalc:"حاسبة المرتب",navTracker:"متتبع التقديمات",navInterview:"المقابلات",navWhere:"فين تدوّر؟",navCv:"نصائح السيرة",
 themeDark:"وضع داكن",themeLight:"وضع فاتح",
 heroTitle:"البحث عن شغل —",heroLead:"دليل عملي للخريجين الجدد والباحثين عن شغل في الدعم الفني في مصر والخليج: تعرف على الدول المستهدفة بالترتيب، وسلّم المرتبات الحقيقي، وتابع تقديماتك، وجهّز نفسك للمقابلة — من غير أي رقم مخترع ولا إعلان وظيفة وهمي.",
@@ -811,20 +818,20 @@ qNote:"⚠️ <b>ثلاث قواعد قبل التقديم على أي وظيف�
 sTitle:"💰 سلم المرتبات — أرقام لها مصدر",
 sLead:"المرتب سلّم، والحد الأدنى أولاً — «من X إلى Y»، وليس رقماً واحداً. كل الأرقام هنا لها مصدر مذكور بجانبها، ولا يوجد أي رقم مخترع في هذه الصفحة.",
 sEgTitle:"مصر — IT Support (جنيه شهرياً)",sEgH1:"المرحلة",sEgH2:"الراتب الشهري",
-eg1:"البداية — بعض الشركات",eg1r:"من 5,000 جنيه (إعلانات نوفمبر 2026)",eg2:"البداية — شركات أخرى",eg2r:"من 7,000 جنيه",eg3:"الحد الأدنى القانوني للقطاع الخاص — من 1 يناير 2027",eg3r:"8,500 جنيه",eg4:"مع الخبرة، تدريجياً",eg4r:"إلى 15,000 جنيه",
-sEgSum:"الخلاصة: من <b>5,000</b> إلى <b>15,000 جنيه</b> حسب الشركة والخبرة. نقطتا البداية 5,000 و7,000 من إعلانات نوفمبر 2026 وليستا الحد القانوني؛ والحد الأدنى القانوني 8,500 جنيه من 1 يناير 2027.",
+eg1:"البداية — حديث تخرج / بدون خبرة",eg1r:"من {b0min} جنيه (إعلانات نوفمبر 2026)",eg2:"الحد الأدنى القانوني للقطاع الخاص — من 1 يناير 2027 (المجلس القومي للأجور، 15 نوفمبر 2026)",eg2r:"{egMin} جنيه",eg3:"سنة خبرة",eg3r:"{b1min}–{b1max} جنيه",eg4:"سنتان خبرة",eg4r:"{b2min}–{b2max} جنيه",eg5:"3 سنين فأكثر",eg5r:"{b3min}–{b3max} جنيه (فوق {b3max}: الشركات الكبيرة فقط)",
+sEgSum:"الخلاصة: من <b>{b0min}</b> إلى <b>{b3max} جنيه</b> حسب الشركة والخبرة. عروض البداية {b0min} من إعلانات نوفمبر 2026؛ والحد الأدنى القانوني {egMin} جنيه من 1 يناير 2027 (المجلس القومي للأجور، 15 نوفمبر 2026)، وفوق {b3max} للشركات الكبيرة فقط.",persH:"رأي عمرو — من خبرته الشخصية (ليس رقماً سوقياً موثقاً)",persBody:"رأي عمرو من خبرته: السنة الأولى {pY1min}–{pY1max} جنيه · السنة الثانية {pY2min}–{pY2max} جنيه · 3 سنين فأكثر من {pY3min} جنيه. ده توقّعه الشخصي، منفصل عن أرقام السوق الموثقة فوق.",
 sGulfTitle:"الخليج — أرقام استرشادية",sGulfH1:"الدولة",sGulfH2:"النطاق الاسترشادي",
-gSaR:"من 7,000 إلى 10,000 ريال سعودي (إجمالي / شهرياً)",gKwR:"من 250 إلى 600 دينار كويتي — ثقة منخفضة",gBhR:"من 280 إلى 400 دينار بحريني — ثقة منخفضة",gQaR:"من 2,400 إلى 3,600 ريال قطري",
-sGulfNote:"هذه نطاقات استرشادية من سلم المرتبات في التطبيق (Hub DEF_RANGES — ملف data/salary-ladder-v1.json)، وليست نطاقات مسحية — راجع الإعلان نفسه وتكلفة المعيشة قبل القبول. نطاقا الكويت والبحرين بثقة منخفضة: أدلة عامة فقط، بلا إعلان موثق محدد. المصادر: قرار المجلس القومي للأجور بشأن الحد الأدنى للأجور (إعلان محافظة القاهرة الرسمي، 16 نوفمبر 2026)؛ ونطاقات المرتبات من إعلانات وظائف منشورة (تحقق عشوائي ديسمبر 2026: forasna وstjegypt وLinkedIn)، وPayScale وIndeed السعودية (نوفمبر 2026)، وnaukrigulf لقطر.",
+gSaR:"من {saMin} إلى {saMax} ريال سعودي (إجمالي / شهرياً)",gKwR:"لا يوجد رقم موثق بتاريخ — راجع الإعلانات الحالية",gBhR:"لا يوجد رقم موثق بتاريخ — راجع الإعلانات الحالية",gQaR:"من {qaMin} إلى {qaMax} ريال قطري",
+sGulfNote:"السعودية: إجمالي الحزمة من إعلان رياض، نوفمبر 2026؛ ودليل المبتدئين {saEntryMin}–{saEntryMax} ريال (DrJobPro، تم الاطلاع 4 ديسمبر 2026). قطر: إعلانات naukrigulf، ديسمبر 2026، وإعلان دوحة، ومتوسط Indeed نحو {qaAvg} ريال (4 نوفمبر 2026)؛ والحد القانوني {qaLegal} ريال (منذ 2021). الكويت والبحرين: لا يوجد رقم موثق بتاريخ — راجع الإعلانات الحالية قبل القبول. راجع الإعلان نفسه وتكلفة المعيشة قبل قبول أي عرض.",
 sBpoTitle:"مسار منفصل: BPO بالإنجليزي (B1+)",
-sBpoBody:"مسار مختلف تماماً عن الدعم الفني العادي: <b>حتى 19,000 جنيه صافي</b> شامل الحوافز (KPIs) حسب الإعلان المنشور، ويشترط إنجليزي B1 فأعلى. لو إنجليزيتك أقل من كده، ركّز على مسار الدعم الفني العادي وطوّر إنجليزيتك بالتوازي.",sFrBody:"مسار منفصل: حساب فرنسي (فرنسية B2 + إنجليزية B1) — حتى نحو 32,000 جنيه صافي (حسب إعلانات التوظيف). علاوة لغة، وليست مرتب دعم فني عادي.",
+sBpoBody:"مسار مختلف تماماً عن الدعم الفني العادي: <b>حتى {bpoMax} جنيه صافي</b> شامل الحوافز (KPIs) — أساسي {bpoBase} + حوافز {bpoKpi}، مواصلات متوفرة، مكافأة ربع سنوية {bpoBonus} يورو (إعلانات Teleperformance مصر، نوفمبر 2026) — ويشترط إنجليزي B1 فأعلى. لو إنجليزيتك أقل من كده، ركّز على مسار الدعم الفني العادي وطوّر إنجليزيتك بالتوازي.",sFrBody:"مسار منفصل: حساب فرنسي (فرنسية B2 + إنجليزية B1) — <b>{frMin}–{frMax} جنيه صافي</b> شامل الحوافز (إعلان TanQeeb، 21 نوفمبر 2026). علاوة لغة، وليست مرتب دعم فني عادي.",
 sNote:"⚠️ بصراحة: <b>الشهادات لا تضيف علاوة أجر موثقة</b> — لا يوجد رقم موثق يقول إن شهادة معينة ترفع المرتب بمبلغ محدد. اللي بيرفع المرتب فعلاً هو الخبرة العملية ومستوى الإنجليزي. لا تدفع آلاف الجنيهات في شهادة على أمل علاوة غير مضمونة قبل ما تتأكد إن الإعلانات المستهدفة تطلبها فعلاً.",
 calcTitle:"🧮 حاسبة المرتب — جرّب بنفسك",
 calcLead:"اختار الدولة وسنوات الخبرة، والحاسبة تطلع لك النطاق المتوقع من السلّم فوق. كل الحسابات بتتم على جهازك، وأي خادم لا يستقبل بياناتك.",
 calcCountryLbl:"الدولة / المسار",optEg:"مصر — IT Support",optBpo:"مصر — مسار BPO (إنجليزي B1+)",optFr:"مصر — حساب فرنسي (فرنسية B2 + إنجليزية B1)",
-calcExpLbl:"سنوات الخبرة",exp0:"0 — حديث تخرج / بدون خبرة",exp1:"1 سنة",exp2:"سنتان أو أكثر",
+calcExpLbl:"سنوات الخبرة",exp0:"0 — حديث تخرج / بدون خبرة",exp1:"1 سنة",exp2:"سنتان",exp3:"3 سنين أو أكثر",
 calcBtn:"احسب المرتب المتوقع",
-calcNote:"القاعدة من السلّم: مصر بدون خبرة من 5,000 إلى 8,500 جنيه · بسنة خبرة من 8,500 إلى 15,000 جنيه · بسنتين أو أكثر من 10,000 إلى 15,000 جنيه (إعلانات الخبرة 1–2 سنة المنشورة تظهر نحو 10,000). أرقام الخليج نطاقات استرشادية من سلم التطبيق — السعودية من 7,000 إلى 10,000 ريال، قطر من 2,400 إلى 3,600 ريال، الكويت من 250 إلى 600 دينار، البحرين من 280 إلى 400 دينار — ولا يوجد نطاق موثق حسب سنوات الخبرة، لذلك يظهر النطاق نفسه لكل مستويات الخبرة. نطاقا الكويت والبحرين بثقة منخفضة.",
+calcNote:"القاعدة من السلّم: مصر بدون خبرة {b0min}–{b0max} جنيه · سنة خبرة {b1min}–{b1max} جنيه · سنتان {b2min}–{b2max} جنيه · 3 سنين فأكثر {b3min}–{b3max} جنيه (فوق {b3max}: الشركات الكبيرة فقط). الحد الأدنى القانوني {egMin} جنيه من 1 يناير 2027 (المجلس القومي للأجور، 15 نوفمبر 2026). BPO بالإنجليزية: حتى {bpoMax} جنيه صافي شامل الحوافز (إعلانات Teleperformance، نوفمبر 2026). الحساب الفرنسي: {frMin}–{frMax} جنيه صافي شامل الحوافز (إعلان TanQeeb، 21 نوفمبر 2026). الخليج: السعودية {saMin}–{saMax} ريال إجمالي (إعلان رياض، نوفمبر 2026)؛ قطر {qaMin}–{qaMax} ريال (naukrigulf، ديسمبر 2026)؛ الكويت والبحرين بلا رقم موثق بتاريخ — راجع الإعلانات الحالية. نطاقات الخليج هنا لا تتغير حسب سنوات الخبرة.",salLoading:"جارٍ تحميل بيانات الرواتب",salUnavailable:"بيانات الرواتب غير متاحة حاليًا — تحقق من الاتصال وأعد التحميل.",
 trTitle:"📋 متتبع التقديمات — سجّل كل وظيفة قدمت عليها",
 trLead:"سجّل الشركة والوظيفة والدولة والحالة، وغيّر الحالة لما يردّوا عليك. بياناتك محفوظة في متصفحك فقط (localStorage) — ولا شيء يُرسل لأي سيرفر.",
 trCompanyLbl:"الشركة *",trCompanyPh:"اسم الشركة",trRoleLbl:"الوظيفة *",trCountryLbl:"الدولة",trStatusLbl:"الحالة",
@@ -902,19 +909,19 @@ cvBtn1:"افتح باني السيرة الذاتية ←",cvBtn2:"كل التط
 footNote:"البحث عن شغل — IT Support — موقع مجاني، يعمل من المتصفح، وأي خادم لا يستقبل بياناتك ولا اشتراك. الأرقام في هذه الصفحة كلها بمصدر مذكور — ولا أرقام مخترعة.",
 footPortal:"بوابة التطبيقات",statsTitle:"الإحصائيات",
 calcErr:"اختار الدولة وسنوات الخبرة.",outCountry:"الدولة / المسار",outExp:"سنوات الخبرة",outSalary:"المرتب الشهري المتوقع",
-exp0s:"0 — بدون خبرة",exp1s:"1 سنة",exp2s:"سنتان أو أكثر",
-noteBpo:"مسار منفصل يشترط إنجليزي B1+ — الراتب صافي شامل الحوافز.",noteFr:"علاوة لغة، وليست مرتب دعم فني عادي — يشترط فرنسية B2 + إنجليزية B1.",
-noteInd:"نطاق استرشادي من سلم التطبيق، وليس نطاقاً مسحياً — راجع الإعلان وتكلفة المعيشة قبل القبول.",
-noteIndLow:" ثقة منخفضة: أدلة عامة فقط، بلا إعلان موثق محدد. المصادر: قرار المجلس القومي للأجور بشأن الحد الأدنى للأجور (إعلان محافظة القاهرة الرسمي، 16 نوفمبر 2026)؛ ونطاقات المرتبات من إعلانات وظائف منشورة (تحقق عشوائي ديسمبر 2026: forasna وstjegypt وLinkedIn)، وPayScale وIndeed السعودية (نوفمبر 2026)، وnaukrigulf لقطر.",
-noteEg0:"8,500 جنيه هو الحد الأدنى القانوني للقطاع الخاص من 1 يناير 2027 — أي عرض أقل منه غير قانوني.",
-noteEg2:"سلم مصر يصل إلى نحو 15,000 جنيه؛ وإعلانات الخبرة سنة أو سنتين المنشورة تظهر نحو 10,000 جنيه، ولا ضمان في كل الشركات.",
+exp0s:"0 — بدون خبرة",exp1s:"1 سنة",exp2s:"سنتان",exp3s:"3 سنين أو أكثر",
+noteBpo:"حتى {bpoMax} جنيه صافي شامل الحوافز — أساسي {bpoBase} + حوافز {bpoKpi}، مواصلات متوفرة (إعلانات Teleperformance مصر، نوفمبر 2026). مسار منفصل يشترط إنجليزي B1+؛ والرقم الأعلى يحتاج تحقيق الحوافز.",noteFr:"{frMin}–{frMax} جنيه صافي شامل الحوافز (إعلان TanQeeb، 21 نوفمبر 2026). علاوة لغة، وليست مرتب دعم فني عادي — يشترط فرنسية B2 + إنجليزية B1.",
+noteInd:"رقم استرشادي من إعلانات منشورة بتاريخ — راجع الإعلان وتكلفة المعيشة قبل القبول.",
+
+noteEg0:"{egMin} جنيه هو الحد الأدنى القانوني للقطاع الخاص من 1 يناير 2027 (المجلس القومي للأجور، 15 نوفمبر 2026) — أي عرض أقل منه غير قانوني.",
+noteEg2:"عند سنتين خبرة النطاق {b2min}–{b2max} جنيه؛ ولا ضمان في كل الشركات.",noteEg3:"عند 3 سنين فأكثر النطاق {b3min}–{b3max} جنيه؛ وفوق {b3max} جنيه للشركات الكبيرة فقط.",
 noteEg:"المرتب يصعد تدريجياً مع الخبرة — الشهادات لا تضيف علاوة أجر موثقة.",
-salFrom:"من",salTo:"إلى",salUpTo:"حتى",salIndic:"(استرشادي)",salLowConf:" — ثقة منخفضة",
+salFrom:"من",salTo:"إلى",salUpTo:"حتى",salIndic:"(استرشادي)",salNoFigure:"لا يوجد رقم موثق بتاريخ — راجع الإعلانات الحالية",
 errCompany:"اكتب اسم الشركة.",errRole:"اكتب اسم الوظيفة.",errStatus:"الحالة غير صحيحة.",
-countAll:"الكل",delBtn:"حذف",delConfirm:"حذف هذا التقديم؟",clearConfirm:"مسح كل التقديمات المسجلة؟"
+countAll:"الكل",delBtn:"حذف",delConfirm:"حذف هذا التقديم؟",armAgain:"اضغط مرة أخرى للتأكيد.",clearConfirm:"مسح كل التقديمات المسجلة؟"
 },
 fr:{docTitle:"Recherche d'emploi — Support IT | Amr Mahdey",
-xnavApps:"• Applis",xnavCcna:"Apprendre CCNA",xnavCv:"Créateur de CV",xnavJob:"Recherche d'emploi",xnavHr:"RH et personnel",xnavTools:"Outils gratuits",xnavPortfolio:"Portfolio",xnavStore:"Boutique d'applis",xnavEnglish:"Apprendre l'anglais",
+xnavApps:"• Applis",xnavCcna:"Apprendre CCNA",xnavCv:"Créateur de CV",xnavJob:"Recherche d'emploi",xnavHr:"RH et personnel",xnavTools:"Outils gratuits",xnavPortfolio:"Portfolio",xnavEnglish:"Apprendre l'anglais",
 brandName:"Recherche d'emploi",navCountries:"Pays cibles",navQiwa:"Plateforme Qiwa",navSalary:"Échelle des salaires",navCalc:"Calculateur de salaire",navTracker:"Suivi des candidatures",navInterview:"Entretiens",navWhere:"Où chercher",navCv:"Conseils CV",
 themeDark:"Sombre",themeLight:"Clair",
 heroTitle:"Recherche d'emploi —",ctaCalc:"Calculez votre salaire prévu →",ctaTrack:"Enregistrez votre première candidature",
@@ -927,11 +934,11 @@ qTitle:"🇸🇦 Qiwa (قوى) — à connaître avant de travailler en Arabie s
 sTitle:"💰 Échelle des salaires — chiffres vérifiés uniquement",
 sEgTitle:"Égypte — Support IT (EGP par mois)",sEgH1:"Étape",sEgH2:"Salaire mensuel",
 sGulfTitle:"Le Golfe — chiffres indicatifs",sGulfH1:"Pays",sGulfH2:"Fourchette indicative",
-gSaR:"De 7 000 à 10 000 riyals saoudiens (total / mensuel)",gKwR:"De 250 à 600 dinars koweïtiens — faible confiance",gBhR:"De 280 à 400 dinars bahreïnis — faible confiance",gQaR:"De 2 400 à 3 600 riyals qataris",
+gSaR:"De {saMin} à {saMax} riyals saoudiens (total / mensuel)",gKwR:"Aucun chiffre vérifié et daté — consultez les offres actuelles",gBhR:"Aucun chiffre vérifié et daté — consultez les offres actuelles",gQaR:"De {qaMin} à {qaMax} riyals qataris",
 sBpoTitle:"Une voie à part : BPO en anglais (B1+)",
 calcTitle:"🧮 Calculateur de salaire — essayez vous-même",
 calcCountryLbl:"Pays / voie",optEg:"Égypte — Support IT",optBpo:"Égypte — voie BPO (anglais B1+)",optFr:"Égypte — compte français (français B2 + anglais B1)",
-calcExpLbl:"Années d'expérience",exp0:"0 — jeune diplômé / sans expérience",exp1:"1 an",exp2:"2 ans ou plus",
+calcExpLbl:"Années d'expérience",exp0:"0 — jeune diplômé / sans expérience",exp1:"1 an",exp2:"2 ans",exp3:"3 ans ou plus",
 calcBtn:"Calculer le salaire prévu",
 trTitle:"📋 Suivi des candidatures — notez chaque poste visé",
 trCompanyLbl:"Entreprise *",trCompanyPh:"Nom de l'entreprise",trRoleLbl:"Poste *",trCountryLbl:"Pays",trStatusLbl:"Statut",
@@ -949,10 +956,10 @@ cvBtn1:"Ouvrir le créateur de CV →",cvBtn2:"Toutes les applis — Amr Mahdey 
 footNote:"Recherche d'emploi — Support IT — un site gratuit qui fonctionne dans le navigateur, sans qu'aucun serveur ne reçoive tes données ni abonnement. Les chiffres de cette page sont vérifiés uniquement — aucun chiffre inventé.",
 footPortal:"Portail des applis",statsTitle:"Statistiques",
 calcErr:"Choisissez le pays et les années d'expérience.",outCountry:"Pays / voie",outExp:"Années d'expérience",outSalary:"Salaire mensuel prévu",
-exp0s:"0 — sans expérience",exp1s:"1 an",exp2s:"2 ans ou plus",
-salFrom:"De",salTo:"à",salUpTo:"Jusqu'à",salIndic:"(indicatif)",salLowConf:" — faible confiance",
+exp0s:"0 — sans expérience",exp1s:"1 an",exp2s:"2 ans",exp3s:"3 ans ou plus",
+salFrom:"De",salTo:"à",salUpTo:"Jusqu'à",salIndic:"(indicatif)",salNoFigure:"Aucun chiffre vérifié et daté — consultez les offres actuelles",
 errCompany:"Saisissez le nom de l'entreprise.",errRole:"Saisissez l'intitulé du poste.",errStatus:"Statut invalide.",
-countAll:"Tout",delBtn:"Supprimer",delConfirm:"Supprimer cette candidature (Delete) ?",clearConfirm:"Supprimer toutes les candidatures enregistrées (Delete) ?"
+countAll:"Tout",delBtn:"Supprimer",delConfirm:"Supprimer cette candidature (Delete) ?",armAgain:"Appuyez à nouveau pour confirmer.",clearConfirm:"Supprimer toutes les candidatures enregistrées (Delete) ?"
 ,
 metaDesc:"Guide gratuit pour trouver un emploi en support informatique en Égypte et dans le Golfe : les pays cibles dans l'ordre, une échelle de salaires vérifiée, un calculateur de salaire, un suivi de candidatures et des questions d'entretien.",
 heroLead:"Un guide pratique pour les jeunes diplômés et les chercheurs d'emploi en support informatique en Égypte et dans le Golfe : connaître les pays cibles dans l'ordre, la vraie échelle de salaires, suivre ses candidatures et préparer l'entretien — sans chiffres inventés et sans fausses offres d'emploi.",
@@ -971,21 +978,21 @@ q3:"<b>Votre employeur délivre votre permis de travail</b> — un permis de tra
 q4:"<b>Transfert de parrainage et changement de profession</b> — également effectués via Qiwa, avec votre accord.",
 qNote:"⚠️ <b>Trois règles avant de postuler à un emploi en Arabie saoudite :</b><br>• <b>Lisez d'abord la condition de nationalité :</b> beaucoup d'offres pour jeunes diplômés en Arabie saoudite exigent explicitement la « nationalité saoudienne », et certains programmes de formation (comme Tamheer) sont réservés aux Saoudiens. Ne perdez pas votre temps sur une offre qui ne vous concerne pas.<br>• <b>Votre contrat doit être enregistré sur Qiwa :</b> à partir du 15 avril 2026, un employé saoudien n'est compté dans Nitaqat qu'avec un contrat enregistré sur Qiwa (annonce du ministère du 15 mars 2026) — assurez-vous que votre contrat est enregistré avant de voyager ou de commencer.<br>• <b>Ne payez jamais quoi que ce soit pour une offre d'emploi :</b> un employeur légitime parraine votre visa. Quiconque vous demande de l'argent en échange d'un emploi est un escroc — mettez fin à la conversation et signalez-le.",
 sLead:"Le salaire est une échelle, le minimum d'abord — « de X à Y », pas un chiffre unique. Chaque chiffre ici est vérifié ; il n'y a aucun chiffre inventé sur cette page.",
-eg1:"Point de départ — certaines entreprises",
-eg1r:"À partir de 5 000 EGP",
-eg2:"Point de départ — d'autres entreprises",
-eg2r:"À partir de 7 000 EGP",
-eg3:"Salaire minimum légal, secteur privé — à partir du 1er janvier 2027",
-eg3r:"8 500 EGP",
-eg4:"Avec l'expérience, progressivement",
-eg4r:"Jusqu'à 15 000 EGP",
-sEgSum:"En résumé : de <b>5 000</b> à <b>15 000 EGP</b>, selon l'entreprise et votre expérience.",
-sGulfNote:"Ce sont des fourchettes indicatives issues de l'échelle de salaires vérifiée de l'application (Hub DEF_RANGES — data/salary-ladder-v1.json), et non des fourchettes d'enquête — lisez l'offre elle-même et le coût de la vie avant d'accepter. Les fourchettes du Koweït et de Bahreïn sont de faible confiance : indices généraux seulement, sans offre vérifiée précise. Sources : décision du Conseil national des salaires sur le salaire minimum (annonce du gouvernorat du Caire, 16 novembre 2026) ; fourchettes de salaires tirées d'offres d'emploi publiées et contrôlées par sondage en décembre 2026 (forasna, stjegypt, LinkedIn), PayScale et Indeed Arabie saoudite (novembre 2026), et naukrigulf pour le Qatar.",
-sBpoBody:"Une filière complètement différente du support informatique classique : <b>jusqu'à 19 000 EGP net</b> primes (KPI) comprises, selon l'offre publiée, avec un anglais de niveau B1 ou supérieur exigé. Si votre anglais est en dessous, concentrez-vous sur la filière support informatique classique et améliorez votre anglais en parallèle.",
-sFrBody:"Filière à part : compte francophone (français B2 + anglais B1) — jusqu'à environ 32 000 EGP net (selon des offres d'emploi). Une prime de langue, pas un salaire normal de support informatique.",
+eg1:"Début — jeune diplômé / sans expérience",
+eg1r:"À partir de {b0min} EGP (offres de novembre 2026)",
+eg2:"Salaire minimum légal, secteur privé — à partir du 1er janvier 2027 (Conseil national des salaires, 15 novembre 2026)",
+eg2r:"{egMin} EGP",
+eg3:"1 an d'expérience",
+eg3r:"{b1min}–{b1max} EGP",
+eg4:"2 ans d'expérience",
+eg4r:"{b2min}–{b2max} EGP",eg5:"3 ans ou plus",eg5r:"{b3min}–{b3max} EGP (au-dessus de {b3max} : grandes entreprises uniquement)",
+sEgSum:"En résumé : de <b>{b0min}</b> à <b>{b3max} EGP</b>, selon l'entreprise et votre expérience. Les offres de départ à {b0min} viennent d'offres de novembre 2026 ; le minimum légal est de {egMin} EGP à partir du 1er janvier 2027 (Conseil national des salaires, 15 novembre 2026), et au-dessus de {b3max} EGP, ce sont les grandes entreprises uniquement.",persH:"L'avis d'Amr — d'après sa propre expérience (pas un chiffre de marché sourcé)",persBody:"L'avis d'Amr d'après son expérience : année 1 : {pY1min}–{pY1max} EGP · année 2 : {pY2min}–{pY2max} EGP · 3 ans et plus : à partir de {pY3min} EGP. C'est son attente personnelle, distincte des chiffres de marché sourcés ci-dessus.",
+sGulfNote:"Arabie saoudite : package total d'une offre de Riyad, novembre 2026 ; guide débutant {saEntryMin}–{saEntryMax} SAR (DrJobPro, consulté le 4 décembre 2026). Qatar : offres naukrigulf, décembre 2026, une offre de Doha et une moyenne Indeed d'environ {qaAvg} QAR (4 novembre 2026) ; le plancher légal est de {qaLegal} QAR (depuis 2021). Koweït et Bahreïn : aucun chiffre vérifié et daté — consultez les offres actuelles avant d'accepter. Lisez l'offre elle-même et le coût de la vie avant d'accepter.",
+sBpoBody:"Une filière complètement différente du support informatique classique : <b>jusqu'à {bpoMax} EGP net</b> primes (KPI) comprises — base {bpoBase} + primes {bpoKpi}, transport fourni, prime trimestrielle de {bpoBonus} EUR (offres Teleperformance Égypte, novembre 2026) — avec un anglais de niveau B1 ou supérieur exigé. Si votre anglais est en dessous, concentrez-vous sur la filière support informatique classique et améliorez votre anglais en parallèle.",
+sFrBody:"Filière à part : compte francophone (français B2 + anglais B1) — <b>{frMin}–{frMax} EGP net</b> primes comprises (offre TanQeeb, 21 novembre 2026). Une prime de langue, pas un salaire normal de support informatique.",
 sNote:"⚠️ Honnêtement : <b>les certifications n'apportent aucune prime de salaire vérifiée</b> — aucun chiffre vérifié ne dit qu'une certification précise augmente votre salaire d'un montant précis. Ce qui augmente vraiment votre salaire, c'est l'expérience pratique et votre niveau d'anglais. Ne payez pas des milliers de livres pour une certification dans l'espoir d'une prime non garantie avant d'avoir vérifié que vos offres cibles l'exigent vraiment.",
 calcLead:"Choisissez le pays et les années d'expérience, et le calculateur vous montre la fourchette attendue d'après l'échelle vérifiée ci-dessus. Tous les calculs se font sur votre appareil, sans qu'aucun serveur ne reçoive tes données.",
-calcNote:"La règle de l'échelle vérifiée : Égypte sans expérience de 5 000 à 8 500 EGP · avec un an d'expérience de 8 500 à 15 000 EGP · avec deux ans ou plus de 10 000 à 15 000 EGP (les offres publiées pour 1 à 2 ans d'expérience indiquent environ 10 000). Les chiffres du Golfe sont des fourchettes indicatives issues de l'échelle vérifiée de l'application — Arabie saoudite de 7 000 à 10 000 riyals, Qatar de 2 400 à 3 600 riyals, Koweït de 250 à 600 dinars, Bahreïn de 280 à 400 dinars — et il n'existe pas de fourchette vérifiée par années d'expérience, donc la même fourchette s'affiche pour tous les niveaux. Les fourchettes du Koweït et de Bahreïn sont de faible confiance.",
+calcNote:"La règle de l'échelle : Égypte sans expérience {b0min}–{b0max} EGP · 1 an {b1min}–{b1max} EGP · 2 ans {b2min}–{b2max} EGP · 3 ans ou plus {b3min}–{b3max} EGP (au-dessus de {b3max} : grandes entreprises uniquement). Minimum légal {egMin} EGP à partir du 1er janvier 2027 (Conseil national des salaires, 15 novembre 2026). BPO anglais : jusqu'à {bpoMax} EGP net primes comprises (offres Teleperformance, novembre 2026). Compte francophone : {frMin}–{frMax} EGP net primes comprises (offre TanQeeb, 21 novembre 2026). Golfe : Arabie saoudite {saMin}–{saMax} SAR au total (offre de Riyad, novembre 2026) ; Qatar {qaMin}–{qaMax} QAR (naukrigulf, décembre 2026) ; Koweït et Bahreïn sans chiffre vérifié et daté — consultez les offres actuelles. Les fourchettes du Golfe ne varient pas ici selon les années d'expérience.",salLoading:"Chargement des données salariales",salUnavailable:"Les données salariales sont actuellement indisponibles — vérifiez votre connexion et rechargez.",
 trLead:"Enregistrez l'entreprise, le poste, le pays et le statut, et changez le statut quand on vous répond. Vos données sont enregistrées dans votre navigateur uniquement (localStorage) — rien n'est envoyé à un serveur.",
 trEmpty:"Vous n'avez encore enregistré aucune candidature — ajoutez le premier emploi auquel vous avez postulé à l'aide du formulaire ci-dessus.",
 iLead:"Cliquez sur une question pour afficher la courte réponse type. Retenez l'idée et dites-la avec vos propres mots — ne l'apprenez pas par cœur.",
@@ -1045,15 +1052,15 @@ cvR3:"Listez seulement des compétences réelles : Windows, réseaux, Active Dir
 cvR4:"Écrivez vos réalisations avec de vrais chiffres tirés de votre expérience, pas des chiffres inventés.",
 cvR5:"Vérifiez l'orthographe, les dates et le nom de l'entreprise avant chaque envoi — une seule faute peut vous coûter l'entretien.",
 cvBuildBody:"Utilisez le CV Builder : modèles compatibles ATS, vérificateur de mots-clés, et export Word et PDF — il fonctionne dans le navigateur, sans compte.",
-noteBpo:"Une filière à part qui exige l'anglais B1+ — le salaire est net, primes comprises.",
-noteFr:"Une prime de langue, pas un salaire normal de support informatique — exige français B2 + anglais B1.",
-noteInd:"Fourchette indicative issue de l'échelle vérifiée de l'application, pas une fourchette d'enquête — lisez l'annonce et le coût de la vie avant d'accepter.",
-noteIndLow:"Faible confiance : indices généraux seulement, sans offre vérifiée précise. Sources : décision du Conseil national des salaires sur le salaire minimum (annonce du gouvernorat du Caire, 16 novembre 2026) ; fourchettes de salaires tirées d'offres d'emploi publiées et contrôlées par sondage en décembre 2026 (forasna, stjegypt, LinkedIn), PayScale et Indeed Arabie saoudite (novembre 2026), et naukrigulf pour le Qatar.",
-noteEg0:"8 500 EGP est le salaire minimum légal du secteur privé à partir du 1er janvier 2027 — toute offre inférieure est illégale.",
-noteEg2:"L'échelle égyptienne plafonne autour de 15 000 EGP ; les offres publiées pour un ou deux ans d'expérience indiquent environ 10 000 EGP, et aucune garantie ne s'applique dans toutes les entreprises.",
+noteBpo:"Jusqu'à {bpoMax} EGP net primes comprises — base {bpoBase} + primes {bpoKpi}, transport fourni (offres Teleperformance Égypte, novembre 2026). Une filière à part qui exige l'anglais B1+ ; le chiffre maximal suppose les primes atteintes.",
+noteFr:"{frMin}–{frMax} EGP net primes comprises (offre TanQeeb, 21 novembre 2026). Une prime de langue, pas un salaire normal de support informatique — exige français B2 + anglais B1.",
+noteInd:"Chiffre indicatif tiré d'offres publiées et datées — lisez l'annonce et le coût de la vie avant d'accepter.",
+
+noteEg0:"{egMin} EGP est le salaire minimum légal du secteur privé à partir du 1er janvier 2027 (Conseil national des salaires, 15 novembre 2026) — toute offre inférieure est illégale.",
+noteEg2:"Avec 2 ans d'expérience, la fourchette est de {b2min}–{b2max} EGP ; aucune garantie ne s'applique dans toutes les entreprises.",noteEg3:"Avec 3 ans ou plus, la fourchette est de {b3min}–{b3max} EGP ; au-dessus de {b3max} EGP, ce sont les grandes entreprises uniquement.",
 noteEg:"Le salaire monte progressivement avec l'expérience — les certifications n'apportent aucune prime de salaire vérifiée."},
 it:{docTitle:"Ricerca di lavoro — Supporto IT | Amr Mahdey",
-xnavApps:"• App",xnavCcna:"Impara CCNA",xnavCv:"Creatore di CV",xnavJob:"Ricerca di lavoro",xnavHr:"HR e personale",xnavTools:"Strumenti gratuiti",xnavPortfolio:"Portfolio",xnavStore:"Store delle app",xnavEnglish:"Impara l'inglese",
+xnavApps:"• App",xnavCcna:"Impara CCNA",xnavCv:"Creatore di CV",xnavJob:"Ricerca di lavoro",xnavHr:"HR e personale",xnavTools:"Strumenti gratuiti",xnavPortfolio:"Portfolio",xnavEnglish:"Impara l'inglese",
 brandName:"Ricerca di lavoro",navCountries:"Paesi obiettivo",navQiwa:"Piattaforma Qiwa",navSalary:"Scala salariale",navCalc:"Calcolatore di stipendio",navTracker:"Registro candidature",navInterview:"Colloqui",navWhere:"Dove cercare",navCv:"Consigli per il CV",
 themeDark:"Scuro",themeLight:"Chiaro",
 heroTitle:"Ricerca di lavoro —",ctaCalc:"Calcola lo stipendio previsto →",ctaTrack:"Registra la prima candidatura",
@@ -1066,11 +1073,11 @@ qTitle:"🇸🇦 Qiwa (قوى) — da conoscere prima di lavorare in Arabia Saud
 sTitle:"💰 Scala salariale — solo cifre verificate",
 sEgTitle:"Egitto — Supporto IT (EGP al mese)",sEgH1:"Fase",sEgH2:"Stipendio mensile",
 sGulfTitle:"Il Golfo — cifre indicative",sGulfH1:"Paese",sGulfH2:"Intervallo indicativo",
-gSaR:"Da 7.000 a 10.000 riyal sauditi (totale / mensile)",gKwR:"Da 250 a 600 dinari kuwaitiani — bassa affidabilità",gBhR:"Da 280 a 400 dinari bahreiniti — bassa affidabilità",gQaR:"Da 2.400 a 3.600 riyal qatarioti",
+gSaR:"Da {saMin} a {saMax} riyal sauditi (totale / mensile)",gKwR:"Nessuna cifra verificata con data — controlla gli annunci attuali",gBhR:"Nessuna cifra verificata con data — controlla gli annunci attuali",gQaR:"Da {qaMin} a {qaMax} riyal qatarioti",
 sBpoTitle:"Un percorso a parte: BPO in inglese (B1+)",
 calcTitle:"🧮 Calcolatore di stipendio — prova tu stesso",
 calcCountryLbl:"Paese / percorso",optEg:"Egitto — Supporto IT",optBpo:"Egitto — percorso BPO (inglese B1+)",optFr:"Egitto — account francese (francese B2 + inglese B1)",
-calcExpLbl:"Anni di esperienza",exp0:"0 — neolaureato / senza esperienza",exp1:"1 anno",exp2:"2 anni o più",
+calcExpLbl:"Anni di esperienza",exp0:"0 — neolaureato / senza esperienza",exp1:"1 anno",exp2:"2 anni",exp3:"3 anni o più",
 calcBtn:"Calcola lo stipendio previsto",
 trTitle:"📋 Registro candidature — annota ogni lavoro per cui ti candidi",
 trCompanyLbl:"Azienda *",trCompanyPh:"Nome dell'azienda",trRoleLbl:"Ruolo *",trCountryLbl:"Paese",trStatusLbl:"Stato",
@@ -1088,10 +1095,10 @@ cvBtn1:"Apri il creatore di CV →",cvBtn2:"Tutte le app — Amr Mahdey Apps →
 footNote:"Ricerca di lavoro — Supporto IT — un sito gratuito che funziona nel browser, senza che alcun server riceva i tuoi dati e senza abbonamento. Le cifre in questa pagina sono solo verificate — nessuna cifra inventata.",
 footPortal:"Portale delle app",statsTitle:"Statistiche",
 calcErr:"Scegli il paese e gli anni di esperienza.",outCountry:"Paese / percorso",outExp:"Anni di esperienza",outSalary:"Stipendio mensile previsto",
-exp0s:"0 — senza esperienza",exp1s:"1 anno",exp2s:"2 anni o più",
-salFrom:"Da",salTo:"a",salUpTo:"Fino a",salIndic:"(indicativo)",salLowConf:" — bassa affidabilità",
+exp0s:"0 — senza esperienza",exp1s:"1 anno",exp2s:"2 anni",exp3s:"3 anni o più",
+salFrom:"Da",salTo:"a",salUpTo:"Fino a",salIndic:"(indicativo)",salNoFigure:"Nessuna cifra verificata con data — controlla gli annunci attuali",
 errCompany:"Inserisci il nome dell'azienda.",errRole:"Inserisci il titolo del ruolo.",errStatus:"Stato non valido.",
-countAll:"Tutte",delBtn:"Elimina",delConfirm:"Eliminare questa candidatura (Delete)?",clearConfirm:"Eliminare tutte le candidature registrate (Delete)?"
+countAll:"Tutte",delBtn:"Elimina",delConfirm:"Eliminare questa candidatura (Delete)?",armAgain:"Premi di nuovo per confermare.",clearConfirm:"Eliminare tutte le candidature registrate (Delete)?"
 ,
 metaDesc:"Guida gratuita per trovare lavoro nel supporto IT in Egitto e nel Golfo: i paesi di destinazione in ordine, una scala salariale verificata, un calcolatore di stipendio, un registro delle candidature e domande per il colloquio.",
 heroLead:"Una guida pratica per neolaureati e persone in cerca di lavoro nel supporto IT in Egitto e nel Golfo: conoscere i paesi di destinazione in ordine, la vera scala salariale, tenere traccia delle candidature e prepararsi al colloquio — senza cifre inventate e senza falsi annunci di lavoro.",
@@ -1110,21 +1117,21 @@ q3:"<b>Il tuo datore di lavoro rilascia il permesso di lavoro</b> — il permess
 q4:"<b>Trasferimento di sponsorizzazione e cambio di professione</b> — anch'essi effettuati tramite Qiwa, con la tua approvazione.",
 qNote:"⚠️ <b>Tre regole prima di candidarti a un lavoro in Arabia Saudita:</b><br>• <b>Leggi prima il requisito di nazionalità:</b> molti annunci per neolaureati in Arabia Saudita richiedono esplicitamente la «nazionalità saudita», e alcuni programmi di formazione (come Tamheer) sono solo per sauditi. Non sprecare tempo su un annuncio che non ti riguarda.<br>• <b>Il tuo contratto deve essere registrato su Qiwa:</b> dal 15 aprile 2026 un dipendente saudita conta in Nitaqat solo con un contratto registrato su Qiwa (annuncio del ministero del 15 marzo 2026) — assicurati che il tuo contratto sia registrato prima di partire o di iniziare.<br>• <b>Non pagare mai nessuna somma per un'offerta di lavoro:</b> un datore di lavoro legittimo sponsorizza il tuo visto. Chi ti chiede denaro in cambio di un lavoro è un truffatore — interrompi la conversazione e segnalalo.",
 sLead:"Lo stipendio è una scala, prima il minimo — «da X a Y», non un numero unico. Ogni cifra qui è verificata; in questa pagina non c'è nessun numero inventato.",
-eg1:"Punto di partenza — alcune aziende",
-eg1r:"Da 5,000 EGP",
-eg2:"Punto di partenza — altre aziende",
-eg2r:"Da 7,000 EGP",
-eg3:"Salario minimo legale, settore privato — dal 1° gennaio 2027",
-eg3r:"8,500 EGP",
-eg4:"Con l'esperienza, gradualmente",
-eg4r:"Fino a 15,000 EGP",
-sEgSum:"In sintesi: da <b>5,000</b> a <b>15,000 EGP</b>, a seconda dell'azienda e della tua esperienza.",
-sGulfNote:"Sono intervalli indicativi della scala salariale verificata dell'app (Hub DEF_RANGES — data/salary-ladder-v1.json), non intervalli da indagine — leggi l'annuncio stesso e il costo della vita prima di accettare. Gli intervalli di Kuwait e Bahrein hanno bassa affidabilità: solo indicazioni generali, senza uno specifico annuncio verificato. Fonti: decisione del Consiglio nazionale dei salari sul salario minimo (annuncio del governatorato del Cairo, 16 novembre 2026); intervalli salariali da annunci di lavoro pubblicati e controllati a campione a dicembre 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (novembre 2026) e naukrigulf per il Qatar.",
-sBpoBody:"Un percorso completamente diverso dal normale supporto IT: <b>fino a 19,000 EGP netti</b> inclusi gli incentivi (KPI) secondo l'annuncio pubblicato, e richiede inglese di livello B1 o superiore. Se il tuo inglese è inferiore, concentrati sul percorso normale di supporto IT e migliora l'inglese in parallelo.",
-sFrBody:"Percorso a parte: account francese (francese B2 + inglese B1) — fino a circa 32,000 EGP netti (secondo annunci di lavoro). Un premio linguistico, non un normale stipendio di supporto IT.",
+eg1:"Inizio — neolaureato / senza esperienza",
+eg1r:"Da {b0min} EGP (annunci di novembre 2026)",
+eg2:"Salario minimo legale, settore privato — dal 1° gennaio 2027 (Consiglio nazionale dei salari, 15 novembre 2026)",
+eg2r:"{egMin} EGP",
+eg3:"1 anno di esperienza",
+eg3r:"{b1min}–{b1max} EGP",
+eg4:"2 anni di esperienza",
+eg4r:"{b2min}–{b2max} EGP",eg5:"3 anni o più",eg5r:"{b3min}–{b3max} EGP (sopra {b3max}: solo grandi aziende)",
+sEgSum:"In sintesi: da <b>{b0min}</b> a <b>{b3max} EGP</b>, a seconda dell'azienda e della tua esperienza. Le offerte di partenza a {b0min} sono annunci di novembre 2026; il minimo legale è {egMin} EGP dal 1° gennaio 2027 (Consiglio nazionale dei salari, 15 novembre 2026) e sopra {b3max} EGP ci sono solo le grandi aziende.",persH:"L'opinione di Amr — dalla sua esperienza (non una cifra di mercato con fonte)",persBody:"L'opinione di Amr dalla sua esperienza: anno 1: {pY1min}–{pY1max} EGP · anno 2: {pY2min}–{pY2max} EGP · 3 anni e oltre: da {pY3min} EGP. È la sua aspettativa personale, separata dalle cifre di mercato con fonte qui sopra.",
+sGulfNote:"Arabia Saudita: pacchetto totale da un annuncio di Riyadh, novembre 2026; guida per principianti {saEntryMin}–{saEntryMax} SAR (DrJobPro, consultata il 4 dicembre 2026). Qatar: annunci naukrigulf, dicembre 2026, un annuncio di Doha e una media Indeed di circa {qaAvg} QAR (4 novembre 2026); il minimo legale è {qaLegal} QAR (dal 2021). Kuwait e Bahrein: nessuna cifra verificata con data — controlla gli annunci attuali prima di accettare. Leggi l'annuncio stesso e il costo della vita prima di accettare.",
+sBpoBody:"Un percorso completamente diverso dal normale supporto IT: <b>fino a {bpoMax} EGP netti</b> inclusi gli incentivi (KPI) — base {bpoBase} + incentivi {bpoKpi}, trasporto fornito, bonus trimestrale di {bpoBonus} EUR (annunci Teleperformance Egitto, novembre 2026) — e richiede inglese di livello B1 o superiore. Se il tuo inglese è inferiore, concentrati sul percorso normale di supporto IT e migliora l'inglese in parallelo.",
+sFrBody:"Percorso a parte: account francese (francese B2 + inglese B1) — <b>{frMin}–{frMax} EGP netti</b> inclusi gli incentivi (annuncio TanQeeb, 21 novembre 2026). Un premio linguistico, non un normale stipendio di supporto IT.",
 sNote:"⚠️ Onestamente: <b>le certificazioni non danno nessun premio salariale verificato</b> — non esiste una cifra verificata che dica che una certificazione specifica aumenta lo stipendio di un importo preciso. Ciò che fa davvero salire lo stipendio è l'esperienza pratica e il livello di inglese. Non pagare migliaia di sterline per una certificazione sperando in un premio non garantito prima di aver controllato che gli annunci che ti interessano la richiedano davvero.",
 calcLead:"Scegli il paese e gli anni di esperienza, e il calcolatore ti mostra l'intervallo atteso secondo la scala verificata qui sopra. Tutti i calcoli avvengono sul tuo dispositivo, senza che alcun server riceva i tuoi dati.",
-calcNote:"La regola della scala verificata: Egitto senza esperienza da 5,000 a 8,500 EGP · con un anno di esperienza da 8,500 a 15,000 EGP · con due anni o più da 10,000 a 15,000 EGP (gli annunci pubblicati per 1–2 anni di esperienza indicano circa 10,000). Le cifre del Golfo sono intervalli indicativi della scala verificata dell'app — Arabia Saudita da 7,000 a 10,000 riyal, Qatar da 2,400 a 3,600 riyal, Kuwait da 250 a 600 dinari, Bahrein da 280 a 400 dinari — e non esiste un intervallo verificato per anni di esperienza, quindi lo stesso intervallo compare per ogni livello. Gli intervalli di Kuwait e Bahrein hanno bassa affidabilità.",
+calcNote:"La regola della scala: Egitto senza esperienza {b0min}–{b0max} EGP · 1 anno {b1min}–{b1max} EGP · 2 anni {b2min}–{b2max} EGP · 3 anni o più {b3min}–{b3max} EGP (sopra {b3max}: solo grandi aziende). Minimo legale {egMin} EGP dal 1° gennaio 2027 (Consiglio nazionale dei salari, 15 novembre 2026). BPO inglese: fino a {bpoMax} EGP netti inclusi gli incentivi (annunci Teleperformance, novembre 2026). Account francese: {frMin}–{frMax} EGP netti inclusi gli incentivi (annuncio TanQeeb, 21 novembre 2026). Golfo: Arabia Saudita {saMin}–{saMax} SAR totali (annuncio di Riyadh, novembre 2026); Qatar {qaMin}–{qaMax} QAR (naukrigulf, dicembre 2026); Kuwait e Bahrein senza cifra verificata con data — controlla gli annunci attuali. Gli intervalli del Golfo qui non variano con gli anni di esperienza.",salLoading:"Caricamento dei dati salariali",salUnavailable:"I dati salariali non sono attualmente disponibili — controlla la connessione e ricarica.",
 trLead:"Registra azienda, lavoro, paese e stato, e cambia lo stato quando ti rispondono. I tuoi dati sono salvati solo nel tuo browser (localStorage) — non viene inviato nulla a nessun server.",
 trEmpty:"Non hai ancora registrato nessuna candidatura — aggiungi il primo lavoro a cui ti sei candidato dal modulo qui sopra.",
 iLead:"Clicca su una domanda per mostrare la breve risposta modello. Impara l'idea e dilla con parole tue — non memorizzarla parola per parola.",
@@ -1184,15 +1191,15 @@ cvR3:"Elenca solo competenze reali: Windows, reti, Active Directory — non dich
 cvR4:"Scrivi i risultati con numeri reali tratti dalla tua esperienza, non numeri inventati.",
 cvR5:"Controlla ortografia, date e nome dell'azienda prima di ogni invio — un solo errore può costarti il colloquio.",
 cvBuildBody:"Usa il CV Builder: modelli compatibili con ATS, controllo delle parole chiave ed esportazione in Word e PDF — funziona nel browser senza account.",
-noteBpo:"Un percorso a parte che richiede inglese B1+ — lo stipendio è netto, incentivi inclusi.",
-noteFr:"Un premio linguistico, non un normale stipendio di supporto IT — richiede francese B2 + inglese B1.",
-noteInd:"Intervallo indicativo della scala verificata dell'app, non un intervallo da indagine — leggi l'annuncio e il costo della vita prima di accettare.",
-noteIndLow:"Bassa affidabilità: solo indicazioni generali, senza uno specifico annuncio verificato. Fonti: decisione del Consiglio nazionale dei salari sul salario minimo (annuncio del governatorato del Cairo, 16 novembre 2026); intervalli salariali da annunci di lavoro pubblicati e controllati a campione a dicembre 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (novembre 2026) e naukrigulf per il Qatar.",
-noteEg0:"8,500 EGP è il salario minimo legale del settore privato dal 1° gennaio 2027 — qualsiasi offerta inferiore è illegale.",
-noteEg2:"La scala egiziana arriva fino a circa 15,000 EGP; gli annunci pubblicati per uno o due anni di esperienza indicano circa 10,000 EGP e nessuna garanzia vale in ogni azienda.",
+noteBpo:"Fino a {bpoMax} EGP netti inclusi gli incentivi — base {bpoBase} + incentivi {bpoKpi}, trasporto fornito (annunci Teleperformance Egitto, novembre 2026). Un percorso a parte che richiede inglese B1+; la cifra massima richiede gli incentivi raggiunti.",
+noteFr:"{frMin}–{frMax} EGP netti inclusi gli incentivi (annuncio TanQeeb, 21 novembre 2026). Un premio linguistico, non un normale stipendio di supporto IT — richiede francese B2 + inglese B1.",
+noteInd:"Cifra indicativa da annunci pubblicati con data — leggi l'annuncio e il costo della vita prima di accettare.",
+
+noteEg0:"{egMin} EGP è il salario minimo legale del settore privato dal 1° gennaio 2027 (Consiglio nazionale dei salari, 15 novembre 2026) — qualsiasi offerta inferiore è illegale.",
+noteEg2:"Con 2 anni di esperienza l'intervallo è {b2min}–{b2max} EGP; nessuna garanzia vale in ogni azienda.",noteEg3:"Con 3 anni o più l'intervallo è {b3min}–{b3max} EGP; sopra {b3max} EGP ci sono solo le grandi aziende.",
 noteEg:"Lo stipendio sale gradualmente con l'esperienza — le certificazioni non danno nessun premio salariale verificato."},
 es:{docTitle:"Búsqueda de empleo — Soporte IT | Amr Mahdey",
-xnavApps:"• Apps",xnavCcna:"Aprende CCNA",xnavCv:"Creador de CV",xnavJob:"Búsqueda de empleo",xnavHr:"RR. HH. y personal",xnavTools:"Herramientas gratis",xnavPortfolio:"Portafolio",xnavStore:"Tienda de apps",xnavEnglish:"Aprende inglés",
+xnavApps:"• Apps",xnavCcna:"Aprende CCNA",xnavCv:"Creador de CV",xnavJob:"Búsqueda de empleo",xnavHr:"RR. HH. y personal",xnavTools:"Herramientas gratis",xnavPortfolio:"Portafolio",xnavEnglish:"Aprende inglés",
 brandName:"Búsqueda de empleo",navCountries:"Países objetivo",navQiwa:"Plataforma Qiwa",navSalary:"Escala salarial",navCalc:"Calculadora de salario",navTracker:"Seguimiento de solicitudes",navInterview:"Entrevistas",navWhere:"Dónde buscar",navCv:"Consejos para el CV",
 themeDark:"Oscuro",themeLight:"Claro",
 heroTitle:"Búsqueda de empleo —",ctaCalc:"Calcula tu salario previsto →",ctaTrack:"Registra tu primera solicitud",
@@ -1205,11 +1212,11 @@ qTitle:"🇸🇦 Qiwa (قوى) — conócela antes de trabajar en Arabia Saudita
 sTitle:"💰 Escala salarial — solo cifras verificadas",
 sEgTitle:"Egipto — Soporte IT (EGP al mes)",sEgH1:"Etapa",sEgH2:"Salario mensual",
 sGulfTitle:"El Golfo — cifras orientativas",sGulfH1:"País",sGulfH2:"Rango orientativo",
-gSaR:"De 7.000 a 10.000 riyales saudíes (total / mensual)",gKwR:"De 250 a 600 dinares kuwaitíes — confianza baja",gBhR:"De 280 a 400 dinares bareiníes — confianza baja",gQaR:"De 2.400 a 3.600 riyales cataríes",
+gSaR:"De {saMin} a {saMax} riyales saudíes (total / mensual)",gKwR:"Sin cifra verificada con fecha — revisa las ofertas actuales",gBhR:"Sin cifra verificada con fecha — revisa las ofertas actuales",gQaR:"De {qaMin} a {qaMax} riales cataríes",
 sBpoTitle:"Una vía aparte: BPO en inglés (B1+)",
 calcTitle:"🧮 Calculadora de salario — pruébala tú mismo",
 calcCountryLbl:"País / vía",optEg:"Egipto — Soporte IT",optBpo:"Egipto — vía BPO (inglés B1+)",optFr:"Egipto — cuenta francesa (francés B2 + inglés B1)",
-calcExpLbl:"Años de experiencia",exp0:"0 — recién graduado / sin experiencia",exp1:"1 año",exp2:"2 años o más",
+calcExpLbl:"Años de experiencia",exp0:"0 — recién graduado / sin experiencia",exp1:"1 año",exp2:"2 años",exp3:"3 años o más",
 calcBtn:"Calcular el salario previsto",
 trTitle:"📋 Seguimiento de solicitudes — registra cada empleo al que postules",
 trCompanyLbl:"Empresa *",trCompanyPh:"Nombre de la empresa",trRoleLbl:"Puesto *",trCountryLbl:"País",trStatusLbl:"Estado",
@@ -1227,10 +1234,10 @@ cvBtn1:"Abrir el creador de CV →",cvBtn2:"Todas las apps — Amr Mahdey Apps �
 footNote:"Búsqueda de empleo — Soporte IT — un sitio gratuito que funciona en el navegador, sin que ningún servidor reciba tus datos ni suscripción. Las cifras de esta página son solo verificadas — ninguna cifra inventada.",
 footPortal:"Portal de apps",statsTitle:"Estadísticas",
 calcErr:"Elige el país y los años de experiencia.",outCountry:"País / vía",outExp:"Años de experiencia",outSalary:"Salario mensual previsto",
-exp0s:"0 — sin experiencia",exp1s:"1 año",exp2s:"2 años o más",
-salFrom:"De",salTo:"a",salUpTo:"Hasta",salIndic:"(orientativo)",salLowConf:" — confianza baja",
+exp0s:"0 — sin experiencia",exp1s:"1 año",exp2s:"2 años",exp3s:"3 años o más",
+salFrom:"De",salTo:"a",salUpTo:"Hasta",salIndic:"(orientativo)",salNoFigure:"Sin cifra verificada con fecha — revisa las ofertas actuales",
 errCompany:"Escribe el nombre de la empresa.",errRole:"Escribe el título del puesto.",errStatus:"Estado no válido.",
-countAll:"Todo",delBtn:"Eliminar",delConfirm:"¿Eliminar esta solicitud (Delete)?",clearConfirm:"¿Eliminar todas las solicitudes registradas (Delete)?"
+countAll:"Todo",delBtn:"Eliminar",delConfirm:"¿Eliminar esta solicitud (Delete)?",armAgain:"Pulsa de nuevo para confirmar.",clearConfirm:"¿Eliminar todas las solicitudes registradas (Delete)?"
 ,
 metaDesc:"Guía gratuita para encontrar trabajo de soporte informático en Egipto y el Golfo: los países objetivo en orden, una escala salarial verificada, una calculadora de salario, un seguimiento de candidaturas y preguntas de entrevista.",
 heroLead:"Una guía práctica para recién graduados y personas que buscan empleo en soporte informático en Egipto y el Golfo: conocer los países objetivo en orden, la escala salarial real, seguir tus candidaturas y prepararte para la entrevista — sin cifras inventadas y sin ofertas de trabajo falsas.",
@@ -1249,21 +1256,21 @@ q3:"<b>Tu empleador emite tu permiso de trabajo</b> — se necesita un permiso d
 q4:"<b>Transferencia de patrocinio y cambio de profesión</b> — también se hacen a través de Qiwa, con tu aprobación.",
 qNote:"⚠️ <b>Tres reglas antes de postular a cualquier trabajo en Arabia Saudita:</b><br>• <b>Lee primero el requisito de nacionalidad:</b> muchas ofertas para recién graduados en Arabia Saudita exigen explícitamente la «nacionalidad saudí», y algunos programas de formación (como Tamheer) son solo para saudíes. No pierdas tiempo en una oferta que no te corresponde.<br>• <b>Tu contrato debe estar registrado en Qiwa:</b> desde el 15 de abril de 2026 un empleado saudí solo cuenta en Nitaqat con un contrato registrado en Qiwa (anuncio del ministerio del 15 de marzo de 2026) — asegúrate de que tu contrato esté registrado antes de viajar o empezar.<br>• <b>Nunca pagues ninguna cantidad por una oferta de trabajo:</b> un empleador legítimo patrocina tu visado. Quien te pida dinero a cambio de un trabajo es un estafador — termina la conversación y denúncialo.",
 sLead:"El salario es una escala, el mínimo primero — «de X a Y», no una cifra única. Cada cifra aquí está verificada; no hay ningún número inventado en esta página.",
-eg1:"Punto de partida — algunas empresas",
-eg1r:"Desde 5,000 EGP",
-eg2:"Punto de partida — otras empresas",
-eg2r:"Desde 7,000 EGP",
-eg3:"Salario mínimo legal, sector privado — desde el 1 de enero de 2027",
-eg3r:"8,500 EGP",
-eg4:"Con experiencia, poco a poco",
-eg4r:"Hasta 15,000 EGP",
-sEgSum:"En resumen: de <b>5,000</b> a <b>15,000 EGP</b>, según la empresa y tu experiencia.",
-sGulfNote:"Son rangos orientativos de la escala salarial verificada de la aplicación (Hub DEF_RANGES — data/salary-ladder-v1.json), no rangos de encuesta — lee la oferta misma y el costo de vida antes de aceptar. Los rangos de Kuwait y Baréin son de baja confianza: solo evidencia general, sin una oferta verificada concreta. Fuentes: decisión del Consejo Nacional de Salarios sobre el salario mínimo (anuncio de la gobernación de El Cairo, 16 de noviembre de 2026); rangos salariales de ofertas de trabajo publicadas y comprobadas por muestreo en diciembre de 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (noviembre de 2026) y naukrigulf para Catar.",
-sBpoBody:"Una vía completamente distinta del soporte informático normal: <b>hasta 19,000 EGP netos</b> incluidos los incentivos (KPI) según la oferta publicada, y pide inglés de nivel B1 o superior. Si tu inglés está por debajo, concéntrate en la vía normal de soporte informático y mejora tu inglés en paralelo.",
-sFrBody:"Vía aparte: cuenta francesa (francés B2 + inglés B1) — hasta unos 32,000 EGP netos (según ofertas de trabajo). Un plus por idioma, no un salario normal de soporte informático.",
+eg1:"Inicio — recién graduado / sin experiencia",
+eg1r:"Desde {b0min} EGP (ofertas de noviembre de 2026)",
+eg2:"Salario mínimo legal, sector privado — desde el 1 de enero de 2027 (Consejo Nacional de Salarios, 15 de noviembre de 2026)",
+eg2r:"{egMin} EGP",
+eg3:"1 año de experiencia",
+eg3r:"{b1min}–{b1max} EGP",
+eg4:"2 años de experiencia",
+eg4r:"{b2min}–{b2max} EGP",eg5:"3 años o más",eg5r:"{b3min}–{b3max} EGP (por encima de {b3max}: solo grandes empresas)",
+sEgSum:"En resumen: de <b>{b0min}</b> a <b>{b3max} EGP</b>, según la empresa y tu experiencia. Las ofertas de inicio de {b0min} son de noviembre de 2026; el mínimo legal es {egMin} EGP desde el 1 de enero de 2027 (Consejo Nacional de Salarios, 15 de noviembre de 2026), y por encima de {b3max} EGP solo están las grandes empresas.",persH:"La opinión de Amr — desde su propia experiencia (no es una cifra de mercado con fuente)",persBody:"La opinión de Amr desde su experiencia: año 1: {pY1min}–{pY1max} EGP · año 2: {pY2min}–{pY2max} EGP · 3 años o más: desde {pY3min} EGP. Es su expectativa personal, separada de las cifras de mercado con fuente de arriba.",
+sGulfNote:"Arabia Saudita: paquete total de una oferta de Riad, noviembre de 2026; guía de entrada {saEntryMin}–{saEntryMax} SAR (DrJobPro, consultada el 4 de diciembre de 2026). Catar: ofertas de naukrigulf, diciembre de 2026, una oferta de Doha y un promedio de Indeed de unos {qaAvg} QAR (4 de noviembre de 2026); el mínimo legal es {qaLegal} QAR (desde 2021). Kuwait y Baréin: sin cifra verificada con fecha — revisa las ofertas actuales antes de aceptar. Lee la oferta misma y el costo de vida antes de aceptar.",
+sBpoBody:"Una vía completamente distinta del soporte informático normal: <b>hasta {bpoMax} EGP netos</b> incluidos los incentivos (KPI) — base {bpoBase} + incentivos {bpoKpi}, transporte incluido, bono trimestral de {bpoBonus} EUR (ofertas de Teleperformance Egipto, noviembre de 2026) — y pide inglés de nivel B1 o superior. Si tu inglés está por debajo, concéntrate en la vía normal de soporte informático y mejora tu inglés en paralelo.",
+sFrBody:"Vía aparte: cuenta francesa (francés B2 + inglés B1) — <b>{frMin}–{frMax} EGP netos</b> incluidos los incentivos (oferta de TanQeeb, 21 de noviembre de 2026). Un plus por idioma, no un salario normal de soporte informático.",
 sNote:"⚠️ Con honestidad: <b>los certificados no añaden ningún plus salarial verificado</b> — no hay ninguna cifra verificada que diga que un certificado concreto sube tu salario en una cantidad concreta. Lo que de verdad sube tu salario es la experiencia práctica y tu nivel de inglés. No pagues miles de libras por un certificado esperando un plus no garantizado antes de comprobar que las ofertas que buscas realmente lo piden.",
 calcLead:"Elige el país y los años de experiencia, y la calculadora te muestra el rango esperado según la escala verificada de arriba. Todos los cálculos se hacen en tu dispositivo, sin que ningún servidor reciba tus datos.",
-calcNote:"La regla de la escala verificada: Egipto sin experiencia de 5,000 a 8,500 EGP · con un año de experiencia de 8,500 a 15,000 EGP · con dos años o más de 10,000 a 15,000 EGP (las ofertas publicadas para 1–2 años de experiencia muestran unos 10,000). Las cifras del Golfo son rangos orientativos de la escala verificada de la aplicación — Arabia Saudita de 7,000 a 10,000 riales, Catar de 2,400 a 3,600 riales, Kuwait de 250 a 600 dinares, Baréin de 280 a 400 dinares — y no hay un rango verificado por años de experiencia, así que se muestra el mismo rango para todos los niveles. Los rangos de Kuwait y Baréin son de baja confianza.",
+calcNote:"La regla de la escala: Egipto sin experiencia {b0min}–{b0max} EGP · 1 año {b1min}–{b1max} EGP · 2 años {b2min}–{b2max} EGP · 3 años o más {b3min}–{b3max} EGP (por encima de {b3max}: solo grandes empresas). Mínimo legal {egMin} EGP desde el 1 de enero de 2027 (Consejo Nacional de Salarios, 15 de noviembre de 2026). BPO en inglés: hasta {bpoMax} EGP netos incluidos los incentivos (ofertas de Teleperformance, noviembre de 2026). Cuenta francesa: {frMin}–{frMax} EGP netos incluidos los incentivos (oferta de TanQeeb, 21 de noviembre de 2026). Golfo: Arabia Saudita {saMin}–{saMax} SAR en total (oferta de Riad, noviembre de 2026); Catar {qaMin}–{qaMax} QAR (naukrigulf, diciembre de 2026); Kuwait y Baréin sin cifra verificada con fecha — revisa las ofertas actuales. Los rangos del Golfo aquí no varían según los años de experiencia.",salLoading:"Cargando datos salariales",salUnavailable:"Los datos salariales no están disponibles actualmente — comprueba tu conexión y recarga.",
 trLead:"Registra la empresa, el trabajo, el país y el estado, y cambia el estado cuando te respondan. Tus datos se guardan solo en tu navegador (localStorage) — no se envía nada a ningún servidor.",
 trEmpty:"Todavía no has registrado ninguna candidatura — añade el primer trabajo al que postulaste desde el formulario de arriba.",
 iLead:"Haz clic en cualquier pregunta para mostrar la respuesta modelo breve. Aprende la idea y dila con tus propias palabras — no la memorices palabra por palabra.",
@@ -1323,15 +1330,15 @@ cvR3:"Enumera solo habilidades reales: Windows, redes, Active Directory — no a
 cvR4:"Escribe los logros con números reales de tu experiencia, no con números inventados.",
 cvR5:"Revisa la ortografía, las fechas y el nombre de la empresa antes de cada envío — un solo error puede costarte la entrevista.",
 cvBuildBody:"Usa el CV Builder: plantillas compatibles con ATS, comprobador de palabras clave y exportación a Word y PDF — funciona en el navegador sin cuenta.",
-noteBpo:"Una vía aparte que exige inglés B1+ — el salario es neto, incluidos los incentivos.",
-noteFr:"Un plus por idioma, no un salario normal de soporte informático — exige francés B2 + inglés B1.",
-noteInd:"Rango orientativo de la escala verificada de la aplicación, no un rango de encuesta — lee la oferta y el costo de vida antes de aceptar.",
-noteIndLow:"Baja confianza: solo evidencia general, sin una oferta verificada concreta. Fuentes: decisión del Consejo Nacional de Salarios sobre el salario mínimo (anuncio de la gobernación de El Cairo, 16 de noviembre de 2026); rangos salariales de ofertas de trabajo publicadas y comprobadas por muestreo en diciembre de 2026 (forasna, stjegypt, LinkedIn), PayScale e Indeed Arabia Saudita (noviembre de 2026) y naukrigulf para Catar.",
-noteEg0:"8,500 EGP es el salario mínimo legal del sector privado desde el 1 de enero de 2027 — cualquier oferta por debajo es ilegal.",
-noteEg2:"La escala de Egipto llega hasta unos 15,000 EGP; las ofertas publicadas para uno o dos años de experiencia muestran unos 10,000 EGP, y ninguna garantía se aplica en todas las empresas.",
+noteBpo:"Hasta {bpoMax} EGP netos incluidos los incentivos — base {bpoBase} + incentivos {bpoKpi}, transporte incluido (ofertas de Teleperformance Egipto, noviembre de 2026). Una vía aparte que exige inglés B1+; la cifra máxima requiere cumplir los incentivos.",
+noteFr:"{frMin}–{frMax} EGP netos incluidos los incentivos (oferta de TanQeeb, 21 de noviembre de 2026). Un plus por idioma, no un salario normal de soporte informático — exige francés B2 + inglés B1.",
+noteInd:"Cifra orientativa de ofertas publicadas con fecha — lee la oferta y el costo de vida antes de aceptar.",
+
+noteEg0:"{egMin} EGP es el salario mínimo legal del sector privado desde el 1 de enero de 2027 (Consejo Nacional de Salarios, 15 de noviembre de 2026) — cualquier oferta por debajo es ilegal.",
+noteEg2:"Con 2 años de experiencia el rango es {b2min}–{b2max} EGP; ninguna garantía se aplica en todas las empresas.",noteEg3:"Con 3 años o más el rango es {b3min}–{b3max} EGP; por encima de {b3max} EGP solo están las grandes empresas.",
 noteEg:"El salario sube poco a poco con la experiencia — los certificados no añaden ningún plus salarial verificado."},
 de:{docTitle:"Jobsuche — IT-Support | Amr Mahdey",
-xnavApps:"• Apps",xnavCcna:"CCNA lernen",xnavCv:"Lebenslauf-Builder",xnavJob:"Jobsuche",xnavHr:"HR & Personal",xnavTools:"Kostenlose Tools",xnavPortfolio:"Portfolio",xnavStore:"App-Store",xnavEnglish:"Englisch lernen",
+xnavApps:"• Apps",xnavCcna:"CCNA lernen",xnavCv:"Lebenslauf-Builder",xnavJob:"Jobsuche",xnavHr:"HR & Personal",xnavTools:"Kostenlose Tools",xnavPortfolio:"Portfolio",xnavEnglish:"Englisch lernen",
 brandName:"Jobsuche",navCountries:"Zielländer",navQiwa:"Qiwa-Plattform",navSalary:"Gehaltsleiter",navCalc:"Gehaltsrechner",navTracker:"Bewerbungs-Tracker",navInterview:"Interviews",navWhere:"Wo suchen",navCv:"CV-Tipps",
 themeDark:"Dunkel",themeLight:"Hell",
 heroTitle:"Jobsuche —",ctaCalc:"Erwartetes Gehalt berechnen →",ctaTrack:"Erste Bewerbung eintragen",
@@ -1344,11 +1351,11 @@ qTitle:"🇸🇦 Qiwa (قوى) — kennenlernen, bevor du in Saudi-Arabien arbei
 sTitle:"💰 Gehaltsleiter — nur geprüfte Zahlen",
 sEgTitle:"Ägypten — IT-Support (EGP pro Monat)",sEgH1:"Stufe",sEgH2:"Monatsgehalt",
 sGulfTitle:"Der Golf — Richtwerte",sGulfH1:"Land",sGulfH2:"Richtwertspanne",
-gSaR:"Von 7.000 bis 10.000 Saudi-Riyal (gesamt / monatlich)",gKwR:"Von 250 bis 600 Kuwait-Dinar — geringe Verlässlichkeit",gBhR:"Von 280 bis 400 Bahrain-Dinar — geringe Verlässlichkeit",gQaR:"Von 2.400 bis 3.600 Katar-Riyal",
+gSaR:"Von {saMin} bis {saMax} Saudi-Riyal (gesamt / monatlich)",gKwR:"Keine geprüfte Zahl mit Datum — prüfe aktuelle Stellenanzeigen",gBhR:"Keine geprüfte Zahl mit Datum — prüfe aktuelle Stellenanzeigen",gQaR:"Von {qaMin} bis {qaMax} Katar-Riyal",
 sBpoTitle:"Ein eigener Weg: BPO auf Englisch (B1+)",
 calcTitle:"🧮 Gehaltsrechner — probier es selbst",
 calcCountryLbl:"Land / Weg",optEg:"Ägypten — IT-Support",optBpo:"Ägypten — BPO-Weg (Englisch B1+)",optFr:"Ägypten — französisches Konto (Französisch B2 + Englisch B1)",
-calcExpLbl:"Jahre Erfahrung",exp0:"0 — frisch graduiert / ohne Erfahrung",exp1:"1 Jahr",exp2:"2 Jahre oder mehr",
+calcExpLbl:"Jahre Erfahrung",exp0:"0 — frisch graduiert / ohne Erfahrung",exp1:"1 Jahr",exp2:"2 Jahre",exp3:"3 Jahre oder mehr",
 calcBtn:"Erwartetes Gehalt berechnen",
 trTitle:"📋 Bewerbungs-Tracker — trage jede Bewerbung ein",
 trCompanyLbl:"Firma *",trCompanyPh:"Name der Firma",trRoleLbl:"Stelle *",trCountryLbl:"Land",trStatusLbl:"Status",
@@ -1366,10 +1373,10 @@ cvBtn1:"CV-Builder öffnen →",cvBtn2:"Alle Apps — Amr Mahdey Apps →",
 footNote:"Jobsuche — IT-Support — eine kostenlose Seite, die im Browser läuft, ohne dass ein Server deine Daten erhält und ohne Abo. Die Zahlen auf dieser Seite sind nur geprüft — keine erfundenen Zahlen.",
 footPortal:"App-Portal",statsTitle:"Statistiken",
 calcErr:"Wähle Land und Jahre Erfahrung.",outCountry:"Land / Weg",outExp:"Jahre Erfahrung",outSalary:"Erwartetes Monatsgehalt",
-exp0s:"0 — ohne Erfahrung",exp1s:"1 Jahr",exp2s:"2 Jahre oder mehr",
-salFrom:"Von",salTo:"bis",salUpTo:"Bis zu",salIndic:"(Richtwert)",salLowConf:" — geringe Verlässlichkeit",
+exp0s:"0 — ohne Erfahrung",exp1s:"1 Jahr",exp2s:"2 Jahre",exp3s:"3 Jahre oder mehr",
+salFrom:"Von",salTo:"bis",salUpTo:"Bis zu",salIndic:"(Richtwert)",salNoFigure:"Keine geprüfte Zahl mit Datum — prüfe aktuelle Stellenanzeigen",
 errCompany:"Gib den Firmennamen ein.",errRole:"Gib die Stellenbezeichnung ein.",errStatus:"Ungültiger Status.",
-countAll:"Alle",delBtn:"Löschen",delConfirm:"Diese Bewerbung löschen (Delete)?",clearConfirm:"Alle eingetragenen Bewerbungen löschen (Delete)?"
+countAll:"Alle",delBtn:"Löschen",delConfirm:"Diese Bewerbung löschen (Delete)?",armAgain:"Erneut drücken, um zu bestätigen.",clearConfirm:"Alle eingetragenen Bewerbungen löschen (Delete)?"
 ,
 metaDesc:"Kostenloser Leitfaden für eine Stelle im IT-Support in Ägypten und am Golf: die Zielländer in der Reihenfolge, eine geprüfte Gehaltsleiter, ein Gehaltsrechner, eine Bewerbungsübersicht und Bewerbungsfragen.",
 heroLead:"Ein praktischer Leitfaden für Hochschulabsolventen und Arbeitssuchende im IT-Support in Ägypten und am Golf: die Zielländer in der Reihenfolge kennen, die echte Gehaltsleiter, Bewerbungen verfolgen und sich auf das Gespräch vorbereiten — ohne erfundene Zahlen und ohne gefälschte Stellenanzeigen.",
@@ -1388,21 +1395,21 @@ q3:"<b>Dein Arbeitgeber stellt deine Arbeitserlaubnis aus</b> — eine Arbeitser
 q4:"<b>Wechsel des Sponsors und Berufswechsel</b> — ebenfalls über Qiwa, mit deiner Zustimmung.",
 qNote:"⚠️ <b>Drei Regeln, bevor du dich auf eine Stelle in Saudi-Arabien bewirbst:</b><br>• <b>Lies zuerst die Staatsangehörigkeitsanforderung:</b> viele Anzeigen für Hochschulabsolventen in Saudi-Arabien verlangen ausdrücklich die „saudische Staatsangehörigkeit“, und manche Ausbildungsprogramme (wie Tamheer) sind nur für Saudis. Verschwende keine Zeit mit einer Anzeige, die nicht auf dich zutrifft.<br>• <b>Dein Vertrag muss auf Qiwa erfasst sein:</b> ab dem 15. April 2026 zählt ein saudischer Arbeitnehmer in Nitaqat nur mit einem auf Qiwa erfassten Vertrag (Ankündigung des Ministeriums vom 15. März 2026) — sorge dafür, dass dein Vertrag erfasst ist, bevor du reist oder anfängst.<br>• <b>Zahle niemals einen Betrag für ein Stellenangebot:</b> ein seriöser Arbeitgeber sponsert dein Visum. Wer Geld für eine Stelle verlangt, ist ein Betrüger — beende das Gespräch und melde ihn.",
 sLead:"Das Gehalt ist eine Leiter, das Minimum zuerst — „von X bis Y“, keine einzelne Zahl. Jede Zahl hier ist geprüft; auf dieser Seite steht keine erfundene Zahl.",
-eg1:"Einstieg — manche Unternehmen",
-eg1r:"Ab 5,000 EGP",
-eg2:"Einstieg — andere Unternehmen",
-eg2r:"Ab 7,000 EGP",
-eg3:"Gesetzlicher Mindestlohn, Privatsektor — ab 1. Januar 2027",
-eg3r:"8,500 EGP",
-eg4:"Mit Erfahrung, schrittweise",
-eg4r:"Bis 15,000 EGP",
-sEgSum:"Unterm Strich: von <b>5,000</b> bis <b>15,000 EGP</b>, je nach Unternehmen und deiner Erfahrung.",
-sGulfNote:"Das sind Richtwerte aus der geprüften Gehaltsleiter der App (Hub DEF_RANGES — data/salary-ladder-v1.json), keine Umfragewerte — lies die Anzeige selbst und die Lebenshaltungskosten, bevor du annimmst. Die Bereiche für Kuwait und Bahrain sind wenig verlässlich: nur allgemeine Hinweise, ohne konkrete geprüfte Anzeige. Quellen: Entscheidung des Nationalen Lohnrats zum Mindestlohn (Mitteilung des Gouvernements Kairo, 16. November 2026); Gehaltsbereiche aus veröffentlichten, im Dezember 2026 stichprobenartig geprüften Stellenanzeigen (forasna, stjegypt, LinkedIn), PayScale und Indeed Saudi-Arabien (November 2026) und naukrigulf für Katar.",
-sBpoBody:"Eine völlig andere Schiene als der normale IT-Support: <b>bis zu 19,000 EGP netto</b> einschließlich Prämien (KPIs) laut der veröffentlichten Anzeige, und es wird Englisch auf B1 oder höher verlangt. Wenn dein Englisch darunter liegt, konzentriere dich auf die normale IT-Support-Schiene und verbessere dein Englisch parallel.",
-sFrBody:"Eigene Schiene: französischsprachiges Konto (Französisch B2 + Englisch B1) — bis zu etwa 32,000 EGP netto (laut Stellenanzeigen). Ein Sprachzuschlag, kein normales IT-Support-Gehalt.",
+eg1:"Einstieg — frisch graduiert / ohne Erfahrung",
+eg1r:"Ab {b0min} EGP (Anzeigen vom November 2026)",
+eg2:"Gesetzlicher Mindestlohn, Privatsektor — ab 1. Januar 2027 (Nationaler Lohnrat, 15. November 2026)",
+eg2r:"{egMin} EGP",
+eg3:"1 Jahr Erfahrung",
+eg3r:"{b1min}–{b1max} EGP",
+eg4:"2 Jahre Erfahrung",
+eg4r:"{b2min}–{b2max} EGP",eg5:"3 Jahre oder mehr",eg5r:"{b3min}–{b3max} EGP (über {b3max}: nur große Unternehmen)",
+sEgSum:"Unterm Strich: von <b>{b0min}</b> bis <b>{b3max} EGP</b>, je nach Unternehmen und deiner Erfahrung. Einstiegsangebote von {b0min} stammen aus Anzeigen vom November 2026; der gesetzliche Mindestlohn beträgt {egMin} EGP ab 1. Januar 2027 (Nationaler Lohnrat, 15. November 2026), und über {b3max} EGP zahlen nur große Unternehmen.",persH:"Amrs Meinung — aus seiner eigenen Erfahrung (keine belegte Marktzahl)",persBody:"Amrs Meinung aus seiner Erfahrung: Jahr 1: {pY1min}–{pY1max} EGP · Jahr 2: {pY2min}–{pY2max} EGP · 3 Jahre und mehr: ab {pY3min} EGP. Das ist seine persönliche Erwartung, getrennt von den belegten Marktzahlen oben.",
+sGulfNote:"Saudi-Arabien: Gesamtpaket aus einer Anzeige aus Riad, November 2026; Einstiegsleitfaden {saEntryMin}–{saEntryMax} SAR (DrJobPro, abgerufen am 4. Dezember 2026). Katar: naukrigulf-Anzeigen, Dezember 2026, eine Anzeige aus Doha und ein Indeed-Durchschnitt von etwa {qaAvg} QAR (4. November 2026); die gesetzliche Untergrenze beträgt {qaLegal} QAR (seit 2021). Kuwait und Bahrain: keine geprüfte Zahl mit Datum — prüfe aktuelle Stellenanzeigen, bevor du annimmst. Lies die Anzeige selbst und die Lebenshaltungskosten, bevor du annimmst.",
+sBpoBody:"Eine völlig andere Schiene als der normale IT-Support: <b>bis zu {bpoMax} EGP netto</b> einschließlich Prämien (KPIs) — Basis {bpoBase} + Prämien {bpoKpi}, Transport gestellt, vierteljährlicher Bonus von {bpoBonus} EUR (Anzeigen von Teleperformance Ägypten, November 2026) — und es wird Englisch auf B1 oder höher verlangt. Wenn dein Englisch darunter liegt, konzentriere dich auf die normale IT-Support-Schiene und verbessere dein Englisch parallel.",
+sFrBody:"Eigene Schiene: französischsprachiges Konto (Französisch B2 + Englisch B1) — <b>{frMin}–{frMax} EGP netto</b> einschließlich Prämien (TanQeeb-Anzeige, 21. November 2026). Ein Sprachzuschlag, kein normales IT-Support-Gehalt.",
 sNote:"⚠️ Ehrlich gesagt: <b>Zertifikate bringen keinen geprüften Gehaltszuschlag</b> — es gibt keine geprüfte Zahl, die sagt, dass ein bestimmtes Zertifikat dein Gehalt um einen bestimmten Betrag erhöht. Was dein Gehalt wirklich erhöht, sind praktische Erfahrung und dein Englischniveau. Zahle nicht Tausende Pfund für ein Zertifikat in der Hoffnung auf einen nicht garantierten Zuschlag, ohne vorher zu prüfen, ob deine Zielanzeigen es tatsächlich verlangen.",
 calcLead:"Wähle Land und Berufsjahre, und der Rechner zeigt dir den erwarteten Bereich nach der oben geprüften Leiter. Alle Berechnungen laufen auf deinem Gerät, ohne dass ein Server deine Daten erhält.",
-calcNote:"Die Regel der geprüften Leiter: Ägypten ohne Erfahrung von 5,000 bis 8,500 EGP · mit einem Jahr Erfahrung von 8,500 bis 15,000 EGP · mit zwei Jahren oder mehr von 10,000 bis 15,000 EGP (veröffentlichte Anzeigen für 1–2 Jahre Erfahrung zeigen etwa 10,000). Die Golfzahlen sind Richtwerte aus der geprüften Leiter der App — Saudi-Arabien von 7,000 bis 10,000 Riyal, Katar von 2,400 bis 3,600 Riyal, Kuwait von 250 bis 600 Dinar, Bahrain von 280 bis 400 Dinar — und es gibt keinen geprüften Bereich nach Berufsjahren, daher erscheint für jede Erfahrungsstufe derselbe Bereich. Die Bereiche für Kuwait und Bahrain sind wenig verlässlich.",
+calcNote:"Die Regel der Leiter: Ägypten ohne Erfahrung {b0min}–{b0max} EGP · 1 Jahr {b1min}–{b1max} EGP · 2 Jahre {b2min}–{b2max} EGP · 3 Jahre oder mehr {b3min}–{b3max} EGP (über {b3max}: nur große Unternehmen). Gesetzlicher Mindestlohn {egMin} EGP ab 1. Januar 2027 (Nationaler Lohnrat, 15. November 2026). BPO Englisch: bis zu {bpoMax} EGP netto einschließlich Prämien (Teleperformance-Anzeigen, November 2026). Französischsprachiges Konto: {frMin}–{frMax} EGP netto einschließlich Prämien (TanQeeb-Anzeige, 21. November 2026). Golf: Saudi-Arabien {saMin}–{saMax} SAR gesamt (Anzeige aus Riad, November 2026); Katar {qaMin}–{qaMax} QAR (naukrigulf, Dezember 2026); Kuwait und Bahrain ohne geprüfte Zahl mit Datum — prüfe aktuelle Stellenanzeigen. Die Golfbereiche ändern sich hier nicht mit den Berufsjahren.",salLoading:"Gehaltsdaten werden geladen",salUnavailable:"Gehaltsdaten sind derzeit nicht verfügbar — prüfe deine Verbindung und lade neu.",
 trLead:"Erfasse Unternehmen, Stelle, Land und Status, und ändere den Status, wenn sie antworten. Deine Daten werden nur in deinem Browser gespeichert (localStorage) — nichts wird an einen Server gesendet.",
 trEmpty:"Du hast noch keine Bewerbung erfasst — füge die erste Stelle, auf die du dich beworben hast, über das Formular oben hinzu.",
 iLead:"Klicke auf eine Frage, um die kurze Musterantwort zu sehen. Lerne die Idee und sage sie mit eigenen Worten — lerne sie nicht Wort für Wort auswendig.",
@@ -1462,15 +1469,15 @@ cvR3:"Liste nur echte Fähigkeiten auf: Windows, Netzwerke, Active Directory —
 cvR4:"Schreibe Erfolge mit echten Zahlen aus deiner Erfahrung, nicht mit erfundenen Zahlen.",
 cvR5:"Prüfe Rechtschreibung, Daten und Firmennamen vor jeder Bewerbung — ein einziger Fehler kann dich das Gespräch kosten.",
 cvBuildBody:"Nutze den CV Builder: ATS-taugliche Vorlagen, eine Stichwortprüfung und Export nach Word und PDF — er läuft im Browser ohne Konto.",
-noteBpo:"Eine eigene Schiene, die Englisch B1+ verlangt — das Gehalt ist netto, Prämien inbegriffen.",
-noteFr:"Ein Sprachzuschlag, kein normales IT-Support-Gehalt — verlangt Französisch B2 + Englisch B1.",
-noteInd:"Richtwert aus der geprüften Leiter der App, kein Umfragewert — lies die Anzeige und die Lebenshaltungskosten, bevor du annimmst.",
-noteIndLow:"Wenig verlässlich: nur allgemeine Hinweise, ohne konkrete geprüfte Anzeige. Quellen: Entscheidung des Nationalen Lohnrats zum Mindestlohn (Mitteilung des Gouvernements Kairo, 16. November 2026); Gehaltsbereiche aus veröffentlichten, im Dezember 2026 stichprobenartig geprüften Stellenanzeigen (forasna, stjegypt, LinkedIn), PayScale und Indeed Saudi-Arabien (November 2026) und naukrigulf für Katar.",
-noteEg0:"8,500 EGP ist der gesetzliche Mindestlohn im Privatsektor ab 1. Januar 2027 — jedes Angebot darunter ist rechtswidrig.",
-noteEg2:"Die ägyptische Leiter endet bei etwa 15,000 EGP; veröffentlichte Anzeigen für ein oder zwei Jahre Erfahrung zeigen etwa 10,000 EGP, und keine Garantie gilt bei jedem Unternehmen.",
+noteBpo:"Bis zu {bpoMax} EGP netto einschließlich Prämien — Basis {bpoBase} + Prämien {bpoKpi}, Transport gestellt (Anzeigen von Teleperformance Ägypten, November 2026). Eine eigene Schiene, die Englisch B1+ verlangt; die Höchstzahl setzt erfüllte Prämien voraus.",
+noteFr:"{frMin}–{frMax} EGP netto einschließlich Prämien (TanQeeb-Anzeige, 21. November 2026). Ein Sprachzuschlag, kein normales IT-Support-Gehalt — verlangt Französisch B2 + Englisch B1.",
+noteInd:"Richtwert aus veröffentlichten Anzeigen mit Datum — lies die Anzeige und die Lebenshaltungskosten, bevor du annimmst.",
+
+noteEg0:"{egMin} EGP ist der gesetzliche Mindestlohn im Privatsektor ab 1. Januar 2027 (Nationaler Lohnrat, 15. November 2026) — jedes Angebot darunter ist rechtswidrig.",
+noteEg2:"Mit 2 Jahren Erfahrung liegt der Bereich bei {b2min}–{b2max} EGP; keine Garantie gilt bei jedem Unternehmen.",noteEg3:"Mit 3 Jahren oder mehr liegt der Bereich bei {b3min}–{b3max} EGP; über {b3max} EGP zahlen nur große Unternehmen.",
 noteEg:"Das Gehalt steigt mit der Erfahrung schrittweise — Zertifikate bringen keinen geprüften Gehaltszuschlag."},
 tr:{docTitle:"İş arama — BT Destek | Amr Mahdey",
-xnavApps:"• Uygulamalar",xnavCcna:"CCNA öğren",xnavCv:"CV oluşturucu",xnavJob:"İş arama",xnavHr:"İK ve personel",xnavTools:"Ücretsiz araçlar",xnavPortfolio:"Portföy",xnavStore:"Uygulama mağazası",xnavEnglish:"İngilizce öğren",
+xnavApps:"• Uygulamalar",xnavCcna:"CCNA öğren",xnavCv:"CV oluşturucu",xnavJob:"İş arama",xnavHr:"İK ve personel",xnavTools:"Ücretsiz araçlar",xnavPortfolio:"Portföy",xnavEnglish:"İngilizce öğren",
 brandName:"İş arama",navCountries:"Hedef ülkeler",navQiwa:"Qiwa platformu",navSalary:"Maaş merdiveni",navCalc:"Maaş hesaplayıcı",navTracker:"Başvuru takipçisi",navInterview:"Mülakatlar",navWhere:"Nerede aramalı",navCv:"CV ipuçları",
 themeDark:"Koyu",themeLight:"Açık",
 heroTitle:"İş arama —",ctaCalc:"Beklenen maaşını hesapla →",ctaTrack:"İlk başvurunu kaydet",
@@ -1483,11 +1490,11 @@ qTitle:"🇸🇦 Qiwa (قوى) — Suudi Arabistan'da çalışmadan önce tanı"
 sTitle:"💰 Maaş merdiveni — yalnızca doğrulanmış rakamlar",
 sEgTitle:"Mısır — BT Destek (aylık EGP)",sEgH1:"Aşama",sEgH2:"Aylık maaş",
 sGulfTitle:"Körfez — gösterge rakamlar",sGulfH1:"Ülke",sGulfH2:"Gösterge aralığı",
-gSaR:"7.000 ile 10.000 Suudi riyali arasında (toplam / aylık)",gKwR:"250 ile 600 Kuveyt dinarı arasında — düşük güven",gBhR:"280 ile 400 Bahreyn dinarı arasında — düşük güven",gQaR:"2.400 ile 3.600 Katar riyali arasında",
+gSaR:"{saMin} ile {saMax} Suudi riyali arasında (toplam / aylık)",gKwR:"Tarihli doğrulanmış rakam yok — güncel ilanları kontrol edin",gBhR:"Tarihli doğrulanmış rakam yok — güncel ilanları kontrol edin",gQaR:"{qaMin} ile {qaMax} Katar riyali arasında",
 sBpoTitle:"Ayrı bir yol: İngilizce BPO (B1+)",
 calcTitle:"🧮 Maaş hesaplayıcı — kendin dene",
 calcCountryLbl:"Ülke / yol",optEg:"Mısır — BT Destek",optBpo:"Mısır — BPO yolu (İngilizce B1+)",optFr:"Mısır — Fransızca hesap (Fransızca B2 + İngilizce B1)",
-calcExpLbl:"Deneyim yılı",exp0:"0 — yeni mezun / deneyimsiz",exp1:"1 yıl",exp2:"2 yıl veya daha fazla",
+calcExpLbl:"Deneyim yılı",exp0:"0 — yeni mezun / deneyimsiz",exp1:"1 yıl",exp2:"2 yıl",exp3:"3 yıl veya daha fazla",
 calcBtn:"Beklenen maaşı hesapla",
 trTitle:"📋 Başvuru takipçisi — başvurduğun her işi kaydet",
 trCompanyLbl:"Şirket *",trCompanyPh:"Şirket adı",trRoleLbl:"İş *",trCountryLbl:"Ülke",trStatusLbl:"Durum",
@@ -1505,10 +1512,10 @@ cvBtn1:"CV oluşturucuyu aç →",cvBtn2:"Tüm uygulamalar — Amr Mahdey Apps �
 footNote:"İş arama — BT Destek — tarayıcıda çalışan, sunucu verilerini almadan ve aboneliksiz ücretsiz bir site. Bu sayfadaki rakamlar yalnızca doğrulanmıştır — uydurma rakam yoktur.",
 footPortal:"Uygulama portalı",statsTitle:"İstatistikler",
 calcErr:"Ülkeyi ve deneyim yılını seç.",outCountry:"Ülke / yol",outExp:"Deneyim yılı",outSalary:"Beklenen aylık maaş",
-exp0s:"0 — deneyimsiz",exp1s:"1 yıl",exp2s:"2 yıl veya daha fazla",
-salFrom:"",salTo:"–",salUpTo:"En fazla",salIndic:"(gösterge)",salLowConf:" — düşük güven",
+exp0s:"0 — deneyimsiz",exp1s:"1 yıl",exp2s:"2 yıl",exp3s:"3 yıl veya daha fazla",
+salFrom:"",salTo:"–",salUpTo:"En fazla",salIndic:"(gösterge)",salNoFigure:"Tarihli doğrulanmış rakam yok — güncel ilanları kontrol edin",
 errCompany:"Şirket adını yaz.",errRole:"İş unvanını yaz.",errStatus:"Geçersiz durum.",
-countAll:"Tümü",delBtn:"Sil",delConfirm:"Bu başvuru silinsin mi (Delete)?",clearConfirm:"Kaydedilen tüm başvurular silinsin mi (Delete)?"
+countAll:"Tümü",delBtn:"Sil",delConfirm:"Bu başvuru silinsin mi (Delete)?",armAgain:"Onaylamak için tekrar basın.",clearConfirm:"Kaydedilen tüm başvurular silinsin mi (Delete)?"
 ,
 metaDesc:"Mısır ve Körfez'de BT destek işi için ücretsiz rehber: hedef ülkelerin sırası, doğrulanmış maaş basamağı, maaş hesaplayıcı, başvuru takibi ve mülakat soruları.",
 heroLead:"Mısır ve Körfez'de BT desteğinde yeni mezunlar ve iş arayanlar için pratik bir rehber: hedef ülkeleri sırayla tanı, gerçek maaş basamağı, başvuruları takip et ve görüşmeye hazırlan — uydurma rakamlar ve sahte ilanlar olmadan.",
@@ -1527,21 +1534,21 @@ q3:"<b>İşverenin çalışma iznini çıkarır</b> — çalışma izni, ikamet 
 q4:"<b>Sponsor değişikliği ve meslek değişikliği</b> — bu da Qiwa üzerinden, senin onayınla.",
 qNote:"⚠️ <b>Suudi Arabistan'da bir işe başvurmadan önce üç kural:</b><br>• <b>Önce vatandaşlık şartını oku:</b> Suudi Arabistan'da yeni mezun ilanlarının çoğu açıkça „Suudi vatandaşlığı” istiyor ve bazı eğitim programları (Tamheer gibi) yalnızca Suudilere açık. Sana uymayan bir ilanla zaman kaybetme.<br>• <b>Sözleşmen Qiwa'ya kayıtlı olmalı:</b> 15 Nisan 2026'dan itibaren bir Suudi çalışan, Nitaqat'ta yalnızca Qiwa'ya kaydedilmiş bir sözleşmeyle sayılır (Bakanlığın 15 Mart 2026 duyurusu) — seyahat etmeden veya işe başlamadan önce sözleşmenin kaydedildiğinden emin ol.<br>• <b>Bir iş teklifi için asla para ödeme:</b> ciddi bir işveren vizenin sponsorluğunu yapar. İş için para isteyen biri dolandırıcıdır — görüşmeyi bitir ve bildir.",
 sLead:"Maaş bir basamaktır, en az önce gelir — „X'ten Y'ye”, tek bir rakam değil. Buradaki her rakam doğrulanmış; bu sayfada uydurma rakam yok.",
-eg1:"Başlangıç — bazı şirketler",
-eg1r:"5,000 EGP'den itibaren",
-eg2:"Başlangıç — başka şirketler",
-eg2r:"7,000 EGP'den itibaren",
-eg3:"Özel sektörde yasal asgari ücret — 1 Ocak 2027'den itibaren",
-eg3r:"8,500 EGP",
-eg4:"Deneyimle, kademeli olarak",
-eg4r:"15,000 EGP'ye kadar",
-sEgSum:"Özetle: şirkete ve deneyimine göre <b>5,000</b> ile <b>15,000 EGP</b> arası.",
-sGulfNote:"Bunlar uygulamanın doğrulanmış maaş basamağından (Hub DEF_RANGES — data/salary-ladder-v1.json) gelen göstergeler, anket değerleri değil — kabul etmeden önce ilanı ve geçim maliyetini kendin oku. Kuveyt ve Bahreyn aralıkları az güvenilir: yalnızca genel göstergeler, doğrulanmış somut ilan yok. Kaynaklar: asgari ücret için Ulusal Ücret Konseyi kararı (Kahire Valiliği duyurusu, 16 Kasım 2026); maaş aralıkları için Aralık 2026'da örnekleme ile doğrulanmış yayınlanmış iş ilanları (forasna, stjegypt, LinkedIn), PayScale ve Indeed Suudi Arabistan (Kasım 2026) ve Katar için naukrigulf.",
-sBpoBody:"Normal BT desteğinden tamamen ayrı bir yol: yayınlanmış ilana göre <b>aylık 19,000 EGP nete kadar</b>, primler (KPI) dahil, ve B1 veya üstü İngilizce isteniyor. İngilizcen bunun altındaysa normal BT destek yoluna yoğunlaş ve İngilizceni paralel olarak geliştir.",
-sFrBody:"Ayrı bir yol: Fransızca hesap (Fransızca B2 + İngilizce B1) — iş ilanlarına göre aylık yaklaşık 32,000 EGP nete kadar. Bir dil primi, normal BT destek maaşı değil.",
+eg1:"Başlangıç — yeni mezun / deneyimsiz",
+eg1r:"{b0min} EGP'den itibaren (Kasım 2026 ilanları)",
+eg2:"Özel sektörde yasal asgari ücret — 1 Ocak 2027'den itibaren (Ulusal Ücret Konseyi, 15 Kasım 2026)",
+eg2r:"{egMin} EGP",
+eg3:"1 yıl deneyim",
+eg3r:"{b1min}–{b1max} EGP",
+eg4:"2 yıl deneyim",
+eg4r:"{b2min}–{b2max} EGP",eg5:"3 yıl veya daha fazla",eg5r:"{b3min}–{b3max} EGP ({b3max} üzeri: yalnızca büyük şirketler)",
+sEgSum:"Özetle: şirkete ve deneyimine göre <b>{b0min}</b> ile <b>{b3max} EGP</b> arası. {b0min} başlangıç teklifleri Kasım 2026 ilanlarından; yasal asgari ücret 1 Ocak 2027'den itibaren {egMin} EGP (Ulusal Ücret Konseyi, 15 Kasım 2026) ve {b3max} EGP üzeri yalnızca büyük şirketlerde.",persH:"Amr'ın görüşü — kendi deneyiminden (kaynaklı bir piyasa rakamı değil)",persBody:"Amr'ın deneyiminden görüşü: 1. yıl {pY1min}–{pY1max} EGP · 2. yıl {pY2min}–{pY2max} EGP · 3 yıl ve üzeri {pY3min} EGP'den itibaren. Bu onun kişisel beklentisi, yukarıdaki kaynaklı piyasa rakamlarından ayrıdır.",
+sGulfNote:"Suudi Arabistan: Riyad ilanından toplam paket, Kasım 2026; başlangıç rehberi {saEntryMin}–{saEntryMax} SAR (DrJobPro, 4 Aralık 2026'da erişildi). Katar: naukrigulf ilanları, Aralık 2026, bir Doha ilanı ve yaklaşık {qaAvg} QAR Indeed ortalaması (4 Kasım 2026); yasal alt sınır {qaLegal} QAR (2021'den beri). Kuveyt ve Bahreyn: tarihli doğrulanmış rakam yok — kabul etmeden önce güncel ilanları kontrol edin. Kabul etmeden önce ilanı ve geçim maliyetini kendin oku.",
+sBpoBody:"Normal BT desteğinden tamamen ayrı bir yol: <b>aylık {bpoMax} EGP nete kadar</b>, primler (KPI) dahil — baz {bpoBase} + prim {bpoKpi}, ulaşım sağlanır, üç ayda bir {bpoBonus} EUR bonus (Teleperformance Mısır ilanları, Kasım 2026) — ve B1 veya üstü İngilizce isteniyor. İngilizcen bunun altındaysa normal BT destek yoluna yoğunlaş ve İngilizceni paralel olarak geliştir.",
+sFrBody:"Ayrı bir yol: Fransızca hesap (Fransızca B2 + İngilizce B1) — <b>aylık {frMin}–{frMax} EGP net</b>, primler dahil (TanQeeb ilanı, 21 Kasım 2026). Bir dil primi, normal BT destek maaşı değil.",
 sNote:"⚠️ Dürüst olalım: <b>sertifikaların doğrulanmış bir maaş primi yok</b> — belirli bir sertifikanın maaşını belirli bir tutar artırdığını söyleyen doğrulanmış bir rakam yok. Maaşını gerçekten artıran şey pratik deneyim ve İngilizce seviyendir. Hedef ilanların gerçekten istediğini kontrol etmeden, garanti olmayan bir prim umuduyla bir sertifikaya binlerce pound ödeme.",
 calcLead:"Ülkeyi ve deneyim yılını seç, hesaplayıcı sana yukarıdaki doğrulanmış basamağa göre beklenen aralığı gösterir. Tüm hesaplamalar cihazında çalışır, sunucu yok.",
-calcNote:"Doğrulanmış basamağın kuralı: Mısır'da deneyimsiz 5,000 ile 8,500 EGP · bir yıl deneyimle 8,500 ile 15,000 EGP · iki yıl ve üzeri 10,000 ile 15,000 EGP (1–2 yıl deneyim için yayınlanmış ilanlar yaklaşık 10,000 gösteriyor). Körfez rakamları uygulamanın doğrulanmış basamağından göstergelerdir — Suudi Arabistan 7,000 ile 10,000 riyal, Katar 2,400 ile 3,600 riyal, Kuveyt 250 ile 600 dinar, Bahreyn 280 ile 400 dinar — ve deneyim yılına göre doğrulanmış bir aralık yok, bu yüzden her deneyim seviyesinde aynı aralık görünür. Kuveyt ve Bahreyn aralıkları az güvenilir.",
+calcNote:"Basamağın kuralı: Mısır'da deneyimsiz {b0min}–{b0max} EGP · 1 yıl {b1min}–{b1max} EGP · 2 yıl {b2min}–{b2max} EGP · 3 yıl veya daha fazla {b3min}–{b3max} EGP ({b3max} üzeri: yalnızca büyük şirketler). Yasal asgari ücret 1 Ocak 2027'den itibaren {egMin} EGP (Ulusal Ücret Konseyi, 15 Kasım 2026). İngilizce BPO: primler dahil aylık {bpoMax} EGP nete kadar (Teleperformance ilanları, Kasım 2026). Fransızca hesap: primler dahil aylık {frMin}–{frMax} EGP net (TanQeeb ilanı, 21 Kasım 2026). Körfez: Suudi Arabistan toplam {saMin}–{saMax} SAR (Riyad ilanı, Kasım 2026); Katar {qaMin}–{qaMax} QAR (naukrigulf, Aralık 2026); Kuveyt ve Bahreyn'de tarihli doğrulanmış rakam yok — güncel ilanları kontrol edin. Körfez aralıkları burada deneyim yılına göre değişmez.",salLoading:"Maaş verileri yükleniyor",salUnavailable:"Maaş verileri şu anda kullanılamıyor — bağlantını kontrol edip sayfayı yenile.",
 trLead:"Şirketi, işi, ülkeyi ve durumu kaydet, cevap verdiklerinde durumu değiştir. Verilerin yalnızca tarayıcında saklanır (localStorage) — hiçbir şey sunucuya gönderilmez.",
 trEmpty:"Henüz başvuru kaydetmedin — başvurduğun ilk işi yukarıdaki formdan ekle.",
 iLead:"Kısa örnek cevabı görmek için bir soruya tıkla. Fikri öğren ve kendi kelimelerinle söyle — kelime kelime ezberleme.",
@@ -1601,12 +1608,12 @@ cvR3:"Yalnızca gerçek becerileri listele: Windows, ağlar, Active Directory �
 cvR4:"Başarıları deneyiminden gelen gerçek rakamlarla yaz, uydurma rakamlarla değil.",
 cvR5:"Her başvurudan önce yazımı, tarihleri ve şirket adlarını kontrol et — tek bir hata görüşmeyi kaybettirebilir.",
 cvBuildBody:"CV Builder'ı kullan: ATS uyumlu şablonlar, anahtar kelime kontrolü ve Word ile PDF dışa aktarma — hesap olmadan tarayıcıda çalışır.",
-noteBpo:"İngilizce B1+ isteyen ayrı bir yol — maaş net, primler dahil.",
-noteFr:"Bir dil primi, normal BT destek maaşı değil — Fransızca B2 + İngilizce B1 ister.",
-noteInd:"Uygulamanın doğrulanmış basamağından gösterge, anket değeri değil — kabul etmeden önce ilanı ve geçim maliyetini oku.",
-noteIndLow:"Az güvenilir: yalnızca genel göstergeler, doğrulanmış somut ilan yok. Kaynaklar: asgari ücret için Ulusal Ücret Konseyi kararı (Kahire Valiliği duyurusu, 16 Kasım 2026); maaş aralıkları için Aralık 2026'da örnekleme ile doğrulanmış yayınlanmış iş ilanları (forasna, stjegypt, LinkedIn), PayScale ve Indeed Suudi Arabistan (Kasım 2026) ve Katar için naukrigulf.",
-noteEg0:"8,500 EGP, 1 Ocak 2027'den itibaren özel sektörde yasal asgari ücrettir — bunun altındaki her teklif yasa dışıdır.",
-noteEg2:"Mısır basamağı yaklaşık 15,000 EGP'de bitiyor; bir veya iki yıl deneyim için yayınlanmış ilanlar yaklaşık 10,000 EGP gösteriyor ve hiçbir garanti her şirkette geçerli değil.",
+noteBpo:"Primler dahil aylık {bpoMax} EGP nete kadar — baz {bpoBase} + prim {bpoKpi}, ulaşım sağlanır (Teleperformance Mısır ilanları, Kasım 2026). İngilizce B1+ isteyen ayrı bir yol; en yüksek rakam primlerin tutturulmasını gerektirir.",
+noteFr:"Primler dahil aylık {frMin}–{frMax} EGP net (TanQeeb ilanı, 21 Kasım 2026). Bir dil primi, normal BT destek maaşı değil — Fransızca B2 + İngilizce B1 ister.",
+noteInd:"Tarihli yayınlanmış ilanlardan gösterge — kabul etmeden önce ilanı ve geçim maliyetini oku.",
+
+noteEg0:"{egMin} EGP, 1 Ocak 2027'den itibaren özel sektörde yasal asgari ücrettir (Ulusal Ücret Konseyi, 15 Kasım 2026) — bunun altındaki her teklif yasa dışıdır.",
+noteEg2:"2 yıl deneyimle aralık {b2min}–{b2max} EGP; hiçbir garanti her şirkette geçerli değil.",noteEg3:"3 yıl veya daha fazla deneyimle aralık {b3min}–{b3max} EGP; {b3max} EGP üzeri yalnızca büyük şirketlerde.",
 noteEg:"Maaş deneyimle kademeli olarak artar — sertifikaların doğrulanmış bir maaş primi yok."}
 };
 /* Currency display names (EN fallback for fr/it/es/de/tr). */
@@ -1637,6 +1644,7 @@ function applyLang(lang){
   var tb=document.getElementById("themeBtn");
   if(tb){var dark=root.getAttribute("data-theme")==="dark";tb.setAttribute("aria-checked",dark?"true":"false");tb.setAttribute("aria-label",t(lang,dark?"themeLight":"themeDark"));}
   try{if(typeof window.renderTracker==="function")window.renderTracker();}catch(e){}
+  try{fillSalaryZone();}catch(e){}
   try{var so=document.getElementById("salOut");if(so&&so.innerHTML.trim()&&typeof window.calcSalary==="function")window.calcSalary();}catch(e){}
   try{if(typeof window.amrStatsRender==="function")window.amrStatsRender();}catch(e){}
 }
@@ -1698,64 +1706,126 @@ if(typeof document!=="undefined"){
 }
 
 
-/* ---------- salary ladder (Hub DEF_RANGES — data/salary-ladder-v1.json) ----------
-   Canonical source: data/salary-ladder-v1.json (Hub DEF_RANGES, round 31 / publish 19).
-   Gulf figures are RANGES, labelled indicative — the old single values
-   (SA 5,000 / KW 400 / BH 500 / QA 5,000) conflicted with the app and were
-   replaced; the app wins. No new salary figure was added.
-   The JSON is fetched on load; SALARY_LADDER_FALLBACK holds the identical
-   values so the calculator still works offline / on file://. */
-var SALARY_LADDER_FALLBACK = {
-  eg:  {currencyKey:"egp", rows:{0:{min:7000,max:8500}, 1:{min:8500,max:15000}, 2:{min:10000,max:15000}}},
-  bpo: {currencyKey:"egpNet", rows:{0:{min:19000,max:19000}, 1:{min:19000,max:19000}, 2:{min:19000,max:19000}}},
-  egfr:{currencyKey:"egpNet", upTo:{max:32000}},
-  sa:  {currencyKey:"sar", range:{min:7000,max:10000}, indicative:true},
-  kw:  {currencyKey:"kwd", range:{min:250,max:600}, indicative:true, lowConfidence:true},
-  bh:  {currencyKey:"bhd", range:{min:280,max:400}, indicative:true, lowConfidence:true},
-  qa:  {currencyKey:"qar", range:{min:2400,max:3600}, indicative:true}
-};
-var SALARY_LADDER = SALARY_LADDER_FALLBACK;
+/* ---------- salary data: ONE hosted canonical file (true single-source) ----------
+   Every salary figure is fetched at runtime from
+   https://amrmahdey3-dotcom.github.io/apps/data/salary-ladder-v1.json
+   (the offline bundle ships the same file beside the pages, so relative
+   candidates are tried first off github.io). Every figure carries a named
+   source and a date; a figure without a dated source is removed, not
+   adjusted. Kuwait and Bahrain have no verified dated figure, so they
+   render the no-figure text with no numbers. No figure is embedded in
+   this page: prose carries {tokens} filled from the JSON; before the
+   fetch lands the section shows a loading state, and on failure an
+   honest unavailable state — never stale embedded numbers. */
+var SALARY_LADDER = null;
+var SALARY_RAW = null;
+var SALARY_FAILED = false;
+function salaryCandidates(){
+  if(location.hostname==='amrmahdey3-dotcom.github.io')return ['https://amrmahdey3-dotcom.github.io/apps/data/salary-ladder-v1.json'];
+  return ['data/salary-ladder-v1.json','../data/salary-ladder-v1.json','https://amrmahdey3-dotcom.github.io/apps/data/salary-ladder-v1.json'];
+}
+async function fetchSalary(){
+  var urls=salaryCandidates();
+  for(var i=0;i<urls.length;i++){try{var r=await fetch(urls[i]);if(r.ok)return await r.json();}catch(e){}}
+  throw new Error('salary data unavailable');
+}
+function fmtSal(n){
+  if(n==null)return '…';
+  if(typeof n!=='number'||Math.round(n)!==n)return String(n);
+  var sep=currentLang==='fr'?' ':(['it','es','de','tr'].indexOf(currentLang)>=0?'.':',');
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,sep);
+}
+function salTokens(){
+  if(!SALARY_RAW)return {};
+  var d=SALARY_RAW, eg=d.egyptLadder, bpo=d.egyptBpo, fr=bpo.frenchAccount, p=d.personalLadder;
+  var g=function(id){return d.gulf.find(function(x){return x.id===id;});};
+  var sa=g('sa'), qa=g('qa');
+  return {b0min:eg.bands[0].min,b0max:eg.bands[0].max,b1min:eg.bands[1].min,b1max:eg.bands[1].max,
+    b2min:eg.bands[2].min,b2max:eg.bands[2].max,b3min:eg.bands[3].min,b3max:eg.bands[3].max,
+    egMin:eg.minimumWagePrivateSector.amount,
+    bpoMax:bpo.upTo,bpoBase:bpo.breakdown.base,bpoKpi:bpo.breakdown.kpis,bpoBonus:bpo.breakdown.quarterlyBonusAmount,
+    frMin:fr.min,frMax:fr.max,
+    saMin:sa.range.min,saMax:sa.range.max,saEntryMin:sa.entryGuide.range.min,saEntryMax:sa.entryGuide.range.max,
+    qaMin:qa.range.min,qaMax:qa.range.max,qaAvg:qa.indeedAvg,qaLegal:qa.legalFloor.amount,
+    pY1min:p.bands[0].min,pY1max:p.bands[0].max,pY2min:p.bands[1].min,pY2max:p.bands[1].max,pY3min:p.bands[2].min};
+}
+function fillSal(str){
+  var tk=salTokens();
+  return String(str).replace(/\{(\w+)\}/g,function(m,k){return tk[k]==null?'—':fmtSal(tk[k]);});
+}
+function fillSalaryZone(){
+  if(typeof document==='undefined')return;
+  var banner=document.getElementById('salBanner');
+  if(banner){
+    if(SALARY_RAW){banner.style.display='none';banner.textContent='';}
+    else{banner.style.display='';banner.textContent=t(currentLang,SALARY_FAILED?'salUnavailable':'salLoading');}
+  }
+  var hero=document.getElementById('heroSalStat');
+  if(hero){var tk=salTokens();
+    hero.textContent=(tk.b0min==null?'—':Number(tk.b0min).toLocaleString('en-US'))+' – '+(tk.b3max==null?'—':Number(tk.b3max).toLocaleString('en-US'));}
+  document.querySelectorAll('#salary [data-i18n], #calc [data-i18n]').forEach(function(el){
+    var tpl=t(currentLang,el.getAttribute('data-i18n'));
+    if(tpl!=null)el.innerHTML=tpl;
+    if(!SALARY_RAW){el.style.visibility=(tpl!=null&&tpl.indexOf('{')>=0)?'hidden':'';return;}
+    el.style.visibility='';
+    var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);var nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(nd){if(nd.nodeValue.indexOf('{')>=0)nd.nodeValue=fillSal(nd.nodeValue);});
+  });
+}
 var SALARY_CURRENCY_KEY = {SAR:"sar", QAR:"qar", KWD:"kwd", BHD:"bhd"};
 function salaryLadderFromJson(d){
   try{
+    var rows = {};
+    d.egyptLadder.bands.forEach(function(b){ rows[b.expYears] = {min:b.min, max:b.max}; });
     var out = {
-      eg:  {currencyKey:"egp", rows:{0:{min:d.egyptLadder.startingPoints[0],max:d.egyptLadder.minimumWagePrivateSector.amount}, 1:{min:d.egyptLadder.minimumWagePrivateSector.amount,max:d.egyptLadder.climbsTo}, 2:{min:d.egyptLadder.with1to2YearsExperience.min,max:d.egyptLadder.with1to2YearsExperience.max}}},
-      bpo: {currencyKey:"egpNet", rows:{0:{min:d.egyptBpo.range.min,max:d.egyptBpo.range.max}, 1:{min:d.egyptBpo.range.min,max:d.egyptBpo.range.max}, 2:{min:d.egyptBpo.range.min,max:d.egyptBpo.range.max}}},
-      egfr:{currencyKey:"egpNet", upTo:{max:(d.egyptBpo.frenchAccount&&d.egyptBpo.frenchAccount.range&&d.egyptBpo.frenchAccount.range.max)||32000}}
+      eg:  {currencyKey:"egp", rows:rows},
+      bpo: {currencyKey:"egpNet", upTo:{max:d.egyptBpo.upTo}},
+      egfr:{currencyKey:"egpNet", range:{min:d.egyptBpo.frenchAccount.min, max:d.egyptBpo.frenchAccount.max}}
     };
     d.gulf.forEach(function(g){
       var cur = (g.currency||"").split(" ")[0];
-      out[g.id] = {currencyKey: SALARY_CURRENCY_KEY[cur] || cur,
-        range:{min:g.range.min, max:g.range.max}, indicative:true,
-        lowConfidence: (g.confidence === "LOW")};
+      var key = SALARY_CURRENCY_KEY[cur] || cur;
+      if(g.verified === false){ out[g.id] = {currencyKey:key, noFigure:true}; return; }
+      out[g.id] = {currencyKey:key, range:{min:g.range.min, max:g.range.max}, indicative:true};
     });
     return out;
   }catch(e){ return null; }
 }
 function loadSalaryLadder(){
-  if(typeof fetch === "undefined") return;
-  fetch("data/salary-ladder-v1.json").then(function(r){ return r.json(); }).then(function(d){
+  if(typeof fetch === "undefined"){ SALARY_FAILED = true; fillSalaryZone(); return; }
+  fetchSalary().then(function(d){
     var parsed = salaryLadderFromJson(d);
-    if(parsed) SALARY_LADDER = parsed;
-  }).catch(function(){ /* keep fallback — identical values */ });
+    if(parsed){ SALARY_RAW = d; SALARY_LADDER = parsed; }
+    else SALARY_FAILED = true;
+    fillSalaryZone();
+    var so=document.getElementById("salOut");
+    if(so&&so.innerHTML.trim())window.calcSalary();
+  }).catch(function(){ SALARY_FAILED = true; fillSalaryZone(); });
 }
 function getSalaryRange(country, years){
-  var y = years >= 2 ? 2 : (years === 1 ? 1 : 0);
+  var y = years >= 3 ? 3 : (years === 2 ? 2 : (years === 1 ? 1 : 0));
   var entry = SALARY_LADDER[country];
   if(!entry) return null;
+  if(entry.noFigure){
+    return {country:country, years:y, min:null, max:null,
+      currencyKey:entry.currencyKey, noFigure:true, indicative:false};
+  }
   if(entry.range != null){
     return {country:country, years:y, min:entry.range.min, max:entry.range.max,
-      currencyKey:entry.currencyKey, indicative:true, lowConfidence:!!entry.lowConfidence};
+      currencyKey:entry.currencyKey, indicative:!!entry.indicative};
   }
   if(entry.upTo != null){
     return {country:country, years:y, min:null, max:entry.upTo.max,
       currencyKey:entry.currencyKey, upTo:true, indicative:false};
   }
   var r = entry.rows[y];
+  if(!r) return null;
   return {country:country, years:y, min:r.min, max:r.max, currencyKey:entry.currencyKey, indicative:false};
 }
 function formatSalaryRange(range){
   if(!range) return "";
+  if(range.noFigure) return t(currentLang,"salNoFigure");
   var fmt = function(n){ return n.toLocaleString("en-US"); };
   if(range.upTo){
     return t(currentLang,"salUpTo") + " " + fmt(range.max) + " " + currName(range.currencyKey);
@@ -1763,17 +1833,19 @@ function formatSalaryRange(range){
   var from = t(currentLang,"salFrom"), to = t(currentLang,"salTo");
   var head = (from ? from + " " : "") + fmt(range.min) + " " + to + " " + fmt(range.max) + " " + currName(range.currencyKey);
   if(range.indicative){
-    return head + " " + t(currentLang,"salIndic") + (range.lowConfidence ? t(currentLang,"salLowConf") : "");
+    return head + " " + t(currentLang,"salIndic");
   }
   return head;
 }
 function salaryNote(range){
   if(!range) return "";
-  if(range.country === "egfr") return t(currentLang,"noteFr");
-  if(range.country === "bpo") return t(currentLang,"noteBpo");
-  if(range.indicative) return t(currentLang,"noteInd") + (range.lowConfidence ? t(currentLang,"noteIndLow") : "");
-  if(range.country === "eg" && range.years === 0) return t(currentLang,"noteEg0");
-  if(range.country === "eg" && range.years === 2) return t(currentLang,"noteEg2");
+  if(range.country === "egfr") return fillSal(t(currentLang,"noteFr"));
+  if(range.country === "bpo") return fillSal(t(currentLang,"noteBpo"));
+  if(range.noFigure) return t(currentLang,"noteInd");
+  if(range.indicative) return t(currentLang,"noteInd");
+  if(range.country === "eg" && range.years === 0) return fillSal(t(currentLang,"noteEg0"));
+  if(range.country === "eg" && range.years === 3) return fillSal(t(currentLang,"noteEg3"));
+  if(range.country === "eg" && range.years === 2) return fillSal(t(currentLang,"noteEg2"));
   if(range.country === "eg") return t(currentLang,"noteEg");
   return "";
 }
@@ -1823,12 +1895,14 @@ if(typeof document !== "undefined"){
   });
   try{ if(localStorage.getItem("jobsearch-theme") === "dark") setTheme(true); }catch(e){}
   loadSalaryLadder();
+document.addEventListener('DOMContentLoaded',function(){fillSalaryZone();});
 
   var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
 
   window.calcSalary = function(){
     var err = document.getElementById("salErr"), out = document.getElementById("salOut");
     err.innerHTML = ""; out.innerHTML = "";
+    if(!SALARY_LADDER){ err.innerHTML = '<div class="error">' + esc(t(currentLang, SALARY_FAILED ? "salUnavailable" : "salLoading")) + '</div>'; return; }
     var country = document.getElementById("salCountry").value;
     var years = parseInt(document.getElementById("salExp").value, 10);
     var range = getSalaryRange(country, years);
@@ -1836,7 +1910,7 @@ if(typeof document !== "undefined"){
     var countryName = document.getElementById("salCountry").options[document.getElementById("salCountry").selectedIndex].text;
     out.innerHTML =
       '<div class="row"><span>' + esc(t(currentLang,"outCountry")) + '</span><b>' + esc(countryName) + '</b></div>' +
-      '<div class="row"><span>' + esc(t(currentLang,"outExp")) + '</span><b>' + esc(range.years === 0 ? t(currentLang,"exp0s") : range.years === 1 ? t(currentLang,"exp1s") : t(currentLang,"exp2s")) + '</b></div>' +
+      '<div class="row"><span>' + esc(t(currentLang,"outExp")) + '</span><b>' + esc(range.years === 0 ? t(currentLang,"exp0s") : range.years === 1 ? t(currentLang,"exp1s") : range.years === 2 ? t(currentLang,"exp2s") : t(currentLang,"exp3s")) + '</b></div>' +
       '<div class="row"><span>' + esc(t(currentLang,"outSalary")) + '</span><b class="big">' + esc(formatSalaryRange(range)) + '</b></div>' +
       '<div class="note">' + esc(salaryNote(range)) + '</div>';
   };
@@ -1928,7 +2002,7 @@ if(typeof document !== "undefined"){
       return '<tr><td>' + esc(e.company) + '</td><td>' + esc(e.role) + '</td><td>' + esc(e.country) + '</td>' +
         '<td><span class="badge ' + esc(e.status) + '">' + esc(statusLabel(e.status)) + '</span></td>' +
         '<td dir="ltr">' + esc(e.date) + '</td>' +
-        '<td><button class="btn danger" type="button" style="padding:4px 10px;min-height:36px" onclick="deleteTrackerEntry(' + e.id + ')">' + esc(t(currentLang,"delBtn")) + '</button></td></tr>';
+        '<td><button class="btn danger" type="button" style="padding:8px 12px;min-height:44px" onclick="deleteTrackerEntry(' + e.id + ',this)">' + esc(t(currentLang,"delBtn")) + '</button></td></tr>';
     }).join("");
   };
   window.addTrackerEntry = function(){
@@ -1944,13 +2018,13 @@ if(typeof document !== "undefined"){
     trackerList = res.list; saveTracker(); renderTracker();
     document.getElementById("trCompany").value = ""; document.getElementById("trRole").value = "";
   };
-  window.deleteTrackerEntry = function(id){
-    if(!confirm(t(currentLang,"delConfirm"))) return;
+  window.deleteTrackerEntry = function(id,btn){
+    if(!amrArm(btn,t(currentLang,"delConfirm")+" "+t(currentLang,"armAgain"))) return;
     trackerList = removeApplication(trackerList, id); saveTracker(); renderTracker();
   };
-  window.clearTracker = function(){
+  window.clearTracker = function(btn){
     if(!trackerList.length) return;
-    if(!confirm(t(currentLang,"clearConfirm"))) return;
+    if(!amrArm(btn,t(currentLang,"clearConfirm")+" "+t(currentLang,"armAgain"))) return;
     trackerList = []; saveTracker(); renderTracker();
   };
   renderTracker();
@@ -2400,7 +2474,7 @@ setH();window.addEventListener('resize',setH);window.addEventListener('load',set
 new MutationObserver(setH).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','data-theme']});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setH);})();
 </script>
-<div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:14px;line-height:1.7">
+<div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:1rem;line-height:1.7">
 <p dir="rtl" lang="ar" style="margin:0 0 6px">الخصوصية بالدقة: عدّاد زيارات مجهول واحد يُسجَّل مرة واحدة في اليوم لكل جهاز في Firebase — مجموع زيارات ونطاق زمني من منطقة جهازك — بلا اسم ولا بريد ولا رقم جهاز. لا كوكيز ولا نماذج ولا حسابات. وكل أداة هنا تحسب في متصفحك.</p>
 <p dir="ltr" lang="en" style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No cookies, no forms, no accounts. Every tool here calculates in your browser.</p>
 <p dir="rtl" lang="ar" style="margin:0 0 6px">بلا إنترنت: لا يعمل. يحتاج اتصالًا عند كل فتح.</p>
@@ -2411,7 +2485,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setH);})();
 <style>/* Unified header: scroll-row edge fade + arrow (2026-12-04). */
 .amr-xwrap{position:relative;display:block;min-width:0}
 .amr-xfade{mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
-.amr-xarrow{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;pointer-events:none;background:color-mix(in srgb,currentColor 14%,transparent);z-index:3}
+.amr-xarrow{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:1rem;line-height:1;pointer-events:none;background:color-mix(in srgb,currentColor 14%,transparent);z-index:3}
 </style>
 <script>/* Unified header: mark scrollable rows with fade + arrow (2026-12-04). */
 (function(){function arrow(w,s){var a=w.querySelector('.amr-xarrow');if(!a){a=document.createElement('span');a.className='amr-xarrow';a.setAttribute('aria-hidden','true');w.appendChild(a);}var rtl=document.documentElement.dir==='rtl',max=s.scrollWidth-s.clientWidth,atEnd=rtl?s.scrollLeft<=-max+2:s.scrollLeft>=max-2;a.textContent=rtl?'‹':'›';a.style.display=(max>4&&!atEnd)?'grid':'none';}
@@ -2419,37 +2493,23 @@ function scan(){document.querySelectorAll('*').forEach(function(el){if(el.datase
 scan();addEventListener('resize',scan);setTimeout(scan,600);setTimeout(scan,1800);var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,400)}).observe(document.body,{childList:true,subtree:true});})();
 </script>
 <script>
-(function(){var D=document,mo,seen,T,last,lt,arm,until,W=window,nc=W.confirm;
+(function(){var D=document,mo,seen,T,last,lt,W=window;
 function ar(){return [W.currentLang,W.cvbLang,W.LANG].indexOf('ar')>-1}
 function vis(e){return e.offsetParent&&e.getClientRects().length}
 function ok(e){var r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}
 function off(){var y=0,e,n=0;while(n++<5&&(e=D.elementFromPoint(innerWidth/2,y+1))){for(;e&&e!=D.body;e=e.parentElement){var p=getComputedStyle(e).position;if(p=='fixed'||p=='sticky')break}if(!e||e==D.body)break;y=e.getBoundingClientRect().bottom}return y+12}
 function go(e,b){var r=e.getBoundingClientRect(),o=off(),t=r.top+W.scrollY-o;if(b=='center')t-=(innerHeight-o-r.height)/2;W.scrollTo({top:Math.max(0,t),behavior:'smooth'})}
 function msg(f,t,c,pos){var d=D.createElement('div');d.className=c||'ferr';d.setAttribute('role','alert');
-d.style.cssText='color:var(--bad,#c0392b);font-size:.85rem;margin-top:4px';d.textContent=t;f.insertAdjacentElement(pos||'afterend',d);return d}
+d.style.cssText='color:var(--bad,#c0392b);font-size:1rem;margin-top:4px';d.textContent=t;f.insertAdjacentElement(pos||'afterend',d);return d}
 function toast(t){var m=D.createElement('div');m.className='fmsg';m.setAttribute('role','status');
 m.style.cssText='position:fixed;left:12px;right:12px;bottom:70px;z-index:9999;background:#10233F;color:#fff;padding:12px;border-radius:10px;text-align:center';
 m.textContent=t;D.body.appendChild(m);setTimeout(function(){m.remove()},3000)}
-W.alert=function(t){var b=last&&D.contains(last)?last:0,p=b&&b.closest('.wordrow,.card,section'),r=p&&p.querySelector('.pron'),
+/* In-page message + double-press helpers (no native dialogs):
+   amrAlert shows a message by the pressed control, scrolled into
+   view; amrArm is the double-press guard for delete/clear/reset. */
+W.amrAlert=function(t,btn){var b=btn&&D.contains(btn)?btn:(last&&D.contains(last)?last:0),p=b&&b.closest('.wordrow,.card,section'),r=p&&p.querySelector('.pron'),
 m=b?msg(b,String(t)+(r?' '+r.textContent:''),'fmsg'):0;m?(ok(m)||go(m,'center'),setTimeout(function(){m.remove()},8000)):toast(t)};
-W.confirm=function(t){var b=last;if(!b||Date.now()-lt>1000)return nc(t);
-if(b.dataset&&b.dataset.fok){delete b.dataset.fok;return true}
-if(/مسح|تصفير|حذف|clear|reset|delete/i.test(t)){if(arm===b&&Date.now()<until){arm=0;return true}
-arm=b;until=Date.now()+8000;W.alert(t+(ar()?' — اضغط مرة أخرى للتأكيد.':' Press again to confirm.'));return false}
-var d=D.createElement('div');d.className='fmsg';d.setAttribute('role','alertdialog');
-d.style.cssText='margin-top:8px;padding:10px;border:1px solid var(--border,#ccc);border-radius:10px;background:var(--card,#fff)';
-var s=D.createElement('div');s.textContent=t;d.appendChild(s);
-var row=D.createElement('div');row.style.cssText='display:flex;gap:8px;margin-top:8px';
-var ok=D.createElement('button');ok.type='button';ok.className='btn';ok.style.flex='1';ok.textContent=ar()?'تأكيد':'Confirm';
-var no=D.createElement('button');no.type='button';no.className='btn secondary';no.style.flex='1';no.textContent=ar()?'إلغاء':'Cancel';
-ok.onclick=function(){b.dataset.fok='1';d.remove();b.click()};
-no.onclick=function(){d.remove()};
-row.appendChild(ok);row.appendChild(no);d.appendChild(row);
-b.insertAdjacentElement('afterend',d);
-var r=d.getBoundingClientRect();
-if(r.bottom>innerHeight||r.top<off()){W.scrollBy({top:r.bottom-innerHeight+16,behavior:'smooth'})}
-setTimeout(function(){var r2=d.getBoundingClientRect();if(r2.bottom>innerHeight)W.scrollBy(0,r2.bottom-innerHeight+16);ok.focus({preventScroll:true})},450);
-return false};
+W.amrArm=function(btn,t){var now=Date.now();if(btn.dataset&&btn.dataset.arm&&now-+btn.dataset.arm<8000){delete btn.dataset.arm;return true}if(btn.dataset)btn.dataset.arm=now;W.amrAlert(t,btn);return false};
 if(W.cvbExportDocx&&innerWidth<=641&&D.getElementById('cvPreview')){var x=D.createElement('div');x.className='fmsg';
 x.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9998;display:flex;gap:8px;padding:8px 10px;background:#10233F';
 [['cvbExportDocx','Word (.docx)','Word (.docx)'],['cvbPrint','PDF / طباعة','Print / PDF']].forEach(function(a){var k=D.createElement('button');
@@ -2461,7 +2521,7 @@ D.querySelectorAll('.ferr,.fmsg:not([style*=fixed])').forEach(function(x){x.remo
 D.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
 var rw=(b.getAttribute('onclick')||'').indexOf('cvbRewriteBullet')>-1&&b.closest('.exp-row').querySelector('.cb-exp-desc');
 if(rw&&!rw.value.trim()){ev.stopPropagation();rw.setAttribute('aria-invalid','true');msg(rw,ar()?'اكتب وصف الخبرة أولًا ثم اضغط الزر.':'Write the job description first, then press the button.');go(rw,'center');rw.focus({preventScroll:true});return}
-mo=new MutationObserver(function(m){m.forEach(function(r){var e=r.target.nodeType==1?r.target:r.target.parentElement;e&&!b.contains(e)&&seen.indexOf(e)<0&&seen.push(e)})});
+mo=new MutationObserver(function(m){m.forEach(function(r){var e=r.target.nodeType==1?r.target:r.target.parentElement;e&&!b.contains(e)&&!e.closest('.amr-stats,.amr-stats-section,#statsSection,#statsSec,[data-amr-stats]')&&seen.indexOf(e)<0&&seen.push(e)})});
 mo.observe(D.body,{subtree:1,childList:1,characterData:1,attributes:1,attributeFilter:['style','class','hidden']});
 T=setTimeout(function(){mo.disconnect();
 var pd=D.querySelector('[role=alertdialog]');if(pd){var pr=pd.getBoundingClientRect();if(pr.bottom>innerHeight||pr.top<off())W.scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});return}
