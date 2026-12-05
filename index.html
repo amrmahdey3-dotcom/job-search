@@ -32,6 +32,7 @@ html[data-theme="dark"]{
   --gold-text:#FFD666; --gold-soft:#2A2410; --good-bg:#0E3B2C; --bad-bg:#3B1414;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:var(--fs-body)}
 a{color:var(--brand);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -105,13 +106,13 @@ footer a{color:var(--gold)}
 
 /* Shared cross-links nav/footer — copied from ~/workspace/websites/shared/nav-v1.html v1 (2026-11-30). */
 .amui-xnav{background:linear-gradient(135deg,var(--navy-900,#10233F),var(--navy-950,#0A1B33));color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,214,102,.35)}
-.amui-xnav-row{display:flex;align-items:center;gap:2px;max-width:1080px;margin:0 auto;padding:6px 12px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.amui-xnav-row{display:flex;align-items:center;gap:2px;max-width:1080px;margin:0 auto;padding:6px 12px;padding-inline-end:36px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .amui-xnav-row::-webkit-scrollbar{display:none}
 .amui-xnav-brand{font-weight:800;font-size:1rem;color:#fff;text-decoration:none;padding:6px 10px;flex:none}
 .amui-xnav-brand span{color:var(--gold,#FFD666)}
 .amui-xnav-row a.amui-xlink{color:var(--gold,#FFD666);text-decoration:none;padding:6px 9px;border-radius:8px;font-size:1rem;flex:none}
 .amui-xnav-row a.amui-xlink:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
-.amui-xnav-row a.amui-xlink[aria-current="page"]{background:rgba(255,214,102,.18);color:#fff;font-weight:700}
+.amui-xnav-row a.amui-xlink[aria-current="page"]{background:#FFD666;color:#0B1424;font-weight:700}
 .amui-xnav-sep{color:rgba(255,255,255,.35);flex:none;padding:0 2px}
 .amui-xfoot{background:linear-gradient(135deg,var(--navy-900,#10233F),var(--navy-950,#0A1B33));color:#CFE0F2;margin-top:32px}
 .amui-xfoot-inner{max-width:1080px;margin:0 auto;padding:20px 16px 24px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
@@ -159,7 +160,7 @@ pre,code,kbd,samp,.mono{font-size:var(--fs-code)}
 /* D.0 Safe-area insets are PHYSICAL screen edges: in RTL the
    inline-start edge is the physical right edge, so it must take
    the right inset (and vice versa). LTR keeps the v6 values. */
-[dir="rtl"] main{padding-inline-start:max(16px,env(safe-area-inset-right,0px));padding-inline-end:max(16px,env(safe-area-inset-left,0px))}
+[dir="rtl"] main{padding-inline-start:max(0px,env(safe-area-inset-right,0px));padding-inline-end:max(0px,env(safe-area-inset-left,0px))}
 
 /* D.1 Directional icons flip; symmetric icons never do. Mark an
    icon directional in markup: class="ic ic--dir", class="flip-rtl",
@@ -172,7 +173,7 @@ pre,code,kbd,samp,.mono{font-size:var(--fs-code)}
 /* D.2 Nav / tab fade edges mirror in RTL. (NetTools, Hub and HR
    already carry this per-app; the shared rule covers the portal
    and CV Builder navs too.) */
-[dir="rtl"] nav,[dir="rtl"] .tabs,[dir="rtl"] .tab-nav,[dir="rtl"] .nav-scroll{-webkit-mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+[dir="rtl"] .tabs,[dir="rtl"] .tab-nav,[dir="rtl"] .nav-scroll{-webkit-mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 
 /* D.3 Tables: cell text follows the reading direction. This beats
    per-app `th,td{text-align:left}` on specificity, and the injected
@@ -2485,6 +2486,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setH);})();
 <style>/* Unified header: scroll-row edge fade + arrow (2026-12-04). */
 .amr-xwrap{position:relative;display:block;min-width:0}
 .amr-xfade{mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+.amr-xfade:not(.amui-xnav-row){padding-inline:22px}
 .amr-xarrow{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:1rem;line-height:1;pointer-events:none;background:color-mix(in srgb,currentColor 14%,transparent);z-index:3}
 </style>
 <script>/* Unified header: mark scrollable rows with fade + arrow (2026-12-04). */
