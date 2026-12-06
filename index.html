@@ -38,11 +38,11 @@ a{color:var(--brand);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 header{background:linear-gradient(135deg,var(--navy-900),var(--navy-950));color:#fff;position:sticky;top:0;z-index:10} /* top:0 again — the shared xnav is static now (2026-11-30 fix), so nothing sits above the header */
-.topbar{display:flex;align-items:center;gap:8px;padding:10px 0;flex-wrap:nowrap}
+.topbar{display:flex;align-items:center;gap:8px;padding:10px 0;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:var(--fs-lead);color:#fff;white-space:nowrap;flex-shrink:0}
 .brand-mark{width:48px;height:48px;border-radius:50%;flex:none}
 .brand span{color:var(--gold)}
-nav{display:flex;gap:2px;flex-wrap:nowrap;margin-inline-start:auto;min-width:0}
+nav{display:flex;gap:2px;flex-wrap:wrap;flex-basis:100%;order:4;min-width:0}.lang-wrap{margin-inline-start:auto}
 nav a{color:#CFE0F2;padding:6px 7px;border-radius:8px;font-size:1rem;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 
 nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
@@ -76,6 +76,16 @@ table{width:100%;border-collapse:collapse;font-size:1rem}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start}
 th{background:var(--surface-2)}
 .table-wrap{overflow-x:auto}
+/* Tracker table on small screens: rows stack as labelled cards (no sideways scroll). */
+@media(max-width:560px){
+#tracker .table-wrap{overflow-x:visible}
+#tracker table,#tracker tbody,#tracker tr,#tracker td{display:block}
+#tracker thead{display:none}
+#tracker tr{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-bottom:10px}
+#tracker td{border:0;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;overflow-wrap:anywhere}
+#tracker td::before{content:attr(data-label);font-weight:700;color:var(--muted);flex:none}
+#tracker td:last-child::before{content:""}
+}
 input,select{width:100%;padding:10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem;text-align:start}
 label{font-weight:700;display:block;margin-bottom:4px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
@@ -216,43 +226,11 @@ pre,code,kbd,samp,.mono{font-size:var(--fs-code)}
 /* AMUI:END */
 /* AMUI:END */
 
-/* Amr Stats — anonymous visit counter dashboard */
-.amr-stats-section{padding:28px 0}
-.amr-stats{background:var(--surface,#FFFFFF);border:1px solid var(--line,#DBE2EA);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(10,27,51,.06)}
-.amr-stats-title{font-size:var(--fs-h3);margin-bottom:14px;color:var(--ink,#17222E)}
-.amr-stats-title::after{content:"";display:block;width:56px;height:3px;background:var(--gold,#FFD666);border-radius:2px;margin-top:6px}
-.amr-stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px;margin-bottom:14px}
-.amr-stats-card{background:var(--surface-2,#F5F8FB);border:1px solid var(--line,#DBE2EA);border-radius:12px;padding:14px;text-align:center}
-.amr-stats-num{font-size:var(--fs-h2);font-weight:800;color:var(--brand,#1F4E8C);line-height:1.2}
-.amr-stats-lbl{font-size:1rem;color:var(--muted,#5B6B7C);margin-top:2px}
-.amr-stats h4{font-size:1rem;margin:14px 0 6px;color:var(--ink,#17222E)}
-.amr-stats-regions{list-style:none}
-.amr-stats-regions li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:1rem}
-.amr-stats-regions li:last-child{border-bottom:0}
-.amr-stats-regions b{color:var(--brand,#1F4E8C);white-space:nowrap}
-.amr-stats-note{font-size:1rem;color:var(--muted,#5B6B7C);margin:10px 0}
-.amr-stats-age{font-size:1rem;color:var(--muted,#5B6B7C);background:var(--gold-soft,#FEF3C7);border:1px solid var(--line,#DBE2EA);border-radius:10px;padding:10px 12px;margin-top:12px}
-.amr-stats-refresh{border:1px solid var(--gold-500,#E9B949);background:var(--gold,#FFD666);color:#1A1405;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:1rem;min-height:44px;font-family:inherit;font-weight:700;margin-top:6px}
-.amr-stats-refresh:hover{filter:brightness(.97)}
-.amr-stats-empty{color:var(--muted,#5B6B7C);font-size:1rem}
-.amr-stats-cloud{margin-top:6px}
-html[data-theme="dark"] .amr-stats{box-shadow:0 2px 12px rgba(0,0,0,.35)}
-html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
-/* Amr Stats v2 — mockup layout: chart, region bars, age bars */
-.amr-stats-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:10px 4px 0;border-bottom:1px solid var(--line,#DBE2EA)}
-.amr-stats-chart-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
-.amr-stats-chart-val{font-size:1rem;font-weight:700;overflow-wrap:anywhere;text-align:center;color:var(--brand,#1F4E8C)}
-.amr-stats-chart-bar{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,var(--gold,#FFD666),var(--gold-500,#E9B949));border-radius:6px 6px 0 0}
-.amr-stats-chart-lbl{font-size:1rem;overflow-wrap:anywhere;text-align:center;color:var(--muted,#5B6B7C)}
-.amr-stats-bars,.amr-stats-agebars{list-style:none;margin:0;padding:0}
-.amr-stats-bars li,.amr-stats-agebars li{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:1rem}
-.amr-stats-bars li:last-child,.amr-stats-agebars li:last-child{border-bottom:0}
-.amr-stats-bars b,.amr-stats-agebars b{color:var(--brand,#1F4E8C);white-space:nowrap}
-.amr-stats-bar-lbl{flex:0 1 110px;min-width:0;overflow-wrap:anywhere;font-size:1rem}
-.amr-stats-bar-track{flex:1;min-width:0;height:10px;background:var(--surface-2,#F5F8FB);border:1px solid var(--line,#DBE2EA);border-radius:6px;overflow:hidden}
-.amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--brand,#1F4E8C),var(--gold-500,#E9B949))}
-.amr-stats-daysline{font-size:1rem;color:var(--muted,#5B6B7C);margin:0 0 10px}
-.amr-stats-sub{font-size:1rem;color:var(--muted,#5B6B7C);font-weight:400}
+/* Amr Stats — anonymous visit counter; public face is one quiet line. */
+.amr-stats-section{display:none;padding:6px 0 20px}
+.amr-stats-line{margin:0;text-align:center;font-size:var(--fs-body,1rem);color:var(--muted,#5B6B7C)}
+.amr-stats-line b{color:var(--brand,#1F4E8C)}
+html[data-theme="dark"] .amr-stats-line b{color:#8FBBFF}
 
 /* Language menu (portal pattern, round 22) — 7 languages, shared key amr-lang-v1. */
 .lang-wrap{position:relative;flex:none}
@@ -285,7 +263,6 @@ th{position:relative}
 html[data-theme="dark"]{--surface:#1C2E4D;--surface-2:#243A5E;--muted:#A3B3C7;--line:#52749E;--line-strong:#5B7FA8;--brand:#2563EB;--good:#2FBF8F;--bad:#F26D5B}
 /* brand-as-text in dark (brand token now tuned for white text on it) */
 html[data-theme="dark"] main a{color:#8FBBFF}
-html[data-theme="dark"] .amr-stats-num,html[data-theme="dark"] .amr-stats-chart-val,html[data-theme="dark"] .amr-stats b{color:#8FBBFF}
 html[data-theme="dark"] .result .big,html[data-theme="dark"] .result .row.big b,html[data-theme="dark"] .slider-val,html[data-theme="dark"] .badge.applied,html[data-theme="dark"] .count-chip b{color:#8FBBFF}
 html[data-theme="dark"] .lang-menu [role="menuitemradio"] .lang-check{color:#FFD666}
 /* placeholders (were UA default #757575 = 3.46:1 in dark) */
@@ -347,6 +324,7 @@ main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,foote
 .amr-lang-btn svg{width:18px;height:18px;flex:none}
 .amr-lang-btn .amr-lang-caret{width:12px;height:12px}
 .amr-lang-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(min-width:900px){header .brand-mark{width:64px;height:64px}}
 </style>
 </head>
 <body>
@@ -424,7 +402,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
 
 <section id="qiwa">
   <div class="wrap">
-    <h2 data-i18n="qTitle">🇸🇦 Qiwa (قوى) — know it before you work in Saudi Arabia</h2>
+    <h2 data-i18n="qTitle">🇸🇦 Qiwa (قوى) — working in Saudi Arabia</h2>
     <p class="lead" data-i18n="qLead">Qiwa is not a job site. You will not find ads there or apply for jobs there. Qiwa (qiwa.sa) is the official platform of the Saudi Ministry of Human Resources and Social Development — the place where your contract and work permit live after you get hired.</p>
     <div class="card">
       <h3 data-i18n="qH3">What happens there after you are accepted for a Saudi job?</h3>
@@ -518,7 +496,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
 
 <section id="tracker">
   <div class="wrap">
-    <h2 data-i18n="trTitle">📋 Application tracker — record every job you applied for</h2>
+    <h2 data-i18n="trTitle">📋 Application tracker — log every application</h2>
     <p class="lead" data-i18n="trLead">Record the company, job, country and status, and change the status when they reply. Your data is saved in your browser only (localStorage) — nothing is sent to any server.</p>
     <div class="card">
       <div class="form-grid">
@@ -571,7 +549,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
 
 <section id="interview">
   <div class="wrap">
-    <h2 data-i18n="iTitle">🎤 Interview questions — 17 questions with model answers</h2>
+    <h2 data-i18n="iTitle">🎤 Interview questions — 17 model answers</h2>
     <p class="lead" data-i18n="iLead">Click any question to show the short model answer. Learn the idea and say it in your own words — don't memorise it word for word.</p>
     <details><summary data-i18n="iq1">1 — Introduce yourself? (Tell me about yourself)</summary><p data-i18n="ia1">«I'm a Management Information Systems graduate, interested in IT support and networking. I studied networking basics, Windows and dealing with users. I'm looking for a practical start where I can apply what I learned and grow.» — keep it to 30–60 seconds, and link every sentence to the job.</p></details>
     <details><summary data-i18n="iq2">2 — What is an IP address, and what is a subnet mask?</summary><p data-i18n="ia2">An IP address is a logical address that identifies a device on the network, such as 192.168.1.10. The subnet mask defines which part of the address is the network and which part is for hosts, such as /24 meaning the first 24 bits are the network. Example: /26 gives 62 usable hosts.</p></details>
@@ -601,10 +579,10 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     <div class="grid cols-3">
       <div class="card"><h3>Wuzzuf</h3><p data-i18n="w1b">An Egyptian platform — search for IT Support, Help Desk and Data Entry, and turn on alerts for similar jobs. Prepare your CV in English before applying.</p></div>
       <div class="card"><h3>Bayt</h3><p data-i18n="w2b">A Gulf and Egyptian platform — strong for jobs in Saudi Arabia, Kuwait, Bahrain and Qatar. Complete your profile fully, and apply with Easy Apply wherever it exists.</p></div>
-      <div class="card"><h3>LinkedIn</h3><p data-i18n="w3b">A professional network and job platform — follow target companies, turn on job alerts (up to 20 alerts), and make sure your profile uses the same title and dates as your CV. Watch the apply button: "Easy Apply" means applying inside LinkedIn itself, and "Apply" means you are redirected to the company's site. <b>You do not need a verified account to apply — identity verification on LinkedIn is completely optional</b>, just an extra trust signal.</p></div>
+      <div class="card"><h3>LinkedIn</h3><p data-i18n="w3b">A professional network and job platform — follow target companies, turn on job alerts, and make sure your profile uses the same title and dates as your CV. Watch the apply button: "Easy Apply" means applying inside LinkedIn itself, and "Apply" means you are redirected to the company's site. <b>You do not need a verified account to apply — identity verification on LinkedIn is completely optional</b>, just an extra trust signal.</p></div>
       <div class="card"><h3>GulfTalent</h3><p data-i18n="w4b">A Gulf job platform — search for IT support in Saudi Arabia, Qatar, Bahrain and Kuwait, and read each ad's requirements (nationality, residence, experience) before applying. <b>Note: GulfTalent is stronger for experienced professionals and mid-to-senior roles — as a fresh graduate, try it alongside Bayt and NaukriGulf, and don't rely on it alone.</b></p></div>
       <div class="card"><h3>Tanqeeb</h3><p data-i18n="w5b">A search engine that gathers ads from multiple sources (LinkedIn, Bayt, NaukriGulf, GulfTalent and others) in one search — a separate site per country. Use it for discovery: search by title, pick the country first, then apply on the original ad or directly with a Tanqeeb CV where possible. Note: Tanqeeb itself says it is not responsible for the accuracy of every ad — read the original ad in full before applying.</p></div>
-      <div class="card"><h3>NaukriGulf</h3><p data-i18n="w6b">A Gulf-only job portal since 2006 — UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. It has more than 65,000 active jobs, and one-click applying from the app. Suitable for fresh graduates as well as experienced candidates — search by title, city and experience, and turn on alerts.</p></div>
+      <div class="card"><h3>NaukriGulf</h3><p data-i18n="w6b">A Gulf-only job portal since 2006 — UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. It lists active jobs across the Gulf, with one-click applying from the app. Suitable for fresh graduates as well as experienced candidates — search by title, city and experience, and turn on alerts.</p></div>
       <div class="card"><h3 data-i18n="w7t">Forasna (فرصنا)</h3><p data-i18n="w7b">An Arabic-first Egyptian platform, from the same company as Wuzzuf, for entry-level and service and labour jobs — call centres, retail, factories, security. If your goal is a first job quickly in Egypt, or a job that doesn't require strong English, start here alongside Wuzzuf.</p></div>
       <div class="card"><h3 data-i18n="w8t">Company career pages</h3><p data-i18n="w8b">Go to each target company's website and look for the Careers / jobs page. Many large companies post their jobs on their own site before any other platform.</p></div>
     </div>
@@ -613,7 +591,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
       <h3 data-i18n="wLinkedTitle">How to search LinkedIn smartly</h3>
       <ol style="padding-inline-start:20px">
         <li data-i18n="wl1"><b>Search with filters, not just keywords:</b> after typing the title, set the "Date posted: past 24 hours" filter, "Experience level: Entry level" and "Fewer than 10 applicants" — that's how you find fresh, less crowded ads.</li>
-        <li data-i18n="wl2"><b>Turn the alert on once:</b> set up your ideal search, then turn on job alerts so new jobs reach you daily or weekly — don't search manually every day. You can create up to 20 alerts.</li>
+        <li data-i18n="wl2"><b>Turn the alert on once:</b> set up your ideal search, then turn on job alerts so new jobs reach you daily or weekly — don't search manually every day.</li>
         <li data-i18n="wl3"><b>Understand the apply button before clicking:</b> "Easy Apply" = applying inside LinkedIn with your profile (fast but generic); "Apply" = redirect to the company's site (longer but stronger — you attach your CV and tailored cover letter). For roles you really target, choose "Apply" on the company's site.</li>
         <li data-i18n="wl4"><b>You cannot undo after submitting via LinkedIn:</b> review your CV and answers before clicking — no editing or withdrawing after submission.</li>
       </ol>
@@ -691,7 +669,7 @@ cTitle:"🎯 Target countries — in order",cLead:"Apply in this order: the Gulf
 c1t:"Saudi Arabia",c1b:"Top priority. The largest Gulf market for IT support jobs.",c2t:"Kuwait",c2b:"Second priority in the Gulf.",c3t:"Bahrain",c3b:"Third priority in the Gulf.",c4t:"Qatar",c4b:"Fourth priority in the Gulf.",c5t:"Menoufia",c5b:"Inside Egypt: start with your own governorate before Cairo.",c6t:"Cairo / Giza",c6b:"Inside Egypt: the most job ads — and the toughest competition.",
 tagGulf:"Gulf",tagEgypt:"Egypt",
 cNote:"💡 Tip: apply to as many genuinely suitable jobs as you can, and record every application in the tracker below — so you know where you applied, who replied, and who hasn't replied yet.",
-qTitle:"🇸🇦 Qiwa (قوى) — know it before you work in Saudi Arabia",
+qTitle:"🇸🇦 Qiwa (قوى) — working in Saudi Arabia",
 qLead:"Qiwa is not a job site. You will not find ads there or apply for jobs there. Qiwa (qiwa.sa) is the official platform of the Saudi Ministry of Human Resources and Social Development — the place where your contract and work permit live after you get hired.",
 qH3:"What happens there after you are accepted for a Saudi job?",
 q1:"<b>Your employer documents your contract on Qiwa</b> — they enter the contract details (salary, job title, duration, leave) and send it to you electronically.",
@@ -716,7 +694,7 @@ calcCountryLbl:"Country / track",optEg:"Egypt — IT Support",optBpo:"Egypt — 
 calcExpLbl:"Years of experience",exp0:"0 — fresh graduate / no experience",exp1:"1 year",exp2:"2 years",exp3:"3 years or more",
 calcBtn:"Calculate expected salary",
 calcNote:"The rule from the ladder: Egypt with no experience {b0min}–{b0max} EGP · 1 year {b1min}–{b1max} EGP · 2 years {b2min}–{b2max} EGP · 3 years or more {b3min}–{b3max} EGP (above {b3max}: large companies only). Legal minimum {egMin} EGP from 1 January 2027 (National Wages Council, 15 Nov 2026). BPO English: up to {bpoMax} EGP net incl. KPIs (Teleperformance ads, Nov 2026). French account: {frMin}–{frMax} EGP net incl. KPIs (TanQeeb ad, 21 Nov 2026). Gulf: Saudi Arabia {saMin}–{saMax} SAR total (Riyadh ad, Nov 2026); Qatar {qaMin}–{qaMax} QAR (naukrigulf, Dec 2026); Kuwait and Bahrain have no verified dated figure — check current job ads. Gulf ranges do not vary by years of experience here.",salLoading:"Loading salary data",salUnavailable:"Salary data is currently unavailable — please check your connection and reload.",
-trTitle:"📋 Application tracker — record every job you applied for",
+trTitle:"📋 Application tracker — log every application",
 trLead:"Record the company, job, country and status, and change the status when they reply. Your data is saved in your browser only (localStorage) — nothing is sent to any server.",
 trCompanyLbl:"Company *",trCompanyPh:"Company name",trRoleLbl:"Job *",trCountryLbl:"Country",trStatusLbl:"Status",
 ctryOther:"Egypt — other",
@@ -724,7 +702,7 @@ stApplied:"Applied",stInterview:"Interview",stOffer:"Offer",stRejected:"Rejected
 trAddBtn:"Add application",trClearBtn:"Clear all applications",trFilterLbl:"Filter by status",filterAll:"All",
 thCompany:"Company",thRole:"Job",thCountry:"Country",thStatus:"Status",thDate:"Date",thActions:"Actions",
 trEmpty:"You haven't recorded any application yet — add the first job you applied for from the form above.",
-iTitle:"🎤 Interview questions — 17 questions with model answers",
+iTitle:"🎤 Interview questions — 17 model answers",
 iLead:"Click any question to show the short model answer. Learn the idea and say it in your own words — don't memorise it word for word.",
 iq1:"1 — Introduce yourself? (Tell me about yourself)",
 ia1:"«I'm a Management Information Systems graduate, interested in IT support and networking. I studied networking basics, Windows and dealing with users. I'm looking for a practical start where I can apply what I learned and grow.» — keep it to 30–60 seconds, and link every sentence to the job.",
@@ -765,17 +743,17 @@ wTitle:"🔍 Where to look for jobs — general guidance",
 wLead:"These platforms are the usual places to search — there are no job ads here, no invented salaries, and no fake job posts. Search each platform yourself, and read the full ad before applying.",
 w1b:"An Egyptian platform — search for IT Support, Help Desk and Data Entry, and turn on alerts for similar jobs. Prepare your CV in English before applying.",
 w2b:"A Gulf and Egyptian platform — strong for jobs in Saudi Arabia, Kuwait, Bahrain and Qatar. Complete your profile fully, and apply with Easy Apply wherever it exists.",
-w3b:"A professional network and job platform — follow target companies, turn on job alerts (up to 20 alerts), and make sure your profile uses the same title and dates as your CV. Watch the apply button: \"Easy Apply\" means applying inside LinkedIn itself, and \"Apply\" means you are redirected to the company's site. <b>You do not need a verified account to apply — identity verification on LinkedIn is completely optional</b>, just an extra trust signal.",
+w3b:"A professional network and job platform — follow target companies, turn on job alerts, and make sure your profile uses the same title and dates as your CV. Watch the apply button: \"Easy Apply\" means applying inside LinkedIn itself, and \"Apply\" means you are redirected to the company's site. <b>You do not need a verified account to apply — identity verification on LinkedIn is completely optional</b>, just an extra trust signal.",
 w4b:"A Gulf job platform — search for IT support in Saudi Arabia, Qatar, Bahrain and Kuwait, and read each ad's requirements (nationality, residence, experience) before applying. <b>Note: GulfTalent is stronger for experienced professionals and mid-to-senior roles — as a fresh graduate, try it alongside Bayt and NaukriGulf, and don't rely on it alone.</b>",
 w5b:"A search engine that gathers ads from multiple sources (LinkedIn, Bayt, NaukriGulf, GulfTalent and others) in one search — a separate site per country. Use it for discovery: search by title, pick the country first, then apply on the original ad or directly with a Tanqeeb CV where possible. Note: Tanqeeb itself says it is not responsible for the accuracy of every ad — read the original ad in full before applying.",
-w6b:"A Gulf-only job portal since 2006 — UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. It has more than 65,000 active jobs, and one-click applying from the app. Suitable for fresh graduates as well as experienced candidates — search by title, city and experience, and turn on alerts.",
+w6b:"A Gulf-only job portal since 2006 — UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. It lists active jobs across the Gulf, with one-click applying from the app. Suitable for fresh graduates as well as experienced candidates — search by title, city and experience, and turn on alerts.",
 w7t:"Forasna (فرصنا)",
 w7b:"An Arabic-first Egyptian platform, from the same company as Wuzzuf, for entry-level and service and labour jobs — call centres, retail, factories, security. If your goal is a first job quickly in Egypt, or a job that doesn't require strong English, start here alongside Wuzzuf.",
 w8t:"Company career pages",
 w8b:"Go to each target company's website and look for the Careers / jobs page. Many large companies post their jobs on their own site before any other platform.",
 wLinkedTitle:"How to search LinkedIn smartly",
 wl1:"<b>Search with filters, not just keywords:</b> after typing the title, set the \"Date posted: past 24 hours\" filter, \"Experience level: Entry level\" and \"Fewer than 10 applicants\" — that's how you find fresh, less crowded ads.",
-wl2:"<b>Turn the alert on once:</b> set up your ideal search, then turn on job alerts so new jobs reach you daily or weekly — don't search manually every day. You can create up to 20 alerts.",
+wl2:"<b>Turn the alert on once:</b> set up your ideal search, then turn on job alerts so new jobs reach you daily or weekly — don't search manually every day.",
 wl3:"<b>Understand the apply button before clicking:</b> \"Easy Apply\" = applying inside LinkedIn with your profile (fast but generic); \"Apply\" = redirect to the company's site (longer but stronger — you attach your CV and tailored cover letter). For roles you really target, choose \"Apply\" on the company's site.",
 wl4:"<b>You cannot undo after submitting via LinkedIn:</b> review your CV and answers before clicking — no editing or withdrawing after submission.",
 wSafe:"⚠️ Safety warnings before applying: never pay any fee for a job — a real job never asks for money. Don't send a photo of your ID or your bank details before a trusted interview. And read the ad in full: if it asks for fluent English and your level is intermediate, skip the ad — save your time for the ones that really fit.",
@@ -815,7 +793,7 @@ cTitle:"🎯 الدول المستهدفة — بالترتيب",cLead:"قدّم
 c1t:"السعودية — Saudi Arabia",c1b:"الأولوية الأولى. أكبر سوق خليجي لوظائف الدعم الفني.",c2t:"الكويت — Kuwait",c2b:"الأولوية الثانية في الخليج.",c3t:"البحرين — Bahrain",c3b:"الأولوية الثالثة في الخليج.",c4t:"قطر — Qatar",c4b:"الأولوية الرابعة في الخليج.",c5t:"المنوفية — Menoufia",c5b:"داخل مصر: ابدأ بمحافظتك قبل القاهرة.",c6t:"القاهرة والجيزة — Cairo / Giza",c6b:"داخل مصر: أكبر عدد إعلانات، وأعلى منافسة.",
 tagGulf:"الخليج",tagEgypt:"مصر",
 cNote:"💡 نصيحة: قدّم على أكبر عدد من الوظائف المناسبة فعلاً، وسجّل كل تقديم في المتتبع تحت — عشان تعرف قدمت فين، ومين رد عليك، ومين لسه ما ردّش.",
-qTitle:"🇸🇦 منصة قوى (Qiwa) — اعرفها قبل ما تشتغل في السعودية",
+qTitle:"🇸🇦 منصة قوى (Qiwa) — العمل في السعودية",
 qLead:"قوى ليست موقع وظائف. لن تجد فيها إعلانات ولا تقدّم فيها على شغل. قوى (qiwa.sa) هي المنصة الرسمية لوزارة الموارد البشرية والتنمية الاجتماعية السعودية — المكان الذي يعيش فيه عقدك وتصريح عملك بعد ما تتوظف.",
 qH3:"ما الذي يحدث فيها بعد قبولك في وظيفة سعودية؟",
 q1:"<b>صاحب العمل يوثّق عقدك على قوى</b> — يدخل تفاصيل العقد (الراتب، المسمى، المدة، الإجازات) ويرسله لك إلكترونياً.",
@@ -840,7 +818,7 @@ calcCountryLbl:"الدولة / المسار",optEg:"مصر — IT Support",optBp
 calcExpLbl:"سنوات الخبرة",exp0:"0 — حديث تخرج / بدون خبرة",exp1:"1 سنة",exp2:"سنتان",exp3:"3 سنين أو أكثر",
 calcBtn:"احسب المرتب المتوقع",
 calcNote:"القاعدة من السلّم: مصر بدون خبرة {b0min}–{b0max} جنيه · سنة خبرة {b1min}–{b1max} جنيه · سنتان {b2min}–{b2max} جنيه · 3 سنين فأكثر {b3min}–{b3max} جنيه (فوق {b3max}: الشركات الكبيرة فقط). الحد الأدنى القانوني {egMin} جنيه من 1 يناير 2027 (المجلس القومي للأجور، 15 نوفمبر 2026). BPO بالإنجليزية: حتى {bpoMax} جنيه صافي شامل الحوافز (إعلانات Teleperformance، نوفمبر 2026). الحساب الفرنسي: {frMin}–{frMax} جنيه صافي شامل الحوافز (إعلان TanQeeb، 21 نوفمبر 2026). الخليج: السعودية {saMin}–{saMax} ريال إجمالي (إعلان رياض، نوفمبر 2026)؛ قطر {qaMin}–{qaMax} ريال (naukrigulf، ديسمبر 2026)؛ الكويت والبحرين بلا رقم موثق بتاريخ — راجع الإعلانات الحالية. نطاقات الخليج هنا لا تتغير حسب سنوات الخبرة.",salLoading:"جارٍ تحميل بيانات الرواتب",salUnavailable:"بيانات الرواتب غير متاحة حاليًا — تحقق من الاتصال وأعد التحميل.",
-trTitle:"📋 متتبع التقديمات — سجّل كل وظيفة قدمت عليها",
+trTitle:"📋 متتبع التقديمات — سجّل كل تقديم",
 trLead:"سجّل الشركة والوظيفة والدولة والحالة، وغيّر الحالة لما يردّوا عليك. بياناتك محفوظة في متصفحك فقط (localStorage) — ولا شيء يُرسل لأي سيرفر.",
 trCompanyLbl:"الشركة *",trCompanyPh:"اسم الشركة",trRoleLbl:"الوظيفة *",trCountryLbl:"الدولة",trStatusLbl:"الحالة",
 ctryOther:"مصر — أخرى",
@@ -848,7 +826,7 @@ stApplied:"قدمت (Applied)",stInterview:"مقابلة (Interview)",stOffer:"�
 trAddBtn:"أضف التقديم",trClearBtn:"مسح كل التقديمات",trFilterLbl:"فلترة حسب الحالة",filterAll:"الكل",
 thCompany:"الشركة",thRole:"الوظيفة",thCountry:"الدولة",thStatus:"الحالة",thDate:"التاريخ",thActions:"إجراءات",
 trEmpty:"لسه ما سجلت أي تقديم — أضف أول وظيفة قدمت عليها من النموذج فوق.",
-iTitle:"🎤 أسئلة المقابلات — 17 سؤالاً بإجابات نموذجية",
+iTitle:"🎤 أسئلة المقابلات — 17 إجابة نموذجية",
 iLead:"اضغط على أي سؤال لعرض الإجابة النموذجية المختصرة. احفظ الفكرة، وقدّمها بكلامك أنت — لا تحفظ حرفياً.",
 iq1:"1 — عرّف بنفسك؟ (Tell me about yourself)",
 ia1:"«أنا خريج نظم معلومات إدارية، مهتم بالدعم الفني والشبكات، ودرست أساسيات الشبكات و Windows والتعامل مع المستخدمين. أبحث عن بداية عملية أطبّق فيها اللي اتعلمته وأتطور فيها.» — اختصر في 30–60 ثانية، واربط كل جملة بالوظيفة.",
@@ -889,17 +867,17 @@ wTitle:"🔍 فين تدوّر على شغل؟ — إرشاد عام",
 wLead:"هذه المنصات هي أماكن البحث المعتادة — لا توجد هنا إعلانات وظائف، ولا رواتب مخترعة، ولا منشورات وظائف وهمية. ابحث بنفسك على كل منصة، واقرأ الإعلان كاملاً قبل التقديم.",
 w1b:"منصة مصرية — ابحث عن IT Support و Help Desk و Data Entry، وفعّل تنبيهات الوظائف المشابهة. جهّز سيرتك بالإنجليزية قبل التقديم.",
 w2b:"منصة خليجية ومصرية — قوية لوظائف السعودية والكويت والبحرين وقطر. املأ بروفايلك كاملاً، وقدّم بـ Easy Apply حيثما وُجد.",
-w3b:"شبكة مهنية ومنصة وظائف — تابع الشركات المستهدفة، وفعّل تنبيهات الوظائف (حتى 20 تنبيهاً)، وتأكد أن بروفايلك بنفس مسمى سيرتك وتواريخها. انتبه لزر التقديم: \"Easy Apply\" يعني التقديم داخل LinkedIn نفسه، و\"Apply\" يعني تحويلك لموقع الشركة. <b>ولا تحتاج حساباً موثقاً للتقديم — توثيق الهوية على LinkedIn اختياري تماماً</b>، وهو إشارة ثقة إضافية فقط.",
+w3b:"شبكة مهنية ومنصة وظائف — تابع الشركات المستهدفة، وفعّل تنبيهات الوظائف، وتأكد أن بروفايلك بنفس مسمى سيرتك وتواريخها. انتبه لزر التقديم: \"Easy Apply\" يعني التقديم داخل LinkedIn نفسه، و\"Apply\" يعني تحويلك لموقع الشركة. <b>ولا تحتاج حساباً موثقاً للتقديم — توثيق الهوية على LinkedIn اختياري تماماً</b>، وهو إشارة ثقة إضافية فقط.",
 w4b:"منصة وظائف خليجية — ابحث عن الدعم الفني في السعودية وقطر والبحرين والكويت، واقرأ شروط كل إعلان (الجنسية، والإقامة، والخبرة) قبل التقديم. <b>ملاحظة: GulfTalent أقوى لأصحاب الخبرة والوظائف المهنية المتوسطة والعليا — كحديث تخرج، جرّبها بجانب Bayt وNaukriGulf، ولا تعتمد عليها وحدها.</b>",
 w5b:"محرك بحث يجمع الإعلانات من مصادر متعددة (LinkedIn وBayt وNaukriGulf وGulfTalent وغيرها) في بحث واحد — موقع منفصل لكل دولة. استخدمه للاكتشاف: ابحث بالمسمى، واختر الدولة أولاً، ثم قدّم على الإعلان الأصلي أو مباشرة بسيرة Tanqeeb حيثما أمكن. انتبه: Tanqeeb نفسه يقول إنه غير مسؤول عن صحة كل إعلان — اقرأ الإعلان الأصلي كاملاً قبل التقديم.",
-w6b:"بوابة وظائف خاصة بالخليج منذ 2006 — الإمارات والسعودية وقطر والكويت والبحرين وعُمان. فيها أكثر من 65,000 وظيفة نشطة، والتقديم بنقرة واحدة من التطبيق. مناسبة للخريجين الجدد كما لأصحاب الخبرة — ابحث بالمسمى والمدينة والخبرة، وفعّل التنبيهات.",
+w6b:"بوابة وظائف خاصة بالخليج منذ 2006 — الإمارات والسعودية وقطر والكويت والبحرين وعُمان. فيها وظائف نشطة في دول الخليج، والتقديم بنقرة واحدة من التطبيق. مناسبة للخريجين الجدد كما لأصحاب الخبرة — ابحث بالمسمى والمدينة والخبرة، وفعّل التنبيهات.",
 w7t:"Forasna (فرصنا)",
 w7b:"منصة مصرية عربية أولاً، من نفس شركة Wuzzuf، للمستوى المبتدئ والوظائف العمالية والخدمية — كول سنتر، تجزئة، مصانع، أمن. إن كان هدفك أول شغل بسرعة في مصر، أو وظيفة لا تشترط إنجليزية قوية، ابدأ هنا بجانب Wuzzuf.",
 w8t:"صفحات التوظيف الرسمية للشركات",
 w8b:"ادخل موقع كل شركة مستهدفة وابحث عن صفحة Careers / الوظائف. كثير من الشركات الكبيرة تنشر وظائفها على موقعها قبل أي منصة أخرى.",
 wLinkedTitle:"كيف تبحث على LinkedIn بذكاء",
 wl1:"<b>ابحث بالفلتر، لا بالكلمة فقط:</b> بعد كتابة المسمى، ضع فلتر \"تاريخ النشر: آخر 24 ساعة\" و\"مستوى الخبرة: Entry level\" و\"أقل من 10 متقدمين\" — هكذا تجد الإعلانات الجديدة الأقل ازدحاماً.",
-wl2:"<b>فعّل التنبيه مرة واحدة:</b> اضبط بحثك المثالي، ثم فعّل تنبيه الوظائف ليصلك الجديد يومياً أو أسبوعياً — لا تبحث يدوياً كل يوم. يمكنك إنشاء حتى 20 تنبيهاً.",
+wl2:"<b>فعّل التنبيه مرة واحدة:</b> اضبط بحثك المثالي، ثم فعّل تنبيه الوظائف ليصلك الجديد يومياً أو أسبوعياً — لا تبحث يدوياً كل يوم.",
 wl3:"<b>افهم زر التقديم قبل الضغط:</b> \"Easy Apply\" = تقديم داخل LinkedIn ببروفايلك (سريع لكن عام)؛ \"Apply\" = تحويلك لموقع الشركة (أطول لكن أقوى — ترفق سيرتك وخطابك المخصصين). للأدوار المستهدفة فعلاً، اختر \"Apply\" من موقع الشركة.",
 wl4:"<b>لا يمكن التراجع بعد الإرسال عبر LinkedIn:</b> راجع سيرتك وإجاباتك قبل الضغط — لا تعديل ولا سحب بعد الإرسال.",
 wSafe:"⚠️ تنبيهات أمان قبل التقديم: لا تدفع أي رسوم مقابل وظيفة أبداً — الوظيفة الحقيقية لا تطلب فلوس. لا ترسل صورة بطاقتك أو بياناتك البنكية قبل مقابلة موثوقة. واقرأ الإعلان كاملاً: لو طلب إنجليزية بطلاقة وأنت مستواك متوسط، تخطَّ الإعلان — وفّر وقتك للمناسب فعلاً.",
@@ -938,7 +916,7 @@ cTitle:"🎯 Pays cibles — dans l'ordre",
 c1t:"Arabie saoudite",c2t:"Koweït",c3t:"Bahreïn",c4t:"Qatar",c5t:"Menoufia",c6t:"Le Caire / Gizeh",
 tagGulf:"Golfe",tagEgypt:"Égypte",
 cNote:"💡 Conseil : postulez à autant d'emplois vraiment adaptés que possible, et notez chaque candidature dans le suivi ci-dessous — pour savoir où vous avez postulé, qui a répondu et qui n'a pas encore répondu.",
-qTitle:"🇸🇦 Qiwa (قوى) — à connaître avant de travailler en Arabie saoudite",
+qTitle:"🇸🇦 Qiwa (قوى) — travailler en Arabie saoudite",
 sTitle:"💰 Échelle des salaires — chiffres vérifiés uniquement",
 sEgTitle:"Égypte — Support IT (EGP par mois)",sEgH1:"Étape",sEgH2:"Salaire mensuel",
 sGulfTitle:"Le Golfe — chiffres indicatifs",sGulfH1:"Pays",sGulfH2:"Fourchette indicative",
@@ -948,13 +926,13 @@ calcTitle:"🧮 Calculateur de salaire — essayez vous-même",
 calcCountryLbl:"Pays / voie",optEg:"Égypte — Support IT",optBpo:"Égypte — voie BPO (anglais B1+)",optFr:"Égypte — compte français (français B2 + anglais B1)",
 calcExpLbl:"Années d'expérience",exp0:"0 — jeune diplômé / sans expérience",exp1:"1 an",exp2:"2 ans",exp3:"3 ans ou plus",
 calcBtn:"Calculer le salaire prévu",
-trTitle:"📋 Suivi des candidatures — notez chaque poste visé",
+trTitle:"📋 Suivi des candidatures",
 trCompanyLbl:"Entreprise *",trCompanyPh:"Nom de l'entreprise",trRoleLbl:"Poste *",trCountryLbl:"Pays",trStatusLbl:"Statut",
 ctryOther:"Égypte — autre",
 stApplied:"Candidature envoyée",stInterview:"Entretien",stOffer:"Offre",stRejected:"Refus",
 trAddBtn:"Ajouter la candidature",trClearBtn:"Tout effacer",trFilterLbl:"Filtrer par statut",filterAll:"Tout",
 thCompany:"Entreprise",thRole:"Poste",thCountry:"Pays",thStatus:"Statut",thDate:"Date",thActions:"Actions",
-iTitle:"🎤 Questions d'entretien — 17 questions avec réponses types",
+iTitle:"🎤 Questions d'entretien — 17 réponses types",
 wTitle:"🔍 Où chercher un emploi — guide général",
 w7t:"Forasna (فرصنا)",w8t:"Pages carrières des entreprises",
 wLinkedTitle:"Comment chercher intelligemment sur LinkedIn",
@@ -1042,14 +1020,14 @@ iNote:"💡 Règle générale d'entretien : répondez honnêtement, et ne préte
 wLead:"Ces plateformes sont les endroits habituels pour chercher — il n'y a ici ni offres d'emploi, ni salaires inventés, ni fausses annonces. Cherchez vous-même sur chaque plateforme, et lisez l'annonce en entier avant de postuler.",
 w1b:"Une plateforme égyptienne — cherchez IT Support, Help Desk et saisie de données, et activez les alertes pour des emplois similaires. Préparez votre CV en anglais avant de postuler.",
 w2b:"Une plateforme du Golfe et d'Égypte — forte pour les emplois en Arabie saoudite, au Koweït, à Bahreïn et au Qatar. Complétez entièrement votre profil, et postulez avec Easy Apply partout où il existe.",
-w3b:"Un réseau professionnel et une plateforme d'emploi — suivez les entreprises cibles, activez les alertes emploi (jusqu'à 20 alertes), et assurez-vous que votre profil utilise le même titre et les mêmes dates que votre CV. Surveillez le bouton de candidature : « Easy Apply » signifie postuler dans LinkedIn même, et « Apply » signifie que vous êtes redirigé vers le site de l'entreprise. <b>Vous n'avez pas besoin d'un compte vérifié pour postuler — la vérification d'identité sur LinkedIn est entièrement facultative</b>, c'est juste un signal de confiance supplémentaire.",
+w3b:"Un réseau professionnel et une plateforme d'emploi — suivez les entreprises cibles, activez les alertes emploi, et assurez-vous que votre profil utilise le même titre et les mêmes dates que votre CV. Surveillez le bouton de candidature : « Easy Apply » signifie postuler dans LinkedIn même, et « Apply » signifie que vous êtes redirigé vers le site de l'entreprise. <b>Vous n'avez pas besoin d'un compte vérifié pour postuler — la vérification d'identité sur LinkedIn est entièrement facultative</b>, c'est juste un signal de confiance supplémentaire.",
 w4b:"Une plateforme d'emploi du Golfe — cherchez du support informatique en Arabie saoudite, au Qatar, à Bahreïn et au Koweït, et lisez les exigences de chaque annonce (nationalité, résidence, expérience) avant de postuler. <b>Remarque : GulfTalent est plus fort pour les professionnels expérimentés et les postes intermédiaires à seniors — jeune diplômé, essayez-le en plus de Bayt et NaukriGulf, et ne comptez pas uniquement sur lui.</b>",
 w5b:"Un moteur de recherche qui rassemble les annonces de plusieurs sources (LinkedIn, Bayt, NaukriGulf, GulfTalent et d'autres) en une seule recherche — un site distinct par pays. Utilisez-le pour la découverte : cherchez par intitulé, choisissez d'abord le pays, puis postulez sur l'annonce d'origine ou directement avec un CV Tanqeeb lorsque c'est possible. Remarque : Tanqeeb dit lui-même ne pas être responsable de l'exactitude de chaque annonce — lisez l'annonce d'origine en entier avant de postuler.",
 w6b:"Un portail d'emploi réservé au Golfe depuis 2006 — Émirats, Arabie saoudite, Qatar, Koweït, Bahreïn et Oman. Il compte plus de 65 000 emplois actifs, et la candidature en un clic depuis l'application. Convient aux jeunes diplômés comme aux candidats expérimentés — cherchez par intitulé, ville et expérience, et activez les alertes.",
 w7b:"Une plateforme égyptienne en arabe d'abord, de la même entreprise que Wuzzuf, pour les emplois débutants, de service et de main-d'œuvre — centres d'appels, commerce, usines, sécurité. Si votre but est un premier emploi rapidement en Égypte, ou un emploi qui n'exige pas un bon anglais, commencez ici en plus de Wuzzuf.",
 w8b:"Allez sur le site de chaque entreprise cible et cherchez la page Carrières / emplois. Beaucoup de grandes entreprises publient leurs offres sur leur propre site avant toute autre plateforme.",
 wl1:"<b>Cherchez avec des filtres, pas seulement des mots-clés :</b> après avoir saisi l'intitulé, réglez le filtre « Date de publication : dernières 24 heures », « Niveau d'expérience : débutant » et « Moins de 10 candidats » — c'est ainsi que vous trouvez des annonces récentes et moins encombrées.",
-wl2:"<b>Activez l'alerte une seule fois :</b> configurez votre recherche idéale, puis activez les alertes emploi pour recevoir les nouvelles offres chaque jour ou chaque semaine — ne cherchez pas manuellement tous les jours. Vous pouvez créer jusqu'à 20 alertes.",
+wl2:"<b>Activez l'alerte une seule fois :</b> configurez votre recherche idéale, puis activez les alertes emploi pour recevoir les nouvelles offres chaque jour ou chaque semaine — ne cherchez pas manuellement tous les jours.",
 wl3:"<b>Comprenez le bouton de candidature avant de cliquer :</b> « Easy Apply » = postuler dans LinkedIn avec votre profil (rapide mais générique) ; « Apply » = redirection vers le site de l'entreprise (plus long mais plus solide — vous joignez votre CV et une lettre de motivation adaptée). Pour les postes que vous visez vraiment, choisissez « Apply » sur le site de l'entreprise.",
 wl4:"<b>Vous ne pouvez pas annuler après l'envoi via LinkedIn :</b> relisez votre CV et vos réponses avant de cliquer — pas de modification ni de retrait après l'envoi.",
 wSafe:"⚠️ Avertissements de sécurité avant de postuler : ne payez jamais aucun frais pour un emploi — un vrai emploi ne demande jamais d'argent. N'envoyez pas de photo de votre pièce d'identité ni vos coordonnées bancaires avant un entretien de confiance. Et lisez l'annonce en entier : si elle exige un anglais courant et que votre niveau est intermédiaire, passez votre chemin — gardez votre temps pour celles qui vous correspondent vraiment.",
@@ -1077,7 +1055,7 @@ cTitle:"🎯 Paesi obiettivo — in ordine",
 c1t:"Arabia Saudita",c2t:"Kuwait",c3t:"Bahrein",c4t:"Qatar",c5t:"Menoufia",c6t:"Il Cairo / Giza",
 tagGulf:"Golfo",tagEgypt:"Egitto",
 cNote:"💡 Consiglio: candidati a quanti più lavori davvero adatti puoi e annota ogni candidatura nel registro qui sotto — così sai dove ti sei candidato, chi ha risposto e chi non ha ancora risposto.",
-qTitle:"🇸🇦 Qiwa (قوى) — da conoscere prima di lavorare in Arabia Saudita",
+qTitle:"🇸🇦 Qiwa (قوى) — lavorare in Arabia Saudita",
 sTitle:"💰 Scala salariale — solo cifre verificate",
 sEgTitle:"Egitto — Supporto IT (EGP al mese)",sEgH1:"Fase",sEgH2:"Stipendio mensile",
 sGulfTitle:"Il Golfo — cifre indicative",sGulfH1:"Paese",sGulfH2:"Intervallo indicativo",
@@ -1087,13 +1065,13 @@ calcTitle:"🧮 Calcolatore di stipendio — prova tu stesso",
 calcCountryLbl:"Paese / percorso",optEg:"Egitto — Supporto IT",optBpo:"Egitto — percorso BPO (inglese B1+)",optFr:"Egitto — account francese (francese B2 + inglese B1)",
 calcExpLbl:"Anni di esperienza",exp0:"0 — neolaureato / senza esperienza",exp1:"1 anno",exp2:"2 anni",exp3:"3 anni o più",
 calcBtn:"Calcola lo stipendio previsto",
-trTitle:"📋 Registro candidature — annota ogni lavoro per cui ti candidi",
+trTitle:"📋 Registro candidature",
 trCompanyLbl:"Azienda *",trCompanyPh:"Nome dell'azienda",trRoleLbl:"Ruolo *",trCountryLbl:"Paese",trStatusLbl:"Stato",
 ctryOther:"Egitto — altro",
 stApplied:"Candidatura inviata",stInterview:"Colloquio",stOffer:"Offerta",stRejected:"Rifiuto",
 trAddBtn:"Aggiungi candidatura",trClearBtn:"Cancella tutte",trFilterLbl:"Filtra per stato",filterAll:"Tutte",
 thCompany:"Azienda",thRole:"Ruolo",thCountry:"Paese",thStatus:"Stato",thDate:"Data",thActions:"Azioni",
-iTitle:"🎤 Domande di colloquio — 17 domande con risposte modello",
+iTitle:"🎤 Domande di colloquio — 17 risposte modello",
 wTitle:"🔍 Dove cercare lavoro — guida generale",
 w7t:"Forasna (فرصنا)",w8t:"Pagine carriere delle aziende",
 wLinkedTitle:"Come cercare su LinkedIn in modo intelligente",
@@ -1181,14 +1159,14 @@ iNote:"💡 Regola generale per il colloquio: rispondi con onestà e non dichiar
 wLead:"Queste piattaforme sono i posti abituali dove cercare — qui non ci sono annunci di lavoro, stipendi inventati o falsi annunci. Cerca tu stesso su ogni piattaforma e leggi l'annuncio per intero prima di candidarti.",
 w1b:"Una piattaforma egiziana — cerca IT Support, Help Desk e inserimento dati e attiva gli avvisi per lavori simili. Prepara il CV in inglese prima di candidarti.",
 w2b:"Una piattaforma del Golfo e dell'Egitto — forte per i lavori in Arabia Saudita, Kuwait, Bahrein e Qatar. Completa del tutto il profilo e candidati con Easy Apply dove esiste.",
-w3b:"Un social network professionale e piattaforma di lavoro — segui le aziende di destinazione, attiva gli avvisi di lavoro (fino a 20 avvisi) e assicurati che il profilo usi lo stesso titolo e le stesse date del CV. Fai attenzione al pulsante di candidatura: «Easy Apply» significa candidarsi dentro LinkedIn stesso e «Apply» significa che vieni reindirizzato al sito dell'azienda. <b>Non ti serve un account verificato per candidarti — la verifica dell'identità su LinkedIn è del tutto facoltativa</b>, solo un ulteriore segnale di fiducia.",
+w3b:"Un social network professionale e piattaforma di lavoro — segui le aziende di destinazione, attiva gli avvisi di lavoro e assicurati che il profilo usi lo stesso titolo e le stesse date del CV. Fai attenzione al pulsante di candidatura: «Easy Apply» significa candidarsi dentro LinkedIn stesso e «Apply» significa che vieni reindirizzato al sito dell'azienda. <b>Non ti serve un account verificato per candidarti — la verifica dell'identità su LinkedIn è del tutto facoltativa</b>, solo un ulteriore segnale di fiducia.",
 w4b:"Una piattaforma di lavoro del Golfo — cerca supporto IT in Arabia Saudita, Qatar, Bahrein e Kuwait e leggi i requisiti di ogni annuncio (nazionalità, residenza, esperienza) prima di candidarti. <b>Nota: GulfTalent è più forte per professionisti esperti e ruoli intermedi o senior — da neolaureato provalo insieme a Bayt e NaukriGulf e non fare affidamento solo su di esso.</b>",
 w5b:"Un motore di ricerca che raccoglie annunci da più fonti (LinkedIn, Bayt, NaukriGulf, GulfTalent e altre) in un'unica ricerca — un sito separato per ogni paese. Usalo per scoprire offerte: cerca per titolo, scegli prima il paese, poi candidati sull'annuncio originale o direttamente con un CV Tanqeeb dove possibile. Nota: Tanqeeb stesso dice di non essere responsabile dell'accuratezza di ogni annuncio — leggi l'annuncio originale per intero prima di candidarti.",
-w6b:"Un portale di lavoro solo per il Golfo dal 2006 — Emirati, Arabia Saudita, Qatar, Kuwait, Bahrein e Oman. Ha più di 65,000 lavori attivi e candidatura con un clic dall'app. Adatto ai neolaureati come ai candidati esperti — cerca per titolo, città ed esperienza e attiva gli avvisi.",
+w6b:"Un portale di lavoro solo per il Golfo dal 2006 — Emirati, Arabia Saudita, Qatar, Kuwait, Bahrein e Oman. Elenca lavori attivi in tutto il Golfo, con candidatura con un clic dall'app. Adatto ai neolaureati come ai candidati esperti — cerca per titolo, città ed esperienza e attiva gli avvisi.",
 w7b:"Una piattaforma egiziana arabo-prima, della stessa azienda di Wuzzuf, per lavori di primo ingresso, di servizio e manuali — call center, commercio, fabbriche, sicurezza. Se il tuo obiettivo è un primo lavoro in fretta in Egitto, o un lavoro che non richiede un buon inglese, comincia da qui insieme a Wuzzuf.",
 w8b:"Vai sul sito di ogni azienda di destinazione e cerca la pagina Carriere / lavoro. Molte grandi aziende pubblicano le offerte sul proprio sito prima che su qualsiasi altra piattaforma.",
 wl1:"<b>Cerca con i filtri, non solo con le parole chiave:</b> dopo aver digitato il titolo, imposta il filtro «Data di pubblicazione: ultime 24 ore», «Livello di esperienza: entry level» e «Meno di 10 candidati» — così trovi annunci recenti e meno affollati.",
-wl2:"<b>Attiva l'avviso una volta sola:</b> imposta la ricerca ideale, poi attiva gli avvisi di lavoro in modo che le nuove offerte ti arrivino ogni giorno o ogni settimana — non cercare a mano ogni giorno. Puoi creare fino a 20 avvisi.",
+wl2:"<b>Attiva l'avviso una volta sola:</b> imposta la ricerca ideale, poi attiva gli avvisi di lavoro in modo che le nuove offerte ti arrivino ogni giorno o ogni settimana — non cercare a mano ogni giorno.",
 wl3:"<b>Capisci il pulsante di candidatura prima di cliccare:</b> «Easy Apply» = candidarsi dentro LinkedIn con il tuo profilo (veloce ma generico); «Apply» = reindirizzamento al sito dell'azienda (più lungo ma più forte — allega il CV e una lettera di presentazione su misura). Per i ruoli che punti davvero, scegli «Apply» sul sito dell'azienda.",
 wl4:"<b>Non puoi annullare dopo l'invio tramite LinkedIn:</b> rivedi CV e risposte prima di cliccare — nessuna modifica o ritiro dopo l'invio.",
 wSafe:"⚠️ Avvertenze di sicurezza prima di candidarti: non pagare mai nessuna somma per un lavoro — un vero lavoro non chiede mai denaro. Non inviare la foto del documento d'identità o i dati bancari prima di un colloquio affidabile. E leggi l'annuncio per intero: se chiede inglese fluente e il tuo livello è intermedio, salta l'annuncio — risparmia il tempo per quelli che ti si adattano davvero.",
@@ -1216,7 +1194,7 @@ cTitle:"🎯 Países objetivo — en orden",
 c1t:"Arabia Saudita",c2t:"Kuwait",c3t:"Baréin",c4t:"Catar",c5t:"Menoufia",c6t:"El Cairo / Guiza",
 tagGulf:"Golfo",tagEgypt:"Egipto",
 cNote:"💡 Consejo: postula a tantos empleos realmente adecuados como puedas y registra cada solicitud en el seguimiento de abajo — así sabrás dónde postulaste, quién respondió y quién aún no ha respondido.",
-qTitle:"🇸🇦 Qiwa (قوى) — conócela antes de trabajar en Arabia Saudita",
+qTitle:"🇸🇦 Qiwa (قوى) — trabajar en Arabia Saudita",
 sTitle:"💰 Escala salarial — solo cifras verificadas",
 sEgTitle:"Egipto — Soporte IT (EGP al mes)",sEgH1:"Etapa",sEgH2:"Salario mensual",
 sGulfTitle:"El Golfo — cifras orientativas",sGulfH1:"País",sGulfH2:"Rango orientativo",
@@ -1226,13 +1204,13 @@ calcTitle:"🧮 Calculadora de salario — pruébala tú mismo",
 calcCountryLbl:"País / vía",optEg:"Egipto — Soporte IT",optBpo:"Egipto — vía BPO (inglés B1+)",optFr:"Egipto — cuenta francesa (francés B2 + inglés B1)",
 calcExpLbl:"Años de experiencia",exp0:"0 — recién graduado / sin experiencia",exp1:"1 año",exp2:"2 años",exp3:"3 años o más",
 calcBtn:"Calcular el salario previsto",
-trTitle:"📋 Seguimiento de solicitudes — registra cada empleo al que postules",
+trTitle:"📋 Seguimiento de solicitudes",
 trCompanyLbl:"Empresa *",trCompanyPh:"Nombre de la empresa",trRoleLbl:"Puesto *",trCountryLbl:"País",trStatusLbl:"Estado",
 ctryOther:"Egipto — otro",
 stApplied:"Solicitud enviada",stInterview:"Entrevista",stOffer:"Oferta",stRejected:"Rechazo",
 trAddBtn:"Añadir solicitud",trClearBtn:"Borrar todo",trFilterLbl:"Filtrar por estado",filterAll:"Todo",
 thCompany:"Empresa",thRole:"Puesto",thCountry:"País",thStatus:"Estado",thDate:"Fecha",thActions:"Acciones",
-iTitle:"🎤 Preguntas de entrevista — 17 preguntas con respuestas modelo",
+iTitle:"🎤 Preguntas de entrevista — 17 respuestas modelo",
 wTitle:"🔍 Dónde buscar empleo — guía general",
 w7t:"Forasna (فرصنا)",w8t:"Páginas de empleo de las empresas",
 wLinkedTitle:"Cómo buscar en LinkedIn con inteligencia",
@@ -1320,14 +1298,14 @@ iNote:"💡 Regla general de entrevista: responde con honestidad y no afirmes un
 wLead:"Estas plataformas son los lugares habituales donde buscar — aquí no hay ofertas de trabajo, ni salarios inventados, ni anuncios falsos. Busca tú mismo en cada plataforma y lee la oferta completa antes de postular.",
 w1b:"Una plataforma egipcia — busca IT Support, Help Desk y entrada de datos, y activa alertas de trabajos similares. Prepara tu CV en inglés antes de postular.",
 w2b:"Una plataforma del Golfo y de Egipto — fuerte para trabajos en Arabia Saudita, Kuwait, Baréin y Catar. Completa tu perfil por completo y postula con Easy Apply donde exista.",
-w3b:"Una red profesional y plataforma de empleo — sigue a las empresas objetivo, activa las alertas de empleo (hasta 20 alertas) y asegúrate de que tu perfil use el mismo título y las mismas fechas que tu CV. Fíjate en el botón de postulación: «Easy Apply» significa postular dentro de LinkedIn mismo, y «Apply» significa que te redirigen al sitio de la empresa. <b>No necesitas una cuenta verificada para postular — la verificación de identidad en LinkedIn es totalmente opcional</b>, solo una señal extra de confianza.",
+w3b:"Una red profesional y plataforma de empleo — sigue a las empresas objetivo, activa las alertas de empleo y asegúrate de que tu perfil use el mismo título y las mismas fechas que tu CV. Fíjate en el botón de postulación: «Easy Apply» significa postular dentro de LinkedIn mismo, y «Apply» significa que te redirigen al sitio de la empresa. <b>No necesitas una cuenta verificada para postular — la verificación de identidad en LinkedIn es totalmente opcional</b>, solo una señal extra de confianza.",
 w4b:"Una plataforma de empleo del Golfo — busca soporte informático en Arabia Saudita, Catar, Baréin y Kuwait, y lee los requisitos de cada oferta (nacionalidad, residencia, experiencia) antes de postular. <b>Nota: GulfTalent es más fuerte para profesionales con experiencia y puestos intermedios o sénior — como recién graduado, pruébalo junto con Bayt y NaukriGulf, y no dependas solo de él.</b>",
 w5b:"Un buscador que reúne ofertas de varias fuentes (LinkedIn, Bayt, NaukriGulf, GulfTalent y otras) en una sola búsqueda — un sitio distinto por país. Úsalo para descubrir: busca por título, elige primero el país y luego postula en la oferta original o directamente con un CV de Tanqeeb cuando sea posible. Nota: el propio Tanqeeb dice que no es responsable de la exactitud de cada oferta — lee la oferta original completa antes de postular.",
-w6b:"Un portal de empleo solo del Golfo desde 2006 — Emiratos, Arabia Saudita, Catar, Kuwait, Baréin y Omán. Tiene más de 65,000 empleos activos y postulación con un clic desde la aplicación. Apto para recién graduados y para candidatos con experiencia — busca por título, ciudad y experiencia, y activa las alertas.",
+w6b:"Un portal de empleo solo del Golfo desde 2006 — Emiratos, Arabia Saudita, Catar, Kuwait, Baréin y Omán. Lista empleos activos en todo el Golfo, con postulación con un clic desde la aplicación. Apto para recién graduados y para candidatos con experiencia — busca por título, ciudad y experiencia, y activa las alertas.",
 w7b:"Una plataforma egipcia con prioridad en árabe, de la misma empresa que Wuzzuf, para empleos de nivel inicial, de servicios y manuales — centros de llamadas, comercio, fábricas, seguridad. Si tu objetivo es un primer trabajo rápido en Egipto, o un trabajo que no exija buen inglés, empieza aquí junto con Wuzzuf.",
 w8b:"Entra en el sitio web de cada empresa objetivo y busca la página de Carreras / empleo. Muchas grandes empresas publican sus ofertas en su propio sitio antes que en cualquier otra plataforma.",
 wl1:"<b>Busca con filtros, no solo con palabras clave:</b> después de escribir el título, activa el filtro «Fecha de publicación: últimas 24 horas», «Nivel de experiencia: inicial» y «Menos de 10 solicitantes» — así encuentras ofertas recientes y menos saturadas.",
-wl2:"<b>Activa la alerta una sola vez:</b> configura tu búsqueda ideal y luego activa las alertas de empleo para que las ofertas nuevas te lleguen cada día o cada semana — no busques a mano todos los días. Puedes crear hasta 20 alertas.",
+wl2:"<b>Activa la alerta una sola vez:</b> configura tu búsqueda ideal y luego activa las alertas de empleo para que las ofertas nuevas te lleguen cada día o cada semana — no busques a mano todos los días.",
 wl3:"<b>Entiende el botón de postulación antes de hacer clic:</b> «Easy Apply» = postular dentro de LinkedIn con tu perfil (rápido pero genérico); «Apply» = redirección al sitio de la empresa (más largo pero más fuerte — adjuntas tu CV y una carta de presentación a medida). Para los puestos que de verdad buscas, elige «Apply» en el sitio de la empresa.",
 wl4:"<b>No puedes deshacer después de enviar por LinkedIn:</b> revisa tu CV y tus respuestas antes de hacer clic — no se puede editar ni retirar después de enviar.",
 wSafe:"⚠️ Advertencias de seguridad antes de postular: nunca pagues ninguna tarifa por un trabajo — un trabajo real nunca pide dinero. No envíes una foto de tu documento de identidad ni tus datos bancarios antes de una entrevista de confianza. Y lee la oferta completa: si pide inglés fluido y tu nivel es intermedio, sáltatela — guarda tu tiempo para las que de verdad encajan.",
@@ -1355,7 +1333,7 @@ cTitle:"🎯 Zielländer — der Reihe nach",
 c1t:"Saudi-Arabien",c2t:"Kuwait",c3t:"Bahrain",c4t:"Katar",c5t:"Menoufia",c6t:"Kairo / Gizeh",
 tagGulf:"Golf",tagEgypt:"Ägypten",
 cNote:"💡 Tipp: bewirb dich auf so viele wirklich passende Jobs wie möglich und trage jede Bewerbung unten im Tracker ein — so weißt du, wo du dich beworben hast, wer geantwortet hat und wer noch nicht.",
-qTitle:"🇸🇦 Qiwa (قوى) — kennenlernen, bevor du in Saudi-Arabien arbeitest",
+qTitle:"🇸🇦 Qiwa (قوى) — Arbeiten in Saudi-Arabien",
 sTitle:"💰 Gehaltsleiter — nur geprüfte Zahlen",
 sEgTitle:"Ägypten — IT-Support (EGP pro Monat)",sEgH1:"Stufe",sEgH2:"Monatsgehalt",
 sGulfTitle:"Der Golf — Richtwerte",sGulfH1:"Land",sGulfH2:"Richtwertspanne",
@@ -1365,13 +1343,13 @@ calcTitle:"🧮 Gehaltsrechner — probier es selbst",
 calcCountryLbl:"Land / Weg",optEg:"Ägypten — IT-Support",optBpo:"Ägypten — BPO-Weg (Englisch B1+)",optFr:"Ägypten — französisches Konto (Französisch B2 + Englisch B1)",
 calcExpLbl:"Jahre Erfahrung",exp0:"0 — frisch graduiert / ohne Erfahrung",exp1:"1 Jahr",exp2:"2 Jahre",exp3:"3 Jahre oder mehr",
 calcBtn:"Erwartetes Gehalt berechnen",
-trTitle:"📋 Bewerbungs-Tracker — trage jede Bewerbung ein",
+trTitle:"📋 Bewerbungs-Tracker",
 trCompanyLbl:"Firma *",trCompanyPh:"Name der Firma",trRoleLbl:"Stelle *",trCountryLbl:"Land",trStatusLbl:"Status",
 ctryOther:"Ägypten — sonstige",
 stApplied:"Beworben",stInterview:"Interview",stOffer:"Angebot",stRejected:"Absage",
 trAddBtn:"Bewerbung hinzufügen",trClearBtn:"Alle löschen",trFilterLbl:"Nach Status filtern",filterAll:"Alle",
 thCompany:"Firma",thRole:"Stelle",thCountry:"Land",thStatus:"Status",thDate:"Datum",thActions:"Aktionen",
-iTitle:"🎤 Interviewfragen — 17 Fragen mit Musterantworten",
+iTitle:"🎤 Interviewfragen — 17 Musterantworten",
 wTitle:"🔍 Wo nach Jobs suchen — allgemeine Anleitung",
 w7t:"Forasna (فرصنا)",w8t:"Karriereseiten der Firmen",
 wLinkedTitle:"So suchst du clever auf LinkedIn",
@@ -1459,14 +1437,14 @@ iNote:"💡 Allgemeine Regel fürs Gespräch: antworte ehrlich und behaupte kein
 wLead:"Diese Plattformen sind die üblichen Orte zum Suchen — hier gibt es keine Stellenanzeigen, keine erfundenen Gehälter und keine falschen Anzeigen. Suche selbst auf jeder Plattform und lies die Anzeige vollständig, bevor du dich bewirbst.",
 w1b:"Eine ägyptische Plattform — suche nach IT Support, Help Desk und Dateneingabe und aktiviere Benachrichtigungen für ähnliche Stellen. Bereite deinen Lebenslauf auf Englisch vor, bevor du dich bewirbst.",
 w2b:"Eine Golf- und ägyptische Plattform — stark für Stellen in Saudi-Arabien, Kuwait, Bahrain und Katar. Fülle dein Profil vollständig aus und bewirb dich mit Easy Apply, wo es das gibt.",
-w3b:"Ein berufliches Netzwerk und eine Jobplattform — folge den Zielunternehmen, aktiviere Jobbenachrichtigungen (bis zu 20) und sorge dafür, dass dein Profil dieselbe Bezeichnung und dieselben Daten wie dein Lebenslauf nutzt. Achte auf den Bewerben-Button: „Easy Apply“ heißt, du bewirbst dich direkt in LinkedIn, und „Apply“ heißt, du wirst auf die Website des Unternehmens weitergeleitet. <b>Du brauchst kein verifiziertes Konto, um dich zu bewerben — die Identitätsprüfung bei LinkedIn ist völlig freiwillig</b>, nur ein zusätzliches Vertrauenssignal.",
+w3b:"Ein berufliches Netzwerk und eine Jobplattform — folge den Zielunternehmen, aktiviere Jobbenachrichtigungen und sorge dafür, dass dein Profil dieselbe Bezeichnung und dieselben Daten wie dein Lebenslauf nutzt. Achte auf den Bewerben-Button: „Easy Apply“ heißt, du bewirbst dich direkt in LinkedIn, und „Apply“ heißt, du wirst auf die Website des Unternehmens weitergeleitet. <b>Du brauchst kein verifiziertes Konto, um dich zu bewerben — die Identitätsprüfung bei LinkedIn ist völlig freiwillig</b>, nur ein zusätzliches Vertrauenssignal.",
 w4b:"Eine Golf-Jobplattform — suche IT-Support in Saudi-Arabien, Katar, Bahrain und Kuwait und lies die Anforderungen jeder Anzeige (Staatsangehörigkeit, Aufenthalt, Erfahrung), bevor du dich bewirbst. <b>Hinweis: GulfTalent ist stärker für erfahrene Fachleute und mittlere bis höhere Positionen — als Hochschulabsolvent probiere es zusammen mit Bayt und NaukriGulf und verlass dich nicht allein darauf.</b>",
 w5b:"Eine Suchmaschine, die Anzeigen aus mehreren Quellen (LinkedIn, Bayt, NaukriGulf, GulfTalent und andere) in einer Suche bündelt — eine eigene Seite je Land. Nutze sie zum Entdecken: suche nach Bezeichnung, wähle zuerst das Land, dann bewirb dich über die Originalanzeige oder direkt mit einem Tanqeeb-Lebenslauf, wo möglich. Hinweis: Tanqeeb sagt selbst, dass es nicht für die Richtigkeit jeder Anzeige verantwortlich ist — lies die Originalanzeige vollständig, bevor du dich bewirbst.",
-w6b:"Ein Golf-Jobportal seit 2006 — Emirate, Saudi-Arabien, Katar, Kuwait, Bahrain und Oman. Es hat mehr als 65,000 aktive Stellen und Bewerbung mit einem Klick aus der App. Geeignet für Hochschulabsolventen wie für erfahrene Bewerber — suche nach Bezeichnung, Stadt und Erfahrung und aktiviere Benachrichtigungen.",
+w6b:"Ein Golf-Jobportal seit 2006 — Emirate, Saudi-Arabien, Katar, Kuwait, Bahrain und Oman. Es listet aktive Stellen im gesamten Golfraum, mit Bewerbung mit einem Klick aus der App. Geeignet für Hochschulabsolventen wie für erfahrene Bewerber — suche nach Bezeichnung, Stadt und Erfahrung und aktiviere Benachrichtigungen.",
 w7b:"Eine ägyptische Plattform mit Arabisch zuerst, vom selben Unternehmen wie Wuzzuf, für Einstiegs-, Service- und Anlernstellen — Callcenter, Einzelhandel, Fabriken, Sicherheit. Wenn dein Ziel eine schnelle erste Stelle in Ägypten ist oder eine Stelle ohne gutes Englisch, fang hier zusammen mit Wuzzuf an.",
 w8b:"Gehe auf die Website jedes Zielunternehmens und suche die Seite Karriere / Jobs. Viele große Unternehmen veröffentlichen ihre Stellen auf der eigenen Seite vor jeder anderen Plattform.",
 wl1:"<b>Suche mit Filtern, nicht nur mit Stichwörtern:</b> stelle nach der Eingabe der Bezeichnung den Filter „Veröffentlichungsdatum: letzte 24 Stunden“, „Erfahrungsniveau: Einstieg“ und „Weniger als 10 Bewerber“ ein — so findest du frische, weniger überlaufene Anzeigen.",
-wl2:"<b>Aktiviere die Benachrichtigung einmal:</b> richte deine ideale Suche ein und aktiviere dann Jobbenachrichtigungen, damit neue Stellen täglich oder wöchentlich zu dir kommen — suche nicht jeden Tag von Hand. Du kannst bis zu 20 Benachrichtigungen anlegen.",
+wl2:"<b>Aktiviere die Benachrichtigung einmal:</b> richte deine ideale Suche ein und aktiviere dann Jobbenachrichtigungen, damit neue Stellen täglich oder wöchentlich zu dir kommen — suche nicht jeden Tag von Hand.",
 wl3:"<b>Verstehe den Bewerben-Button, bevor du klickst:</b> „Easy Apply“ = Bewerbung in LinkedIn mit deinem Profil (schnell, aber allgemein); „Apply“ = Weiterleitung auf die Website des Unternehmens (länger, aber stärker — du hängst deinen Lebenslauf und ein angepasstes Anschreiben an). Für Stellen, die du wirklich willst, wähle „Apply“ auf der Unternehmensseite.",
 wl4:"<b>Nach dem Absenden über LinkedIn kannst du nicht zurück:</b> prüfe Lebenslauf und Antworten vor dem Klick — keine Änderung oder Rücknahme nach dem Absenden.",
 wSafe:"⚠️ Sicherheitshinweise vor der Bewerbung: zahle niemals eine Gebühr für eine Stelle — eine echte Stelle verlangt nie Geld. Schicke kein Foto deines Ausweises und keine Bankdaten vor einem seriösen Gespräch. Und lies die Anzeige vollständig: verlangt sie fließendes Englisch und dein Niveau ist mittel, überspringe sie — spare deine Zeit für die, die wirklich passen.",
@@ -1494,7 +1472,7 @@ cTitle:"🎯 Hedef ülkeler — sırayla",
 c1t:"Suudi Arabistan",c2t:"Kuveyt",c3t:"Bahreyn",c4t:"Katar",c5t:"Menoufia",c6t:"Kahire / Giza",
 tagGulf:"Körfez",tagEgypt:"Mısır",
 cNote:"💡 İpucu: gerçekten uygun olan mümkün olduğunca çok işe başvur ve her başvuruyu aşağıdaki takipçiye kaydet — böylece nereye başvurduğunu, kimin cevap verdiğini ve kimin henüz vermediğini bilirsin.",
-qTitle:"🇸🇦 Qiwa (قوى) — Suudi Arabistan'da çalışmadan önce tanı",
+qTitle:"🇸🇦 Qiwa (قوى) — Suudi Arabistan'da çalışmak",
 sTitle:"💰 Maaş merdiveni — yalnızca doğrulanmış rakamlar",
 sEgTitle:"Mısır — BT Destek (aylık EGP)",sEgH1:"Aşama",sEgH2:"Aylık maaş",
 sGulfTitle:"Körfez — gösterge rakamlar",sGulfH1:"Ülke",sGulfH2:"Gösterge aralığı",
@@ -1504,13 +1482,13 @@ calcTitle:"🧮 Maaş hesaplayıcı — kendin dene",
 calcCountryLbl:"Ülke / yol",optEg:"Mısır — BT Destek",optBpo:"Mısır — BPO yolu (İngilizce B1+)",optFr:"Mısır — Fransızca hesap (Fransızca B2 + İngilizce B1)",
 calcExpLbl:"Deneyim yılı",exp0:"0 — yeni mezun / deneyimsiz",exp1:"1 yıl",exp2:"2 yıl",exp3:"3 yıl veya daha fazla",
 calcBtn:"Beklenen maaşı hesapla",
-trTitle:"📋 Başvuru takipçisi — başvurduğun her işi kaydet",
+trTitle:"📋 Başvuru takipçisi",
 trCompanyLbl:"Şirket *",trCompanyPh:"Şirket adı",trRoleLbl:"İş *",trCountryLbl:"Ülke",trStatusLbl:"Durum",
 ctryOther:"Mısır — diğer",
 stApplied:"Başvuruldu",stInterview:"Mülakat",stOffer:"Teklif",stRejected:"Ret",
 trAddBtn:"Başvuru ekle",trClearBtn:"Tümünü temizle",trFilterLbl:"Duruma göre filtrele",filterAll:"Tümü",
 thCompany:"Şirket",thRole:"İş",thCountry:"Ülke",thStatus:"Durum",thDate:"Tarih",thActions:"İşlemler",
-iTitle:"🎤 Mülakat soruları — örnek cevaplı 17 soru",
+iTitle:"🎤 Mülakat soruları — 17 örnek cevap",
 wTitle:"🔍 İş nerede aranır — genel rehber",
 w7t:"Forasna (فرصنا)",w8t:"Şirket kariyer sayfaları",
 wLinkedTitle:"LinkedIn'de akıllıca nasıl aranır",
@@ -1598,14 +1576,14 @@ iNote:"💡 Görüşme için genel kural: dürüst cevap ver ve sahip olmadığ�
 wLead:"Bu platformlar arama için olağan yerler — burada iş ilanı, uydurma maaş veya sahte ilan yok. Her platformda kendin ara ve başvurmadan önce ilanı tamamen oku.",
 w1b:"Bir Mısır platformu — IT Support, Help Desk ve veri girişi ara ve benzer işler için bildirimleri aç. Başvurmadan önce özgeçmişini İngilizce hazırla.",
 w2b:"Bir Körfez ve Mısır platformu — Suudi Arabistan, Kuveyt, Bahreyn ve Katar işleri için güçlü. Profilini tamamen doldur ve varsa Easy Apply ile başvur.",
-w3b:"Bir profesyonel ağ ve iş platformu — hedef şirketleri takip et, iş bildirimlerini aç (20'ye kadar) ve profilinin özgeçmişinle aynı unvanı ve tarihleri kullandığından emin ol. Başvuru düğmesine dikkat et: „Easy Apply” LinkedIn içinde doğrudan başvurduğun anlamına gelir, „Apply” ise şirketin sitesine yönlendirildiğin anlamına gelir. <b>Başvurmak için doğrulanmış bir hesaba ihtiyacın yok — LinkedIn'deki kimlik doğrulama tamamen isteğe bağlıdır</b>, yalnızca ek bir güven işaretidir.",
+w3b:"Bir profesyonel ağ ve iş platformu — hedef şirketleri takip et, iş bildirimlerini aç ve profilinin özgeçmişinle aynı unvanı ve tarihleri kullandığından emin ol. Başvuru düğmesine dikkat et: „Easy Apply” LinkedIn içinde doğrudan başvurduğun anlamına gelir, „Apply” ise şirketin sitesine yönlendirildiğin anlamına gelir. <b>Başvurmak için doğrulanmış bir hesaba ihtiyacın yok — LinkedIn'deki kimlik doğrulama tamamen isteğe bağlıdır</b>, yalnızca ek bir güven işaretidir.",
 w4b:"Bir Körfez iş platformu — Suudi Arabistan, Katar, Bahreyn ve Kuveyt'te BT desteği ara ve başvurmadan önce her ilanın şartlarını (vatandaşlık, ikamet, deneyim) oku. <b>Not: GulfTalent deneyimli profesyoneller ve orta-üst düzey pozisyonlar için daha güçlüdür — yeni mezun olarak Bayt ve NaukriGulf ile birlikte dene ve yalnızca ona güvenme.</b>",
 w5b:"Birden fazla kaynaktan (LinkedIn, Bayt, NaukriGulf, GulfTalent ve diğerleri) ilanları tek aramada birleştiren bir arama motoru — her ülke için ayrı sayfa. Keşif için kullan: unvanla ara, önce ülkeyi seç, sonra orijinal ilandan veya mümkünse doğrudan Tanqeeb özgeçmişiyle başvur. Not: Tanqeeb her ilanın doğruluğundan sorumlu olmadığını kendisi söylüyor — başvurmadan önce orijinal ilanı tamamen oku.",
-w6b:"2006'dan beri bir Körfez iş portalı — Emirlikler, Suudi Arabistan, Katar, Kuveyt, Bahreyn ve Umman. 65,000'den fazla aktif işi var ve uygulamadan tek tıkla başvuru. Yeni mezunlar kadar deneyimli adaylar için de uygun — unvan, şehir ve deneyime göre ara ve bildirimleri aç.",
+w6b:"2006'dan beri bir Körfez iş portalı — Emirlikler, Suudi Arabistan, Katar, Kuveyt, Bahreyn ve Umman. Körfez genelinde aktif işler listeler ve uygulamadan tek tıkla başvuru sunar. Yeni mezunlar kadar deneyimli adaylar için de uygun — unvan, şehir ve deneyime göre ara ve bildirimleri aç.",
 w7b:"Wuzzuf ile aynı şirketten, Arapça öncelikli bir Mısır platformu, giriş, hizmet ve yarı vasıflı işler için — çağrı merkezi, perakende, fabrikalar, güvenlik. Hedefin Mısır'da hızlı bir ilk işse veya iyi İngilizce gerektirmeyen bir işse, Wuzzuf ile birlikte buradan başla.",
 w8b:"Her hedef şirketin sitesine gir ve Kariyer / İşler sayfasını ara. Büyük şirketlerin çoğu işlerini herhangi bir platformdan önce kendi sayfalarında yayınlar.",
 wl1:"<b>Yalnızca anahtar kelimeyle değil, filtrelerle ara:</b> unvanı girdikten sonra „Yayın tarihi: son 24 saat”, „Deneyim düzeyi: giriş” ve „10'dan az başvuru” filtrelerini ayarla — böylece taze ve daha az kalabalık ilanlar bulursun.",
-wl2:"<b>Bildirimi bir kez aç:</b> ideal aramanı kur ve sonra iş bildirimlerini aç, yeni işler her gün veya her hafta sana gelsin — her gün elle arama yapma. 20'ye kadar bildirim kurabilirsin.",
+wl2:"<b>Bildirimi bir kez aç:</b> ideal aramanı kur ve sonra iş bildirimlerini aç, yeni işler her gün veya her hafta sana gelsin — her gün elle arama yapma.",
 wl3:"<b>Tıklamadan önce başvuru düğmesini anla:</b> „Easy Apply” = LinkedIn içinde profilininle başvuru (hızlı ama genel); „Apply” = şirketin sitesine yönlendirme (daha uzun ama daha güçlü — özgeçmişini ve uyarlanmış bir ön yazıyı eklersin). Gerçekten istediğin işler için şirket sayfasındaki „Apply” seçeneğini seç.",
 wl4:"<b>LinkedIn'de gönderdikten sonra geri dönemezsin:</b> tıklamadan önce özgeçmişini ve cevaplarını kontrol et — gönderdikten sonra değişiklik veya geri çekme yok.",
 wSafe:"⚠️ Başvurmadan önce güvenlik uyarıları: bir iş için asla ücret ödeme — gerçek bir iş asla para istemez. Ciddi bir görüşmeden önce kimliğinin fotoğrafını ve banka bilgilerini gönderme. Ve ilanı tamamen oku: akıcı İngilizce istiyorsa ve senin seviyen ortaysa atla — zamanını gerçekten uyanlara sakla.",
@@ -2007,9 +1985,9 @@ document.addEventListener('DOMContentLoaded',function(){fillSalaryZone();});
     var rows = filterApplications(trackerList, filter);
     document.getElementById("trEmpty").style.display = rows.length ? "none" : "block";
     document.getElementById("trBody").innerHTML = rows.map(function(e){
-      return '<tr><td>' + esc(e.company) + '</td><td>' + esc(e.role) + '</td><td>' + esc(e.country) + '</td>' +
-        '<td><span class="badge ' + esc(e.status) + '">' + esc(statusLabel(e.status)) + '</span></td>' +
-        '<td dir="ltr">' + esc(e.date) + '</td>' +
+      return '<tr><td data-label="' + esc(t(currentLang,"thCompany")) + '">' + esc(e.company) + '</td><td data-label="' + esc(t(currentLang,"thRole")) + '">' + esc(e.role) + '</td><td data-label="' + esc(t(currentLang,"thCountry")) + '">' + esc(e.country) + '</td>' +
+        '<td data-label="' + esc(t(currentLang,"thStatus")) + '"><span class="badge ' + esc(e.status) + '">' + esc(statusLabel(e.status)) + '</span></td>' +
+        '<td data-label="' + esc(t(currentLang,"thDate")) + '" dir="ltr">' + esc(e.date) + '</td>' +
         '<td><button class="btn danger" type="button" style="padding:8px 12px;min-height:44px" onclick="deleteTrackerEntry(' + e.id + ',this)">' + esc(t(currentLang,"delBtn")) + '</button></td></tr>';
     }).join("");
   };
@@ -2043,75 +2021,38 @@ document.addEventListener('DOMContentLoaded',function(){fillSalaryZone();});
 var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
 </script>
 <script>
-/* ============ Amr Mahdey Stats — anonymous visit counter + dashboard ============
-   CANONICAL SNIPPET v2 — inline this whole block into every app and site file.
-   Worker replaces jobsearch and ar only ('en' for apps, 'ar' for sites).
-   App IDs: nettools | hub | hr | cvbuilder | english | portal |
-            ccna | cvsite | jobsearch | hrpersonnel | freetools | portfolio |
-            appsstore | englishsite
-   LAYOUT (v2): matches the preview mockup "معاينة لوحة الإحصائيات"
-   (artifact m-yn-lwh-l-hsy-yt) — navy/gold, Arabic RTL: 4 cards
-   (total visits / today's visits / unique visitors / regions count),
-   bar chart (last 7 days), regions list with relative bars, regions-in-Egypt
-   block, per-app breakdown, age-brackets section in its natural empty state
-   with explanation. Mockup numbers were illustrative only; this dashboard
-   shows REAL data from the counter below — never invented numbers.
-   HONEST DEFINITIONS (do not change):
-   - Total / today's visits: cloud totals when readable, else local loads.
-   - Unique visitors: UNIQUE DEVICES TODAY from the cloud day document
-     (the counter dedupes one device once per day per app). Local-only the
-     card shows "–" + the uniqueNeedCloud note — a local count cannot know
-     other devices. Never show local loads as "unique visitors".
-   - Regions count: number of distinct timezones seen (approximate regions).
-     Region is an APPROXIMATION from device timezone + language — labelled
-     as such, never an exact country.
-   - Regions-in-Egypt: only the Cairo-timezone count can be shown; a
-     governorate breakdown is NOT available from timezone data (note says so).
-   - Age: NEVER collected, NEVER invented. The age section shows the 5
-     brackets with empty bars + the explanation note until Firebase Analytics
-     reports brackets (only once traffic is high enough).
-   RULES (do not break):
-   - ZERO network at page load. No fetch, no script injection, no console
-     output of any kind at load. Counting is local-only at load.
-   - Cloud (Firestore) + Firebase Analytics load ONLY on first user
-     interaction (pointerdown / keydown / scroll, once per load) or when the
-     Stats panel / Account panel opens. On a blocked network that attempt
-     costs 1 console error (Chromium logs any failed fetch — round-32
-     precedent, same as the Account panel); in production (online visitors)
-     it costs nothing. Never attempt twice in one load.
-   - Anonymous only: no IP, no identifiers, no personal data.
-   - All failures silent (try/catch everywhere, no console.* calls).
-   - localStorage key: amr-stats-v1 (shared per origin across all apps/sites).
-   - Firestore (only when reachable AND the stats rules are applied in the
-     console): stats-v1/{appId} {totalVisits, regions, updatedAt} and
-     stats-v1/{appId}/days/{YYYY-MM-DD} {visits, regions}. Cloud counts one
-     device once per day per app (local dedupe flag). If the rules are not
-     applied yet, writes are denied silently and the dashboard stays local.
-   - Firebase Analytics: only if FB_CONFIG.measurementId is set (Amr enables
-     Analytics in the console and gives the ID). Otherwise the dashboard
-     shows the analyticsOff note. No measurementId => no analytics fetch.
+/* ============ Amr Mahdey Stats — anonymous visit counter ============
+   Counting: local count at load (localStorage amr-stats-v1, shared per
+   origin); cloud count on first interaction only (pointerdown / keydown /
+   scroll, once per load) — Firestore stats-v1/{appId} totalVisits plus
+   days/{YYYY-MM-DD} visits, one device once per day per app.
+   PUBLIC FACE: one quiet line with the real cloud total for this page,
+   shown only when Firestore returned a number. Offline or unreadable
+   cloud => the line stays hidden; no number is ever invented, and the
+   local device count is never shown as site visits. Detailed stats stay
+   private (Firestore console), not on the page.
+   Firebase Analytics loads only when FB_CONFIG.measurementId is set.
+   Anonymous only: no IP, no identifiers, no personal data. All failures
+   silent (try/catch everywhere, no console.* calls). ZERO network at load.
    ========================================================================== */
 (function () {
   var APP_ID = 'jobsearch';
   var DEFAULT_LANG = 'en';
   var LS_KEY = 'amr-stats-v1';
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
-  var cloudAttempted = false, cloudReady = false, analyticsDone = false;
+  var cloudAttempted = false, analyticsDone = false;
   var memFallback = null;
-  var cloudCache = null, cloudWeekCache = null;
+  var cloudCache = null;
 
   var STRINGS = {
-    ar: { statsTitle: 'الإحصائيات', totalVisits: 'إجمالي الزيارات', todayVisits: 'زيارات اليوم', uniqueVisitors: 'زوار مميزون', regionsCount: 'عدد المناطق', daysVisited: 'أيام الزيارة', region: 'المنطقة (تقريبية)', thisDevice: 'هذا الجهاز', allDevices: 'كل الأجهزة', last7Days: 'زيارات آخر 7 أيام', ageTitle: 'الفئات العمرية', egyptRegions: 'مناطق في مصر', cairoLabel: 'القاهرة (توقيت)', egyptNote: 'التفصيل حسب المحافظة غير متاح — توقيت الجهاز وحده لا يحدد المحافظة.', uniqueNeedCloud: 'تظهر مع بيانات السحابة.', cloudUnavailable: 'بيانات السحابة غير متاحة حالياً — تُعرض بيانات هذا الجهاز فقط.', analyticsOff: 'تحليلات Firebase غير مفعّلة بعد — فعّل Analytics من الكونسول وأضف measurementId.', ageNote: 'الفئات العمرية (18-24، 25-34...) تأتي من Firebase Analytics فقط عندما يكون عدد الزوار كبيراً بما يكفي، وستكون فارغة في البداية. لا نعرف سن أي زائر.', refresh: 'تحديث من السحابة', noVisitsYet: 'لا توجد زيارات مسجلة بعد على هذا الجهاز.', visits: 'زيارة', cloudNote: 'العدّاد السحابي يعدّ جهازاً واحداً مرة واحدة في اليوم لكل تطبيق.' },
-    en: { statsTitle: 'Statistics', totalVisits: 'Total visits', todayVisits: "Today's visits", uniqueVisitors: 'Unique visitors', regionsCount: 'Regions', daysVisited: 'Days visited', region: 'Region (approximate)', thisDevice: 'This device', allDevices: 'All devices', last7Days: 'Visits — last 7 days', ageTitle: 'Age brackets', egyptRegions: 'Regions in Egypt', cairoLabel: 'Cairo (timezone)', egyptNote: 'Breakdown by governorate is not available — device timezone alone does not identify the governorate.', uniqueNeedCloud: 'Shown with cloud data.', cloudUnavailable: 'Cloud data unavailable right now — showing this device only.', analyticsOff: 'Firebase Analytics is not enabled yet — enable Analytics in the console and add the measurementId.', ageNote: 'Age brackets (18-24, 25-34...) come from Firebase Analytics only once traffic is high enough, and will be empty at first. We never know any visitor\'s age.', refresh: 'Refresh from cloud', noVisitsYet: 'No visits recorded on this device yet.', visits: 'visits', cloudNote: 'The cloud counter counts one device once per day per app.' },
-    fr: { statsTitle: 'Statistiques', totalVisits: 'Visites totales', todayVisits: 'Visites du jour', uniqueVisitors: 'Visiteurs uniques', regionsCount: 'Régions', daysVisited: 'Jours visités', region: 'Région (approximative)', thisDevice: 'Cet appareil', allDevices: 'Tous les appareils', last7Days: 'Visites — 7 derniers jours', ageTitle: 'Tranches d\'âge', egyptRegions: 'Régions en Égypte', cairoLabel: 'Le Caire (fuseau horaire)', egyptNote: 'Le détail par gouvernorat n\'est pas disponible — le fuseau horaire seul ne l\'identifie pas.', uniqueNeedCloud: 'Affiché avec les données cloud.', cloudUnavailable: 'Données cloud indisponibles — cet appareil uniquement.', analyticsOff: 'Firebase Analytics n\'est pas encore activé — activez Analytics dans la console et ajoutez le measurementId.', ageNote: 'Les tranches d\'âge (18-24, 25-34...) proviennent de Firebase Analytics uniquement lorsque le trafic est suffisant, et seront vides au début. Nous ne connaissons l\'âge d\'aucun visiteur.', refresh: 'Actualiser depuis le cloud', noVisitsYet: 'Aucune visite enregistrée sur cet appareil.', visits: 'visites', cloudNote: 'Le compteur cloud compte un appareil une fois par jour par application.' },
-    it: { statsTitle: 'Statistiche', totalVisits: 'Visite totali', todayVisits: 'Visite di oggi', uniqueVisitors: 'Visitatori unici', regionsCount: 'Regioni', daysVisited: 'Giorni visitati', region: 'Regione (approssimativa)', thisDevice: 'Questo dispositivo', allDevices: 'Tutti i dispositivi', last7Days: 'Visite — ultimi 7 giorni', ageTitle: 'Fasce d\'età', egyptRegions: 'Regioni in Egitto', cairoLabel: 'Il Cairo (fuso orario)', egyptNote: 'Il dettaglio per governatorato non è disponibile — il fuso orario da solo non lo identifica.', uniqueNeedCloud: 'Mostrato con i dati cloud.', cloudUnavailable: 'Dati cloud non disponibili — solo questo dispositivo.', analyticsOff: 'Firebase Analytics non è ancora attivo — attivalo dalla console e aggiungi il measurementId.', ageNote: 'Le fasce d\'età (18-24, 25-34...) provengono da Firebase Analytics solo quando il traffico è sufficiente, e all\'inizio saranno vuote. Non conosciamo l\'età di nessun visitatore.', refresh: 'Aggiorna dal cloud', noVisitsYet: 'Nessuna visita registrata su questo dispositivo.', visits: 'visite', cloudNote: 'Il contatore cloud conta un dispositivo una volta al giorno per app.' },
-    es: { statsTitle: 'Estadísticas', totalVisits: 'Visitas totales', todayVisits: 'Visitas de hoy', uniqueVisitors: 'Visitantes únicos', regionsCount: 'Regiones', daysVisited: 'Días visitados', region: 'Región (aproximada)', thisDevice: 'Este dispositivo', allDevices: 'Todos los dispositivos', last7Days: 'Visitas — últimos 7 días', ageTitle: 'Grupos de edad', egyptRegions: 'Regiones en Egipto', cairoLabel: 'El Cairo (zona horaria)', egyptNote: 'El desglose por gobernación no está disponible — la zona horaria por sí sola no la identifica.', uniqueNeedCloud: 'Se muestra con los datos en la nube.', cloudUnavailable: 'Datos en la nube no disponibles — solo este dispositivo.', analyticsOff: 'Firebase Analytics aún no está activado — actívalo en la consola y añade el measurementId.', ageNote: 'Los grupos de edad (18-24, 25-34...) provienen de Firebase Analytics solo cuando el tráfico es suficiente, y estarán vacíos al principio. Nunca conocemos la edad de ningún visitante.', refresh: 'Actualizar desde la nube', noVisitsYet: 'Aún no hay visitas registradas en este dispositivo.', visits: 'visitas', cloudNote: 'El contador en la nube cuenta un dispositivo una vez al día por aplicación.' },
-    de: { statsTitle: 'Statistiken', totalVisits: 'Besuche gesamt', todayVisits: 'Besuche heute', uniqueVisitors: 'Einzelbesucher', regionsCount: 'Regionen', daysVisited: 'Besuchte Tage', region: 'Region (ungefähr)', thisDevice: 'Dieses Gerät', allDevices: 'Alle Geräte', last7Days: 'Besuche — letzte 7 Tage', ageTitle: 'Altersgruppen', egyptRegions: 'Regionen in Ägypten', cairoLabel: 'Kairo (Zeitzone)', egyptNote: 'Aufschlüsselung nach Gouvernorat nicht verfügbar — die Zeitzone allein identifiziert es nicht.', uniqueNeedCloud: 'Wird mit Cloud-Daten angezeigt.', cloudUnavailable: 'Cloud-Daten derzeit nicht verfügbar — nur dieses Gerät.', analyticsOff: 'Firebase Analytics ist noch nicht aktiviert — aktiviere Analytics in der Konsole und füge die measurementId hinzu.', ageNote: 'Altersgruppen (18-24, 25-34...) stammen nur aus Firebase Analytics, sobald der Traffic hoch genug ist, und sind anfangs leer. Wir kennen das Alter keines Besuchers.', refresh: 'Aus der Cloud aktualisieren', noVisitsYet: 'Noch keine Besuche auf diesem Gerät.', visits: 'Besuche', cloudNote: 'Der Cloud-Zähler zählt ein Gerät einmal pro Tag pro App.' },
-    tr: { statsTitle: 'İstatistikler', totalVisits: 'Toplam ziyaret', todayVisits: 'Bugünkü ziyaretler', uniqueVisitors: 'Benzersiz ziyaretçi', regionsCount: 'Bölgeler', daysVisited: 'Ziyaret edilen günler', region: 'Bölge (yaklaşık)', thisDevice: 'Bu cihaz', allDevices: 'Tüm cihazlar', last7Days: 'Ziyaretler — son 7 gün', ageTitle: 'Yaş aralıkları', egyptRegions: 'Mısır\'daki bölgeler', cairoLabel: 'Kahire (saat dilimi)', egyptNote: 'İllere göre ayrım mevcut değil — cihaz saat dilimi tek başına ili belirlemez.', uniqueNeedCloud: 'Bulut verileriyle gösterilir.', cloudUnavailable: 'Bulut verileri şu anda yok — yalnızca bu cihaz.', analyticsOff: 'Firebase Analytics henüz etkin değil — konsoldan Analytics\'i etkinleştirip measurementId ekleyin.', ageNote: 'Yaş aralıkları (18-24, 25-34...) yalnızca trafik yeterli olduğunda Firebase Analytics\'ten gelir ve başlangıçta boş olur. Hiçbir ziyaretçinin yaşını bilmiyoruz.', refresh: 'Buluttan yenile', noVisitsYet: 'Bu cihazda henüz ziyaret kaydedilmedi.', visits: 'ziyaret', cloudNote: 'Bulut sayacı, uygulama başına günde bir kez bir cihaz sayar.' }
+    ar: { totalVisits: 'إجمالي الزيارات' },
+    en: { totalVisits: 'Total visits' },
+    fr: { totalVisits: 'Visites totales' },
+    it: { totalVisits: 'Visite totali' },
+    es: { totalVisits: 'Visitas totales' },
+    de: { totalVisits: 'Besuche gesamt' },
+    tr: { totalVisits: 'Toplam ziyaret' }
   };
-  var AGE_BRACKETS = ['18-24', '25-34', '35-44', '45-54', '55+'];
-  var APP_NAMES = { nettools: 'NetTools', hub: 'Job Hunt Hub', hr: 'HR', cvbuilder: 'CV Builder', english: 'English', portal: 'Portal', ccna: 'CCNA', cvsite: 'CV Builder site', jobsearch: 'Job Search', hrpersonnel: 'HR Personnel', freetools: 'Free Tools', portfolio: 'Portfolio', appsstore: 'Apps Store', englishsite: 'English Learn' };
-  var APP_IDS = ['nettools', 'hub', 'hr', 'cvbuilder', 'english', 'portal', 'ccna', 'cvsite', 'jobsearch', 'hrpersonnel', 'freetools', 'portfolio', 'appsstore', 'englishsite'];
 
   function lang() {
     try {
@@ -2123,17 +2064,6 @@ var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 
   function t(k) { var l = lang(); return (STRINGS[l] && STRINGS[l][k]) || STRINGS.en[k] || STRINGS.ar[k] || k; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } catch (e) { return 'unknown'; } }
-  function lastNDays(n) {
-    var out = [];
-    try {
-      var d = new Date();
-      for (var i = n - 1; i >= 0; i--) {
-        var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i);
-        out.push(x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2));
-      }
-    } catch (e) {}
-    return out;
-  }
   function regionInfo() {
     var tz = 'unknown', lg = 'unknown';
     try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'unknown'; } catch (e) {}
@@ -2169,17 +2099,6 @@ var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 
       a.regions[r.tz] = (a.regions[r.tz] || 0) + 1;
       saveStore(o);
     } catch (e) {}
-  }
-
-  function localStats() {
-    try {
-      var o = loadStore(), a = appStore(o), d = todayStr();
-      var days = Object.keys(a.days || {}).length;
-      var regions = [];
-      for (var k in a.regions) regions.push([k, a.regions[k]]);
-      regions.sort(function (x, y) { return y[1] - x[1]; });
-      return { total: a.total || 0, today: (a.days[d] || 0), days: days, regions: regions, daysMap: a.days || {} };
-    } catch (e) { return { total: 0, today: 0, days: 0, regions: [], daysMap: {} }; }
   }
 
   /* ---------- Cloud (on demand only) ---------- */
@@ -2262,7 +2181,7 @@ var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 
       b.set(db.collection('stats-v1').doc(APP_ID).collection('days').doc(d), day, { merge: true });
       b.commit().then(function () {
         try { o.cloud[APP_ID] = d; saveStore(o); } catch (e) {}
-        try { renderAll(); } catch (e) {}
+        try { readCloud(function (c) { try { cloudCache = c; renderAll(); } catch (e) {} }); } catch (e) {}
       }).catch(function () { /* rules not applied / offline: stay local-only, silent */ });
     } catch (e) {}
   }
@@ -2281,25 +2200,6 @@ var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 
       }).catch(function () { cb(null); });
     } catch (e) { cb(null); }
   }
-  function readCloudWeek(cb) {
-    try {
-      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) { cb(null); return; }
-      var db = firebase.firestore();
-      var days = lastNDays(7);
-      var col = db.collection('stats-v1').doc(APP_ID).collection('days');
-      var jobs = days.map(function (dd) { return col.doc(dd).get(); });
-      Promise.all(jobs).then(function (snaps) {
-        var vals = [], any = false;
-        for (var i = 0; i < snaps.length; i++) {
-          var v = 0;
-          try { if (snaps[i] && snaps[i].exists && typeof snaps[i].data().visits === 'number') { v = snaps[i].data().visits; any = true; } } catch (e) {}
-          vals.push(v);
-        }
-        cb(any ? { days: days, values: vals } : null);
-      }).catch(function () { cb(null); });
-    } catch (e) { cb(null); }
-  }
-
   function cloudNow() {
     if (cloudAttempted) { try { renderAll(); } catch (e) {} return; }
     cloudAttempted = true;
@@ -2307,144 +2207,33 @@ var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 
       ensureFirebase(function (ok) {
         try {
           if (ok) {
-            cloudReady = true; ensureAnalytics(); syncCloudVisit();
+            ensureAnalytics(); syncCloudVisit();
             readCloud(function (c) { try { cloudCache = c; renderAll(); } catch (e) {} });
-            readCloudWeek(function (w) { try { cloudWeekCache = w; renderAll(); } catch (e) {} });
           } else { try { renderAll(); } catch (e) {} }
         } catch (e) {}
       });
     } catch (e) {}
   }
 
-  /* ---------- Dashboard rendering (mockup layout) ---------- */
-  function statCard(label, val, sub) {
-    return '<div class="amr-stats-card"><div class="amr-stats-num">' + esc(val) + '</div><div class="amr-stats-lbl">' + esc(label) + '</div>' + (sub ? '<div class="amr-stats-sub">' + esc(sub) + '</div>' : '') + '</div>';
+  /* ---------- Public face: one quiet line with the real cloud total ---------- */
+  var LOCALES = { ar: 'ar-EG', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', de: 'de-DE', tr: 'tr-TR' };
+  function fmtNum(n) {
+    try { return Number(n).toLocaleString(LOCALES[lang()] || 'en-US'); } catch (e) { return String(n); }
   }
-  function barRows(items, maxVal) {
-    /* items: [[label, value]] — relative bars, value labels. */
-    if (!items || !items.length) return '<p class="amr-stats-empty">' + esc(t('noVisitsYet')) + '</p>';
-    var max = maxVal || 0;
-    for (var i = 0; i < items.length; i++) if (items[i][1] > max) max = items[i][1];
-    if (max <= 0) max = 1;
-    var h = '<ul class="amr-stats-bars">';
-    for (var j = 0; j < items.length; j++) {
-      var w = Math.round((items[j][1] / max) * 100);
-      h += '<li><span class="amr-stats-bar-lbl">' + esc(items[j][0]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:' + w + '%"></span></span><b>' + items[j][1] + '</b></li>';
-    }
-    return h + '</ul>';
-  }
-  function chartHtml(L) {
-    var days = lastNDays(7);
-    var vals = [], srcLocal = true;
-    if (cloudWeekCache && cloudWeekCache.values) { vals = cloudWeekCache.values; srcLocal = false; }
-    else { for (var i = 0; i < days.length; i++) vals.push((L.daysMap[days[i]] || 0)); }
-    var max = 0;
-    for (var j = 0; j < vals.length; j++) if (vals[j] > max) max = vals[j];
-    if (max <= 0) max = 1;
-    var h = '<h4>' + esc(t('last7Days')) + ' <span class="amr-stats-sub">(' + esc(srcLocal ? t('thisDevice') : t('allDevices')) + ')</span></h4><div class="amr-stats-chart">';
-    for (var k = 0; k < days.length; k++) {
-      var pct = Math.round((vals[k] / max) * 100);
-      h += '<div class="amr-stats-chart-col"><span class="amr-stats-chart-val">' + vals[k] + '</span><span class="amr-stats-chart-bar" style="height:' + Math.max(pct, 2) + '%"></span><span class="amr-stats-chart-lbl">' + esc(days[k].slice(5)) + '</span></div>';
-    }
-    return h + '</div>';
-  }
-  function ageHtml() {
-    var h = '<h4>' + esc(t('ageTitle')) + '</h4><ul class="amr-stats-agebars">';
-    for (var i = 0; i < AGE_BRACKETS.length; i++) {
-      h += '<li><span class="amr-stats-bar-lbl">' + esc(AGE_BRACKETS[i]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:0%"></span></span><b>–</b></li>';
-    }
-    return h + '</ul><p class="amr-stats-age">' + esc(t('ageNote')) + '</p>';
-  }
-  function egyptHtml(regions) {
-    var cairo = 0;
-    for (var i = 0; i < regions.length; i++) if (regions[i][0] === 'Africa/Cairo') cairo = regions[i][1];
-    if (!cairo) return '';
-    return '<h4>' + esc(t('egyptRegions')) + '</h4><ul class="amr-stats-bars"><li><span class="amr-stats-bar-lbl">' + esc(t('cairoLabel')) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:100%"></span></span><b>' + cairo + '</b></li></ul><p class="amr-stats-note">' + esc(t('egyptNote')) + '</p>';
-  }
-  function perAppHtml(store) {
-    var h = '<ul class="amr-stats-bars">';
-    for (var i = 0; i < APP_IDS.length; i++) {
-      var a = store.apps && store.apps[APP_IDS[i]];
-      h += '<li><span class="amr-stats-bar-lbl">' + esc(APP_NAMES[APP_IDS[i]] || APP_IDS[i]) + '</span><b>' + (a ? (a.total || 0) : 0) + ' ' + esc(t('visits')) + '</b></li>';
-    }
-    return h + '</ul>';
-  }
-  function cloudRegionsObj(obj) {
-    var out = [];
-    try { for (var k in obj) out.push([k.replace(/_/g, '/'), obj[k]]); } catch (e) {}
-    out.sort(function (x, y) { return y[1] - x[1]; });
-    return out.slice(0, 5);
-  }
-  function renderInto(el) {
+  function renderQuiet(el) {
     try {
       if (!el) return;
-      var L = localStats();
-      var store = loadStore();
-      var mid = measurementId();
       var c = cloudCache;
-      var total = (c && c.hasData) ? c.total : L.total;
-      var today = (c && c.hasData) ? c.today : L.today;
-      var unique = (c && c.hasData) ? c.today : '–';
-      var regions = (c && c.hasData && c.regions) ? cloudRegionsObj(c.regions) : L.regions.slice(0, 5);
-      var regionCount = (c && c.hasData && c.regions) ? Object.keys(c.regions).length : L.regions.length;
-      var src = (c && c.hasData) ? t('allDevices') : t('thisDevice');
-
-      var h = '<div class="amr-stats" dir="auto">';
-      h += '<h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
-      h += '<p class="amr-stats-daysline">' + esc(t('daysVisited')) + ': <b>' + L.days + '</b> · ' + esc(src) + '</p>';
-      h += '<div class="amr-stats-cards">';
-      h += statCard(t('totalVisits'), total, src);
-      h += statCard(t('todayVisits'), today, src);
-      h += statCard(t('uniqueVisitors'), unique, (c && c.hasData) ? '' : t('uniqueNeedCloud'));
-      h += statCard(t('regionsCount'), regionCount, '');
-      h += '</div>';
-      h += chartHtml(L);
-      h += '<h4>' + esc(t('region')) + '</h4>' + barRows(regions);
-      h += egyptHtml(regions);
-      h += '<h4>' + esc(APP_NAMES[APP_ID] || APP_ID) + ' — ' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
-      h += ageHtml();
-      h += '<div class="amr-stats-cloud" data-amr-stats-cloud>';
-      if (!cloudReady) h += '<p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>';
-      else h += '<p class="amr-stats-note">' + esc(t('cloudNote')) + '</p>';
-      h += '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
-      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
-      h += '</div>';
-      el.innerHTML = h;
-      var btn = el.querySelector('[data-amr-stats-refresh]');
-      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+      var show = !!(c && c.hasData && typeof c.total === 'number' && c.total > 0);
+      el.innerHTML = show ? '<p class="amr-stats-line" dir="auto">' + esc(t('totalVisits')) + ': <bdi><b>' + esc(fmtNum(c.total)) + '</b></bdi></p>' : '';
+      var sec = el.closest ? el.closest('.amr-stats-section') : null;
+      if (sec) sec.style.display = show ? 'block' : 'none';
     } catch (e) {}
-  }
-  function renderAggregate(el) {
-    try {
-      var store = loadStore();
-      var mid = measurementId();
-      var tot = 0, tod = 0, d = todayStr();
-      for (var k in (store.apps || {})) { tot += (store.apps[k].total || 0); tod += ((store.apps[k].days && store.apps[k].days[d]) || 0); }
-      var h = '<div class="amr-stats" dir="auto"><h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
-      h += '<div class="amr-stats-cards">'
-        + statCard(t('totalVisits'), tot, t('thisDevice'))
-        + statCard(t('todayVisits'), tod, t('thisDevice'))
-        + statCard(t('uniqueVisitors'), '–', t('uniqueNeedCloud'))
-        + statCard(t('regionsCount'), countRegions(store), '')
-        + '</div>';
-      h += '<h4>' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
-      h += ageHtml();
-      h += '<div class="amr-stats-cloud" data-amr-stats-cloud><p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>'
-        + '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
-      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
-      h += '</div>';
-      el.innerHTML = h;
-      var btn = el.querySelector('[data-amr-stats-refresh]');
-      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
-    } catch (e) {}
-    function countRegions(s) { var seen = {}; try { for (var k in (s.apps || {})) { var r = s.apps[k].regions || {}; for (var z in r) seen[z] = 1; } } catch (e) {} var n = 0; for (var q in seen) n++; return n; }
   }
   function renderAll() {
     try {
-      var els = document.querySelectorAll('[data-amr-stats]');
-      for (var i = 0; i < els.length; i++) renderInto(els[i]);
-      var aggs = document.querySelectorAll('[data-amr-stats-all]');
-      for (var j = 0; j < aggs.length; j++) renderAggregate(aggs[j]);
+      var els = document.querySelectorAll('[data-amr-stats], [data-amr-stats-all]');
+      for (var i = 0; i < els.length; i++) renderQuiet(els[i]);
     } catch (e) {}
   }
 
